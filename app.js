@@ -69,7 +69,7 @@ document.querySelectorAll('#quiz .q-item').forEach(item => {
 // ---- Visitor counter (GoatCounter) ----
 // STEP 1: sign up free at https://www.goatcounter.com  (choose a code, e.g. "sta191")
 // STEP 2: put that code between the quotes below, then save. That's the only edit needed.
-const GOATCOUNTER_CODE = '';
+const GOATCOUNTER_CODE = 'sta191';
 
 (function () {
   if (!GOATCOUNTER_CODE) return;                       // not configured yet — stay silent

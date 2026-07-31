@@ -13,3 +13,8 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# R
+.Rhistory
+.Rapp.history
+.RData
