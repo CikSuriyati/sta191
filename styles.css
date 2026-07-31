@@ -370,3 +370,7 @@ h2 .chip{vertical-align:middle;margin-left:.4rem}
 .lecturer .who h3{margin:0 0 .2rem}
 .lecturer .role{color:var(--muted);font-size:.88rem;line-height:1.6;margin:0 0 .8rem}
 @media(max-width:520px){.lecturer{gap:1rem}.lecturer .portrait{flex-basis:104px;width:104px;height:128px}}
+
+/* ---------- Visitor counter ---------- */
+.footer .visitors{max-width:var(--maxw);margin:0 auto;padding:0 1.25rem 1.8rem;font-size:.78rem;color:#7f89a4;letter-spacing:.02em}
+.footer .visitors span{color:#b9c0d4;font-weight:700}
