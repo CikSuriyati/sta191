@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STA191 Week 10: more Power BI chart types — line, bar, stacked and clustered columns, histogram, box plot and geospatial maps, plus reshaping data with pivot and unpivot.">
+<meta name="author" content="Suriyati Ujang">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STA191 · Fundamentals of Data Visualization">
+<meta property="og:title" content="Week 10 · STA191">
+<meta property="og:description" content="STA191 Week 10: more Power BI chart types — line, bar, stacked and clustered columns, histogram, box plot and geospatial maps, plus reshaping data with pivot and unpivot.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>Week 10 · STA191</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="logo">📊</span>
+      <span>STA191<small>Data Visualization</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#weeks" class="active">Weekly materials</a>
+      <a href="index.html#assessment">Assessment</a>
+      <a href="syllabus.html">Syllabus</a>
+      <a href="references.html">References</a>
+      <a href="contact.html">Contact</a>
+      <a href="week1.html" class="cta">Week 1 &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HEAD -->
+<section class="lesson-head">
+  <span class="blob blob-1"></span>
+  <div class="lesson-inner">
+    <div class="crumb">Topic 5 · Power BI &nbsp;›&nbsp; Week 10</div>
+    <h1>Power BI — More Chart Types</h1>
+    <p class="sub">Every chart from Chapter 2, now in Power BI: <strong>line, bar, stacked and clustered columns, histogram, box plot and maps</strong>. You'll also meet the one data problem that stops most students cold — <strong>wide vs long format</strong>.</p>
+
+    <div class="outcomes">
+      <h4>By the end of this week you can…</h4>
+      <ul>
+        <li>Build <strong>line</strong> and <strong>bar</strong> charts with proper titles and axis labels.</li>
+        <li>Choose between <strong>clustered</strong> and <strong>stacked</strong> columns, and say why.</li>
+        <li>Make a <strong>histogram</strong> using bins, and a <strong>box plot</strong> from a custom visual.</li>
+        <li>Plot a <strong>geospatial bubble map</strong> by district.</li>
+        <li><strong>Unpivot</strong> wide data into long format so a multi-line chart works.</li>
+      </ul>
+    </div>
+
+    <div class="downloads">
+      <span class="dl-label">Dataset:</span>
+      <a class="dl-btn ppt" href="downloads/Week 10 Datasets.xlsx" download>📊 Week 10 datasets (9 sheets)</a>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="s1">Session 1 · Lines, bars &amp; columns</button>
+      <button class="tab-btn" data-tab="s2">Session 2 · Distributions, maps &amp; reshaping</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SESSION 1 ================= -->
+<div class="tab-panel active" data-panel="s1">
+<div class="content">
+
+  <div class="tip"><b>One file, nine sheets.</b> Load <strong>Week 10 Datasets</strong> once and tick every sheet in the Navigator. Each example below tells you which sheet to use. And as always — <strong>check your data types first</strong>.</div>
+
+  <h2>10.1&nbsp; Line chart — monthly sales trend</h2>
+  <p><strong>The situation.</strong> A retail shop wants to analyse sales performance across 2024. The owner suspects sales fluctuate with seasonal demand and festive promotions, and has recorded total monthly sales to check.</p>
+  <p>Sheet: <strong>Example 3 (Line Chart)</strong>.</p>
+  <ol class="steps">
+    <li>Import the dataset — make sure the <strong>date column really is a date type</strong>.</li>
+    <li>Insert a <strong>Line chart</strong>: <strong>Month</strong> → X-axis, <strong>Sales</strong> → Y-axis.</li>
+    <li>Title: “Monthly Sales Trend – 2024”.</li>
+  </ol>
+  <div class="fig">
+    <div class="figtitle">Expected result — steady growth across 2024</div>
+    <svg viewBox="0 0 320 155" role="img" aria-label="Line chart showing monthly sales rising from January to December 2024">
+      <line x1="30" y1="14" x2="30" y2="118" stroke="#c9cde4"/><line x1="30" y1="118" x2="308" y2="118" stroke="#c9cde4"/>
+      <polyline points="40,104 64,98 88,92 112,84 136,78 160,70 184,62 208,54 232,46 256,38 280,28 300,20"
+                fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linejoin="round"/>
+      <g fill="#4f46e5"><circle cx="40" cy="104" r="2.6"/><circle cx="160" cy="70" r="2.6"/><circle cx="300" cy="20" r="3.2"/></g>
+      <g font-family="Inter,sans-serif" font-size="7.5" fill="#5b657f">
+        <text x="40" y="131" text-anchor="middle">Jan</text><text x="170" y="131" text-anchor="middle">Jun</text><text x="300" y="131" text-anchor="middle">Dec</text>
+        <text x="44" y="96" font-weight="700" fill="#3730a3">RM1,200</text>
+        <text x="272" y="15" font-weight="700" fill="#3730a3">RM3,500</text>
+      </g>
+    </svg>
+    <p class="figcap">Sales grew steadily from January (RM1,200) to December (RM3,500) — <strong>continuous upward growth</strong> rather than the seasonal spikes the owner expected. That's a finding worth reporting.</p>
+  </div>
+
+  <h2>10.2&nbsp; Bar chart — sales by product category</h2>
+  <p><strong>The situation.</strong> A retail company wants to evaluate monthly sales across product categories, for a team meeting.</p>
+  <p>Sheet: <strong>Example 4 (Bar Chart)</strong>.</p>
+  <ol class="steps">
+    <li>Insert a <strong>Stacked column chart</strong>: <strong>Product Category</strong> → X-axis, <strong>Sales (RM)</strong> → Y-axis.</li>
+    <li>Title: “Monthly Sales by Product Category – August 2025”.</li>
+    <li>Label the vertical axis “Sales (RM)” and the horizontal axis “Product Categories”.</li>
+    <li>Apply distinct bar colours.</li>
+  </ol>
+  <div class="callout eg">
+    <span class="lbl">● Reading the result</span>
+    <p><strong>Electronics</strong> leads at RM45,000; <strong>Books</strong> trails at RM12,000. The chart tells the manager which categories are performing and which need attention — that sentence, not the chart itself, is the finding.</p>
+  </div>
+
+  <h2>10.3&nbsp; Clustered vs stacked — patient visits</h2>
+  <p><strong>The situation.</strong> A hospital administrator wants to compare patient visits by department for August and September 2025, to spot trends and allocate resources.</p>
+  <p>Sheet: <strong>Example 5 (Stack &amp; Cluster)</strong>.</p>
+  <ol class="steps">
+    <li>Insert a <strong>Clustered column chart</strong>: <strong>Department</strong> → X-axis; <strong>August Patients</strong> and <strong>September Patients</strong> → Y-axis.</li>
+    <li>Title: “Patient Visits by Department – Aug vs Sep 2025”.</li>
+    <li>Set the legend to <strong>Top centre</strong>. Rename the Y-axis fields so the legend reads cleanly (“August”, “September” — not “Sum of August Patients”).</li>
+    <li>Axis titles: horizontal “Departments”, vertical “Number of Patients”.</li>
+    <li>Turn on <strong>data labels</strong> and position them sensibly.</li>
+    <li>Use different colours for the two months.</li>
+    <li>Now switch the visual to a <strong>Stacked column chart</strong> and move the data labels to <strong>inside centre</strong>.</li>
+  </ol>
+  <div class="two">
+    <div class="panel good">
+      <div class="tag">Clustered — for comparing</div>
+      <p style="font-size:.88rem;margin:0;line-height:1.7">Bars sit <strong>side by side</strong>. Best when the question is “did this department go up or down between August and September?” — growth and decline read instantly.</p>
+    </div>
+    <div class="panel good">
+      <div class="tag">Stacked — for totals</div>
+      <p style="font-size:.88rem;margin:0;line-height:1.7">Bars sit <strong>on top of each other</strong>. Best when the question is “what was each department's total across both months, and how did the months contribute?”</p>
+    </div>
+  </div>
+  <div class="callout warn">
+    <span class="lbl">● Same data, different question</span>
+    <p>Neither chart is “better” — they answer different questions. Stacked totals are easy to read but comparing the <em>upper</em> segments across departments is hard, because they don't share a baseline. If the comparison matters more than the total, cluster it.</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Session 1 recap</span>
+    <p>Line for trends over time, bars for comparing categories. <strong>Clustered</strong> when comparing groups, <strong>stacked</strong> when the total matters. Always retitle the axes and rename fields so the legend reads like English.</p>
+  </div>
+
+  <div class="pager"><span></span><button class="tab-next" data-tab="s2">Next: Session 2 →</button></div>
+</div>
+</div>
+
+<!-- ================= SESSION 2 ================= -->
+<div class="tab-panel" data-panel="s2">
+<div class="content">
+
+  <h2>10.4&nbsp; Histogram — distribution of patient age</h2>
+  <p><strong>The situation.</strong> A hospital ran a community health screening, collecting age, systolic blood pressure and BMI. The administrator wants to see the distribution of these variables.</p>
+  <p>Sheet: <strong>Example 6 (Histogram &amp; Boxplot)</strong>.</p>
+  <p>Power BI has no histogram button. You make one by <strong>binning</strong> a numeric column, then charting the counts.</p>
+  <ol class="steps">
+    <li>Insert a <strong>Column chart</strong>. Drag <strong>Age</strong> → X-axis, <strong>Patient ID</strong> → Y-axis (it becomes a count).</li>
+    <li>In the Data pane, <strong>right-click Age</strong> → <strong>New group</strong> → group type <strong>Bin</strong>, bin size <strong>10</strong>.</li>
+    <li>Put the new <strong>Age (bins)</strong> field on the X-axis instead.</li>
+    <li>Title: “Age Distribution of Patients”. X-axis: “Age of Patients”. Y-axis: “Frequency of Patients”.</li>
+  </ol>
+  <div class="fig">
+    <div class="figtitle">Expected result — age distribution, bin size 10</div>
+    <svg viewBox="0 0 320 150" role="img" aria-label="Histogram of patient age showing a roughly normal distribution peaking between 30 and 70">
+      <line x1="30" y1="10" x2="30" y2="116" stroke="#c9cde4"/><line x1="30" y1="116" x2="308" y2="116" stroke="#c9cde4"/>
+      <g fill="#4f46e5">
+        <rect x="36" y="100" width="30" height="16"/><rect x="68" y="86" width="30" height="30"/>
+        <rect x="100" y="60" width="30" height="56"/><rect x="132" y="40" width="30" height="76"/>
+        <rect x="164" y="34" width="30" height="82"/><rect x="196" y="52" width="30" height="64"/>
+        <rect x="228" y="76" width="30" height="40"/><rect x="260" y="96" width="30" height="20"/>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="7" fill="#5b657f" text-anchor="middle">
+        <text x="51" y="128">10s</text><text x="83" y="128">20s</text><text x="115" y="128">30s</text><text x="147" y="128">40s</text>
+        <text x="179" y="128">50s</text><text x="211" y="128">60s</text><text x="243" y="128">70s</text><text x="275" y="128">80s</text>
+        <text x="170" y="144" font-size="7.5">Age of patients (10-year bins)</text>
+      </g>
+    </svg>
+    <p class="figcap">A roughly <strong>normal distribution</strong> — most patients fall between 30 and 70, tapering at both ends. Bin size drives the shape: too small and it's noise, too large and the pattern disappears.</p>
+  </div>
+  <div class="tip"><b>Want a proper histogram visual?</b> Open <span class="path">Visualizations ▸ Get more visuals</span> and search “histogram”. Add one and explore it — custom visuals often handle binning better than the workaround above.</div>
+
+  <h2>10.5&nbsp; Box plot — a custom visual</h2>
+  <p>Power BI has no built-in box plot either, so you import one.</p>
+  <ol class="steps">
+    <li><span class="path">Visualizations ▸ Get more visuals</span> → search <strong>“box and whisker”</strong> → add it.</li>
+    <li>For a <strong>single</strong> box plot: drag <strong>BMI</strong> into Category, Sampling <em>and</em> Values.</li>
+    <li>For box plots <strong>by group</strong>: Category = <strong>Cat</strong> (M/F), Sampling = <strong>Patient ID</strong>, Values = <strong>BMI</strong>.</li>
+    <li>Customise colours and titles as you like.</li>
+  </ol>
+  <div class="callout eg">
+    <span class="lbl">● Reading the result</span>
+    <p>Comparing the two groups, the male distribution is <strong>skewed to the right</strong> while the female distribution is closer to <strong>normal</strong>. That shape difference is invisible in a bar chart of averages — which is exactly why box plots exist.</p>
+  </div>
+
+  <h2>10.6&nbsp; Geospatial — sales by district</h2>
+  <p><strong>The situation.</strong> A retail chain in Kelantan wants to see 2024 sales by district, to find which contribute most and which need marketing or a new store.</p>
+  <p>Sheet: <strong>Example 7 (Geospatial)</strong>.</p>
+  <ol class="steps">
+    <li><span class="path">Visualizations ▸ Map</span>.</li>
+    <li><strong>District</strong> → Location; <strong>Sum of Sales</strong> → Bubble size.</li>
+    <li>Format the visual:
+      <ul style="margin:.4rem 0 0;line-height:1.8">
+        <li><strong>Map settings</strong> → style <em>Aerial</em>; turn map labels off</li>
+        <li><strong>Legend</strong> → off</li>
+        <li><strong>Bubbles</strong> → adjust the size data range</li>
+        <li><strong>Category labels</strong> → on</li>
+        <li>Under <strong>Colour</strong>, choose the monthly sales measure</li>
+      </ul>
+    </li>
+    <li>Title: “Total Sales (RM) by District”.</li>
+  </ol>
+  <div class="callout eg">
+    <span class="lbl">● Reading the result</span>
+    <p><strong>Kota Bharu</strong> has the largest bubble — the highest total sales — followed by <strong>Pasir Mas</strong>. <strong>Kuala Krai</strong> is smallest. Bubble size encodes value, so the map answers “where” and “how much” at the same time.</p>
+  </div>
+
+  <h2>10.7&nbsp; Wide vs long — the reshaping problem</h2>
+  <p>Here's the one that catches everyone. To draw <strong>several lines on one chart</strong>, Power BI needs the data in <strong>long format</strong>: one column naming the group, one column holding the value. Google Sheets wanted the opposite — <strong>wide format</strong>, one column per group.</p>
+  <div class="fig">
+    <div class="figtitle">Same data, two shapes</div>
+    <svg viewBox="0 0 340 130" role="img" aria-label="Diagram comparing wide format with one column per district to long format with district and sales columns">
+      <g font-family="Inter,sans-serif" font-size="6.5">
+        <text x="8" y="12" font-size="8" font-weight="800" fill="#3730a3">WIDE — one column per district</text>
+        <g fill="#fff" stroke="#e4e7f3">
+          <rect x="8" y="18" width="40" height="13"/><rect x="48" y="18" width="42" height="13"/><rect x="90" y="18" width="40" height="13"/><rect x="130" y="18" width="40" height="13"/>
+          <rect x="8" y="31" width="40" height="13"/><rect x="48" y="31" width="42" height="13"/><rect x="90" y="31" width="40" height="13"/><rect x="130" y="31" width="40" height="13"/>
+          <rect x="8" y="44" width="40" height="13"/><rect x="48" y="44" width="42" height="13"/><rect x="90" y="44" width="40" height="13"/><rect x="130" y="44" width="40" height="13"/>
+        </g>
+        <g fill="#3730a3" font-weight="700"><text x="12" y="27">Date</text><text x="52" y="27">KotaBharu</text><text x="94" y="27">PasirMas</text><text x="134" y="27">KualaKrai</text></g>
+        <g fill="#5b657f"><text x="12" y="40">Jan</text><text x="52" y="40">12000</text><text x="94" y="40">8500</text><text x="134" y="40">6000</text>
+          <text x="12" y="53">Feb</text><text x="52" y="53">12500</text><text x="94" y="53">8700</text><text x="134" y="53">6200</text></g>
+        <text x="8" y="74" font-size="8" font-weight="800" fill="#0b6b63">LONG — one row per observation</text>
+        <g fill="#fff" stroke="#cdeee9">
+          <rect x="8" y="80" width="40" height="13"/><rect x="48" y="80" width="52" height="13"/><rect x="100" y="80" width="40" height="13"/>
+          <rect x="8" y="93" width="40" height="13"/><rect x="48" y="93" width="52" height="13"/><rect x="100" y="93" width="40" height="13"/>
+          <rect x="8" y="106" width="40" height="13"/><rect x="48" y="106" width="52" height="13"/><rect x="100" y="106" width="40" height="13"/>
+        </g>
+        <g fill="#0b6b63" font-weight="700"><text x="12" y="89">Date</text><text x="52" y="89">District</text><text x="104" y="89">Sales</text></g>
+        <g fill="#5b657f"><text x="12" y="102">Jan</text><text x="52" y="102">Kota Bharu</text><text x="104" y="102">12000</text>
+          <text x="12" y="115">Jan</text><text x="52" y="115">Pasir Mas</text><text x="104" y="115">8500</text></g>
+        <path d="M200 45 L200 76" stroke="#c2185b" stroke-width="1.6" marker-end="url(#ar)"/>
+        <text x="248" y="52" font-weight="800" fill="#c2185b" font-size="7.5">UNPIVOT →</text>
+        <text x="248" y="64" fill="#5b657f">select the district columns,</text>
+        <text x="248" y="74" fill="#5b657f">right-click → Unpivot Columns</text>
+        <text x="248" y="90" font-weight="800" fill="#0b6b63" font-size="7.5">← PIVOT</text>
+        <text x="248" y="100" fill="#5b657f">Transform ▸ Pivot Column</text>
+        <text x="248" y="110" fill="#5b657f">turns long back into wide</text>
+      </g>
+    </svg>
+    <p class="figcap">Power BI wants <strong>long</strong>; Google Sheets wanted <strong>wide</strong>. Power Query converts between them in two clicks.</p>
+  </div>
+
+  <h2>10.8&nbsp; Practice</h2>
+
+  <div class="callout try">
+    <span class="lbl">● Practice 3 · Multi-line chart (uses unpivot)</span>
+    <p>Sheet: <strong>Practical 3</strong>. A retail company sells in three Kelantan districts — Kota Bharu, Pasir Mas and Kuala Krai. Management wants to compare monthly sales trends (Jan–Dec 2024) across all three <strong>in one chart</strong>.</p>
+    <ol class="steps" style="margin-top:.5rem">
+      <li>Open <strong>Transform Data</strong> (Power Query).</li>
+      <li>Select the three district columns → <strong>right-click → Unpivot Columns</strong>.</li>
+      <li><strong>Close &amp; Apply</strong>.</li>
+      <li>Insert a <strong>Line chart</strong>: <strong>Date</strong> → X-axis, <strong>Value</strong> → Y-axis, <strong>Attribute</strong> (the district) → <strong>Legend</strong>.</li>
+      <li>Title: “Monthly Sales Trends by District (Kelantan, 2024)”.</li>
+    </ol>
+    <p style="margin-top:.6rem"><strong>Then answer:</strong> which district shows the strongest growth from January to June 2024? How does Kota Bharu's growth compare with Pasir Mas and Kuala Krai?</p>
+  </div>
+
+  <div class="callout try">
+    <span class="lbl">● Practice 4 · Clustered bar — staffing</span>
+    <p>Sheet: <strong>Practical 4</strong>. A construction company is reviewing how workers are distributed across two projects — Highway Expansion and Office Tower — to balance staffing and spot shortages. Build a <strong>clustered bar chart</strong> comparing the number of workers by role on both sites.</p>
+  </div>
+
+  <div class="callout try">
+    <span class="lbl">● Practice 5 · Player analysis</span>
+    <p>Sheet: <strong>Practical 5</strong>. A soccer head coach wants to analyse player data — position, goals scored, weekly training hours and sprint speed — for training and game-day decisions.</p>
+    <ul style="margin:.4rem 0 0;padding-left:1.1rem;line-height:1.85">
+      <li>Build a <strong>histogram</strong> of Goals Scored and <strong>comment on the distribution</strong>.</li>
+      <li>Build a <strong>box plot</strong> of Sprint Speed and comment on its distribution.</li>
+      <li>Compare <strong>total goals by position</strong> with a bar chart.</li>
+    </ul>
+  </div>
+
+  <div class="callout try">
+    <span class="lbl">● Challenge · Boss level</span>
+    <p>Sheet: <strong>Challenge — Boss Level</strong>. A retail company tracks monthly sales and customer satisfaction across three Kelantan districts and wants to understand distribution, trends and customer experience.</p>
+    <ul style="margin:.4rem 0 0;padding-left:1.1rem;line-height:1.85">
+      <li>Compare sales by district in <strong>June 2024</strong> using a bar chart.</li>
+      <li>Show the <strong>sales trend</strong> (Jan–Jun 2024) by district using a multi-line chart.</li>
+      <li>Show the <strong>distribution</strong> of total sales for each district using a box plot.</li>
+    </ul>
+    <p style="margin-top:.5rem">This one combines everything from Weeks 9 and 10 — reshaping, three chart families, and a judgement call about which chart answers which question.</p>
+  </div>
+
+  <h2>Key terms &amp; definitions</h2>
+  <div class="gloss">
+    <dl>
+      <div class="row"><dt>Clustered column</dt><dd>Bars side by side — for comparing groups against each other.</dd></div>
+      <div class="row"><dt>Stacked column</dt><dd>Bars on top of each other — for totals and each part's contribution.</dd></div>
+      <div class="row"><dt>Bin</dt><dd>A numeric range used to group values; bin size controls a histogram's shape.</dd></div>
+      <div class="row"><dt>Custom visual</dt><dd>A chart type not built in, added from <em>Get more visuals</em> — how you get a box plot.</dd></div>
+      <div class="row"><dt>Bubble map</dt><dd>A map where each location is a circle sized by value.</dd></div>
+      <div class="row"><dt>Wide format</dt><dd>One column per group — what Google Sheets wants for a multi-series chart.</dd></div>
+      <div class="row"><dt>Long format</dt><dd>One row per observation, with a group column and a value column — what Power BI wants.</dd></div>
+      <div class="row"><dt>Unpivot</dt><dd>Power Query operation turning wide into long.</dd></div>
+      <div class="row"><dt>Pivot column</dt><dd>The reverse — turning long back into wide.</dd></div>
+    </dl>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <h3>✅ Quick self-check</h3>
+    <div class="q-item" data-correct="1">
+      <p>1. You want to compare each department's August and September figures side by side. Use…</p>
+      <button class="opt">Stacked column</button>
+      <button class="opt">Clustered column</button>
+      <button class="opt">Pie chart</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="2">
+      <p>2. To make a histogram in Power BI you first…</p>
+      <button class="opt">Click the histogram button in Visualizations</button>
+      <button class="opt">Sort the column ascending</button>
+      <button class="opt">Right-click the numeric field → New group → Bin</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="0">
+      <p>3. Your three districts are in three separate columns and the multi-line chart won't work. You…</p>
+      <button class="opt">Unpivot those columns in Power Query</button>
+      <button class="opt">Pivot them in Power Query</button>
+      <button class="opt">Make three separate charts</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="1">
+      <p>4. Power BI has no built-in box plot. You get one by…</p>
+      <button class="opt">Using a stacked column instead</button>
+      <button class="opt">Adding a custom visual from Get more visuals</button>
+      <button class="opt">Calculating the five-number summary by hand</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="2">
+      <p>5. On a bubble map, bubble size encodes…</p>
+      <button class="opt">The distance between districts</button>
+      <button class="opt">The number of rows in the table</button>
+      <button class="opt">The value of the measure you dropped into Bubble size</button>
+      <div class="q-fb"></div>
+    </div>
+  </div>
+
+  <div class="pager">
+    <button class="tab-prev" data-tab="s1">← Session 1</button>
+    <a href="week11.html">Week 11 →</a>
+  </div>
+</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div><strong>STA191 — Fundamentals of Data Visualization</strong><br><small>Faculty of Computer &amp; Mathematical Sciences · UiTM</small></div>
+    <div class="right">A work by <a href="https://github.com/CikSuriyati">Suriyati Ujang</a><br><small>suriyatiujang@uitm.edu.my</small></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

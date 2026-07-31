@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STA191 Week 11: build a full interactive dashboard in Power BI — line, bar, pie and filled map visuals, slicers, cross-filtering and conditional formatting, on a hospital case study.">
+<meta name="author" content="Suriyati Ujang">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STA191 · Fundamentals of Data Visualization">
+<meta property="og:title" content="Week 11 · STA191">
+<meta property="og:description" content="STA191 Week 11: build a full interactive dashboard in Power BI — line, bar, pie and filled map visuals, slicers, cross-filtering and conditional formatting, on a hospital case study.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>Week 11 · STA191</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="logo">📊</span>
+      <span>STA191<small>Data Visualization</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#weeks" class="active">Weekly materials</a>
+      <a href="index.html#assessment">Assessment</a>
+      <a href="syllabus.html">Syllabus</a>
+      <a href="references.html">References</a>
+      <a href="contact.html">Contact</a>
+      <a href="week1.html" class="cta">Week 1 &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HEAD -->
+<section class="lesson-head">
+  <span class="blob blob-1"></span>
+  <div class="lesson-inner">
+    <div class="crumb">Topic 5 · Power BI &nbsp;›&nbsp; Week 11</div>
+    <h1>Power BI — Infographic Dashboard</h1>
+    <p class="sub">The last build week. You'll assemble a <strong>full interactive dashboard</strong> in Power BI — line, bar, pie and map visuals working together, controlled by slicers. This is exactly the product your <a href="presentation.html">presentation task</a> is marked on.</p>
+
+    <div class="outcomes">
+      <h4>By the end of this week you can…</h4>
+      <ul>
+        <li>Check and fix <strong>data types</strong> before building anything.</li>
+        <li>Combine <strong>line, column, pie and filled map</strong> visuals on one canvas.</li>
+        <li>Add <strong>slicers</strong> and use <strong>cross-filtering</strong> between visuals.</li>
+        <li>Apply <strong>conditional formatting</strong> to a map so colour carries meaning.</li>
+        <li>Lay out a canvas that answers a set of business questions at a glance.</li>
+      </ul>
+    </div>
+
+    <div class="downloads">
+      <span class="dl-label">Dataset:</span>
+      <a class="dl-btn ppt" href="downloads/Week 11 Dashboard Datasets.xlsx" download>📊 Week 11 dashboards (4 sheets)</a>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="s1">Session 1 · Dashboard 1</button>
+      <button class="tab-btn" data-tab="s2">Session 2 · Dashboard 2 &amp; practice</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SESSION 1 ================= -->
+<div class="tab-panel active" data-panel="s1">
+<div class="content">
+
+  <h2>11.1&nbsp; What Power BI adds</h2>
+  <p>Power BI creates interactive visualisations and dashboards from multiple data sources. Beyond what you built in Google Sheets, it lets people explore data dynamically through <strong>slicers, filters, drill-throughs and cross-filtering</strong> between visuals — making trends, comparisons and correlations easier to act on.</p>
+  <div class="callout key">
+    <span class="lbl">● Cross-filtering — the feature Sheets doesn't have</span>
+    <p>In Power BI you don't only filter with slicers. <strong>Click a bar in one chart and every other visual filters to it.</strong> Click “Cardiology” in the department chart and the map, the trend line and the pie all redraw for Cardiology alone. Click it again to clear.</p>
+  </div>
+
+  <h2>11.2&nbsp; Dashboard 1 — fruit shop sales</h2>
+  <p><strong>The situation.</strong> A shop wants to track monthly sales across product categories and regions. Use the <strong>Example 1 — Fruit Shop</strong> sheet.</p>
+
+  <h3>Task 1 — prepare the data</h3>
+  <ol class="steps">
+    <li>Open Power BI Desktop and load the <strong>Example 1</strong> sheet.</li>
+    <li><strong>Check the column data types</strong> before you build anything:
+      <ul style="margin:.4rem 0 0;line-height:1.8">
+        <li><span class="fx">Date</span> → Date/Time</li>
+        <li><span class="fx">Sales</span>, <span class="fx">Quantity</span> → Whole Number or Decimal</li>
+        <li><span class="fx">Region</span>, <span class="fx">Product Category</span> → Text</li>
+      </ul>
+    </li>
+  </ol>
+  <div class="callout warn">
+    <span class="lbl">● Wrong data type = broken chart</span>
+    <p>If <span class="fx">Sales</span> imports as Text, Power BI can't sum it and your y-axis will be a count instead of a total. If <span class="fx">Date</span> imports as Text you lose the date hierarchy entirely. <strong>Fix types first</strong> — almost every “my chart looks wrong” problem starts here.</p>
+  </div>
+
+  <h3>Task 2 — line chart, sales trend</h3>
+  <ol class="steps">
+    <li>Insert a <strong>Line chart</strong>.</li>
+    <li>Drag <strong>Date</strong> to the X-axis — use the <strong>day–month hierarchy</strong> for grouping.</li>
+    <li>Drag <strong>Sales</strong> to the Y-axis, and rename the label to <em>Total Sale</em>.</li>
+    <li>Set the title to “Daily Sales Trend”.</li>
+    <li>Click the empty canvas and explore the <strong>canvas settings and wallpaper</strong> — this is where your dashboard's background is set.</li>
+  </ol>
+  <div class="tip"><b>The date hierarchy.</b> Drop a date field on an axis and Power BI offers Year ▸ Quarter ▸ Month ▸ Day. Use the drill arrows on the visual to move between levels — one chart, four levels of detail.</div>
+
+  <h3>Task 3 — column chart, sales by category</h3>
+  <ol class="steps">
+    <li>Insert a <strong>Clustered column chart</strong>.</li>
+    <li><strong>Product Category</strong> → X-axis; <strong>Sales</strong> → Y-axis.</li>
+    <li>Title it “Sales by Product Category”.</li>
+  </ol>
+
+  <h3>Task 4 — slicer, filter by region</h3>
+  <ol class="steps">
+    <li>Insert a <strong>Slicer</strong>.</li>
+    <li>Drag <strong>Region</strong> into the Field well.</li>
+    <li>Format the slicer: <span class="path">Options ▸ Style ▸ Tile</span> — tiles are easier to tap than a dropdown when you're presenting.</li>
+    <li><strong>Test it.</strong> Pick one region; both charts should redraw. Then click a bar in the column chart and watch the line chart cross-filter.</li>
+  </ol>
+
+  <div class="callout key">
+    <span class="lbl">● Session 1 recap</span>
+    <p><strong>Types first</strong>, then visuals, then the slicer. Line for the trend, clustered column for the comparison, slicer for control — and cross-filtering comes free.</p>
+  </div>
+
+  <div class="pager"><span></span><button class="tab-next" data-tab="s2">Next: Session 2 →</button></div>
+</div>
+</div>
+
+<!-- ================= SESSION 2 ================= -->
+<div class="tab-panel" data-panel="s2">
+<div class="content">
+
+  <h2>11.3&nbsp; Dashboard 2 — MediCare Hospital Network</h2>
+  <div class="callout eg">
+    <span class="lbl">● The brief</span>
+    <p>You're a <strong>healthcare data analyst</strong> at MediCare Hospital Network Malaysia. Management wants to monitor patient admissions and treatments over five years (2020–2024) across several branches. They need to know: which <strong>diseases</strong> are most common, how admissions <strong>trend</strong> over the years, which <strong>departments</strong> are busiest, the <strong>demographics</strong> of patients, and which <strong>states</strong> carry the highest load.</p>
+  </div>
+  <p>Use the <strong>Example 2 — Hospital</strong> sheet: Year, Month, State, Hospital, Department, Disease, Patients, AvgStay, AgeGroup, Gender.</p>
+
+  <div class="fig">
+    <div class="figtitle">Five questions → five visuals</div>
+    <svg viewBox="0 0 340 130" role="img" aria-label="Table mapping five management questions to five Power BI visuals">
+      <g font-family="Inter,sans-serif" font-size="7">
+        <g>
+          <rect x="4" y="6" width="150" height="20" rx="4" fill="#eef0fe" stroke="#c9cef7"/>
+          <text x="12" y="19" fill="#3730a3" font-weight="700">“How do admissions trend?”</text>
+          <rect x="186" y="6" width="150" height="20" rx="4" fill="#e3f7f4" stroke="#cdeee9"/>
+          <text x="194" y="19" fill="#0b6b63" font-weight="700">Line chart · Year</text>
+          <rect x="4" y="31" width="150" height="20" rx="4" fill="#eef0fe" stroke="#c9cef7"/>
+          <text x="12" y="44" fill="#3730a3" font-weight="700">“Which departments are busiest?”</text>
+          <rect x="186" y="31" width="150" height="20" rx="4" fill="#e3f7f4" stroke="#cdeee9"/>
+          <text x="194" y="44" fill="#0b6b63" font-weight="700">Column chart · Department</text>
+          <rect x="4" y="56" width="150" height="20" rx="4" fill="#eef0fe" stroke="#c9cef7"/>
+          <text x="12" y="69" fill="#3730a3" font-weight="700">“Which diseases are common?”</text>
+          <rect x="186" y="56" width="150" height="20" rx="4" fill="#e3f7f4" stroke="#cdeee9"/>
+          <text x="194" y="69" fill="#0b6b63" font-weight="700">Pie chart · Disease</text>
+          <rect x="4" y="81" width="150" height="20" rx="4" fill="#eef0fe" stroke="#c9cef7"/>
+          <text x="12" y="94" fill="#3730a3" font-weight="700">“Which states carry the load?”</text>
+          <rect x="186" y="81" width="150" height="20" rx="4" fill="#e3f7f4" stroke="#cdeee9"/>
+          <text x="194" y="94" fill="#0b6b63" font-weight="700">Filled map · State</text>
+          <rect x="4" y="106" width="150" height="20" rx="4" fill="#eef0fe" stroke="#c9cef7"/>
+          <text x="12" y="119" fill="#3730a3" font-weight="700">“Show me one group only”</text>
+          <rect x="186" y="106" width="150" height="20" rx="4" fill="#fdf3dd" stroke="#f4e4b8"/>
+          <text x="194" y="119" fill="#8a5a00" font-weight="700">Slicers · Year, Gender, Age</text>
+        </g>
+        <g stroke="#c9cde4" stroke-width="1.2" fill="none">
+          <path d="M156 16 L184 16"/><path d="M156 41 L184 41"/><path d="M156 66 L184 66"/><path d="M156 91 L184 91"/><path d="M156 116 L184 116"/>
+        </g>
+      </g>
+    </svg>
+    <p class="figcap">Start from the questions, not the chart gallery. Every visual on a good dashboard exists because someone asked something.</p>
+  </div>
+
+  <h3>Task 1 — line chart, patient trend over years</h3>
+  <ol class="steps">
+    <li>Visual: <strong>Line chart</strong>. X-axis = <strong>Year</strong>; Values = <strong>Sum of Patients</strong>.</li>
+    <li>Rename the Y-axis label to “Number of Patients”.</li>
+    <li>Title: “Patients Trend Over Years (2020–2024)”.</li>
+  </ol>
+
+  <h3>Task 2 — pie chart, patients by disease</h3>
+  <ol class="steps">
+    <li>Visual: <strong>Pie chart</strong>. Legend = <strong>Disease</strong>; Values = <strong>Sum of Patients</strong>.</li>
+    <li><span class="path">General ▸ Title</span> → “Number of Patients by Disease”.</li>
+    <li><span class="path">Visual ▸ Detail labels</span> → position <strong>Outside</strong>, show <strong>percentage</strong>.</li>
+  </ol>
+
+  <h3>Task 3 — filled map, patients by state</h3>
+  <ol class="steps">
+    <li>Insert a <strong>Filled map</strong>. Drag <strong>State</strong> → Location.</li>
+    <li>Drag <strong>Patients</strong> into the <strong>Tooltips</strong> well so the number appears on hover.</li>
+    <li><span class="path">Format ▸ Visual ▸ Fill colours</span> → click <strong>fx</strong> (conditional formatting).</li>
+    <li>Choose <strong>Gradient</strong>, based on <strong>Sum of Patients</strong>.</li>
+    <li>Pick minimum → midpoint → maximum colours, e.g. light blue → yellow → red.</li>
+  </ol>
+  <div class="callout warn">
+    <span class="lbl">● Maps need permission and clean names</span>
+    <p>Map visuals send location names to Bing to be geocoded — if maps are blank, enable them under <span class="path">File ▸ Options ▸ Security ▸ Map and filled map visuals</span>. And spelling matters: “Pulau Pinang” and “Penang” may plot as two different places, so clean state names in Power Query first (Week 5's lesson, new tool).</p>
+  </div>
+
+  <h3>Task 4 — column chart, patients by department</h3>
+  <ol class="steps">
+    <li>Visual: <strong>Column chart</strong>. X-axis = <strong>Department</strong>; Y-axis = <strong>Sum of Patients</strong>.</li>
+    <li>Customise the title, axis labels and column colour.</li>
+  </ol>
+
+  <h3>Task 5 — slicers and layout</h3>
+  <ol class="steps">
+    <li>Add a slicer with <strong>Year</strong> in the field.</li>
+    <li>Add a second slicer with <strong>Gender</strong> and <strong>Age Group</strong> — dragging both creates a hierarchy you can expand.</li>
+    <li><strong>Set the canvas area</strong> so every visual fits on one screen without scrolling.</li>
+    <li>Test every slicer, then cross-filter by clicking into the charts.</li>
+  </ol>
+  <div class="tip"><b>One screen, no scrolling.</b> A dashboard that needs scrolling isn't a dashboard — it's a report. Resize visuals until the whole story fits, and remember Week 7's design checklist: headline first, aligned grid, one meaningful accent colour.</div>
+
+  <h2>11.4&nbsp; Practice</h2>
+  <p>Both practices use the same download. Build them in Power BI Desktop and apply everything from Week 7's design section.</p>
+
+  <div class="callout try">
+    <span class="lbl">● Practice 1 · University performance dashboard</span>
+    <p>Sheet: <strong>Practice 1 — University</strong>. Management wants to analyse student performance, attendance and enrolment across faculties and campuses.</p>
+    <ul style="margin:.4rem 0 0;padding-left:1.1rem;line-height:1.85">
+      <li><strong>Line chart</strong> → enrolment trends (Year vs Students_Enrolled, by Faculty).</li>
+      <li><strong>Bar chart</strong> → average GPA by Faculty or Program.</li>
+      <li><strong>Pie chart</strong> → gender distribution.</li>
+      <li><strong>Filled map</strong> → campus locations with students enrolled.</li>
+      <li><strong>Scatter plot</strong> → GPA vs Attendance_% — is there a correlation?</li>
+      <li><strong>Slicers</strong> → Year, Campus, Faculty.</li>
+    </ul>
+  </div>
+
+  <div class="callout try">
+    <span class="lbl">● Practice 2 · Fitness centre dashboard</span>
+    <p>Sheet: <strong>Practice 2 — Fitness</strong>. A chain of fitness centres wants to understand members' habits across branches. Answer four questions:</p>
+    <ul style="margin:.4rem 0 0;padding-left:1.1rem;line-height:1.85">
+      <li><strong>Which exercise types are most popular?</strong> Column chart — X: Exercise_Type, Y: count of Member_ID.</li>
+      <li><strong>Calories burned by gender and age group?</strong> Clustered column — X: Age_Group, Y: average of Calories_Burned, Legend: Gender.</li>
+      <li><strong>Attendance trends over five years?</strong> Line chart — X: Year, Y: average Sessions_Per_Week, Legend: Branch.</li>
+      <li><strong>Does workout duration affect calories burned?</strong> Scatter — X: Duration_Min, Y: Calories_Burned, Legend: Exercise_Type; optionally size by Sessions_Per_Week.</li>
+      <li><strong>Slicers</strong> → Year, Branch, Age_Group, Exercise_Type.</li>
+    </ul>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● This is your presentation product</span>
+    <p>Practice 2 is close to what the <a href="presentation.html">presentation task</a> asks for: several visuals answering stated questions, on one screen, with slicers that reveal something the overall view hides. Build it properly now and you've rehearsed the assessment.</p>
+  </div>
+
+  <h2>Key terms &amp; definitions</h2>
+  <div class="gloss">
+    <dl>
+      <div class="row"><dt>Cross-filtering</dt><dd>Clicking a data point in one visual filters every other visual on the page.</dd></div>
+      <div class="row"><dt>Slicer</dt><dd>A dedicated filter control placed on the canvas; can be styled as a list, dropdown or tiles.</dd></div>
+      <div class="row"><dt>Date hierarchy</dt><dd>The automatic Year ▸ Quarter ▸ Month ▸ Day levels Power BI builds from a date field.</dd></div>
+      <div class="row"><dt>Filled map</dt><dd>A map visual that shades whole regions by value — a choropleth.</dd></div>
+      <div class="row"><dt>Conditional formatting (fx)</dt><dd>Setting a colour from a value rather than fixing it, e.g. a gradient across Sum of Patients.</dd></div>
+      <div class="row"><dt>Tooltip</dt><dd>The detail box shown when hovering over a data point; extra fields can be added to it.</dd></div>
+      <div class="row"><dt>Canvas</dt><dd>The dashboard page itself — its size, background and wallpaper are all formattable.</dd></div>
+      <div class="row"><dt>Data type</dt><dd>How Power BI stores a column (text, whole number, decimal, date/time); wrong types break visuals.</dd></div>
+    </dl>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <h3>✅ Quick self-check</h3>
+    <div class="q-item" data-correct="1">
+      <p>1. Your Sales column imported as Text. The most likely symptom is…</p>
+      <button class="opt">The chart won't render at all</button>
+      <button class="opt">The y-axis shows a count instead of a total</button>
+      <button class="opt">The slicer stops working</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="2">
+      <p>2. Clicking a bar in one chart and seeing the map redraw is called…</p>
+      <button class="opt">Drill-down</button>
+      <button class="opt">Conditional formatting</button>
+      <button class="opt">Cross-filtering</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="0">
+      <p>3. To shade states by patient numbers on a filled map, you use…</p>
+      <button class="opt">Fill colours → fx → Gradient on Sum of Patients</button>
+      <button class="opt">The Legend well</button>
+      <button class="opt">A pie chart on top of the map</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="1">
+      <p>4. Your dashboard needs scrolling to see everything. You should…</p>
+      <button class="opt">Leave it — more detail is better</button>
+      <button class="opt">Resize the visuals and canvas so it fits one screen</button>
+      <button class="opt">Split it across five pages</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="2">
+      <p>5. The best starting point when designing a dashboard is…</p>
+      <button class="opt">Pick the most impressive-looking visuals</button>
+      <button class="opt">Put every field on the canvas, then remove some</button>
+      <button class="opt">List the questions it must answer, then choose a visual for each</button>
+      <div class="q-fb"></div>
+    </div>
+  </div>
+
+  <div class="pager">
+    <button class="tab-prev" data-tab="s1">← Session 1</button>
+    <a href="week12.html">Week 12 →</a>
+  </div>
+</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div><strong>STA191 — Fundamentals of Data Visualization</strong><br><small>Faculty of Computer &amp; Mathematical Sciences · UiTM</small></div>
+    <div class="right">A work by <a href="https://github.com/CikSuriyati">Suriyati Ujang</a><br><small>suriyatiujang@uitm.edu.my</small></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

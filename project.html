@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STA191 Group Project (25%): the full brief, how to write each section of the case-study report, the marking rubric and a self-assessment calculator.">
+<meta name="author" content="Suriyati Ujang">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STA191 · Fundamentals of Data Visualization">
+<meta property="og:title" content="Group Project (25%) · STA191">
+<meta property="og:description" content="STA191 Group Project (25%): the full brief, how to write each section of the case-study report, the marking rubric and a self-assessment calculator.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>Group Project (25%) · STA191</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="logo">📊</span>
+      <span>STA191<small>Data Visualization</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#weeks">Weekly materials</a>
+      <a href="index.html#assessment" class="active">Assessment</a>
+      <a href="syllabus.html">Syllabus</a>
+      <a href="references.html">References</a>
+      <a href="contact.html">Contact</a>
+      <a href="week1.html" class="cta">Week 1 &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HEAD -->
+<section class="lesson-head">
+  <span class="blob blob-1"></span>
+  <span class="blob blob-2"></span>
+  <div class="lesson-inner">
+    <div class="crumb">Assessment &nbsp;›&nbsp; Group Project · 25%</div>
+    <h1>Group Project — Case-Study Report</h1>
+    <p class="sub">Work in a group of three, collect your <strong>own data</strong>, visualise it, and communicate what you found in a short scientific-style report. This is the written half of your case study; the <a href="presentation.html">presentation</a> is the spoken half.</p>
+
+    <div class="outcomes">
+      <h4>What you hand in</h4>
+      <ul>
+        <li>One report per group — <strong>Title, Abstract, Introduction, Methodology, Results, Conclusion, References</strong> (+ Appendices if any).</li>
+        <li>Built on the <strong>prescribed article template</strong>, single spacing, <strong>maximum 10 pages</strong>.</li>
+        <li>Analysis done in <strong>Google Sheets or Power BI</strong>, using <strong>primary data your group collected</strong>.</li>
+        <li>Up to <strong>two clear, measurable objectives</strong> — both answerable with tables or simple plots.</li>
+      </ul>
+    </div>
+
+    <div class="downloads">
+      <span class="dl-label">Download:</span>
+      <a class="dl-btn pdf" href="downloads/STA191 Project Report - Guidelines.pdf" download>📄 Guidelines (PDF)</a>
+      <a class="dl-btn pdf" href="downloads/STA191 Project Report - Rubric.pdf" download>📋 Rubric (PDF)</a>
+      <a class="dl-btn ppt" href="downloads/STA191 Project Report - Article Template.docx" download>📝 Article template (Word)</a>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="s1">1 · The brief</button>
+      <button class="tab-btn" data-tab="s2">2 · Writing each section</button>
+      <button class="tab-btn" data-tab="s3">3 · Rubric &amp; marks</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SESSION 1 ============ -->
+<div class="tab-panel active" data-panel="s1">
+<div class="content">
+
+  <h2>1.1&nbsp; The task in one line</h2>
+  <div class="callout key">
+    <span class="lbl">● Objective</span>
+    <p>The main goal of this group project is for students to be able to <strong>communicate an explanatory analysis with an appropriate report</strong>.</p>
+  </div>
+  <p>You are not being asked to discover something nobody has ever known. You are being asked to take a question you care about, gather data on it yourself, choose visuals that answer it honestly, and write it up so a reader understands in ten pages or fewer.</p>
+
+  <h2>1.2&nbsp; At a glance</h2>
+  <div class="scroll">
+  <table class="data">
+    <tbody>
+      <tr><td><strong>Weight</strong></td><td>25% of the course</td></tr>
+      <tr><td><strong>Group size</strong></td><td>3 members (maximum 4)</td></tr>
+      <tr><td><strong>Tools</strong></td><td>Google Spreadsheet <em>or</em> Power BI — your choice</td></tr>
+      <tr><td><strong>Data</strong></td><td><strong>Primary data only</strong> — collected by your group</td></tr>
+      <tr><td><strong>Objectives</strong></td><td>Maximum 2, clearly defined and measurable</td></tr>
+      <tr><td><strong>Content</strong></td><td>Title · Abstract · Introduction · Methodology · Results · Conclusion · References (3–5) · Appendices (if any)</td></tr>
+      <tr><td><strong>Format</strong></td><td>Prescribed template · single spacing · <strong>maximum 10 pages</strong></td></tr>
+      <tr><td><strong>Briefed</strong></td><td>Week 5</td></tr>
+      <tr><td><strong>Due</strong></td><td>Week 14, with the presentation</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout warn">
+    <span class="lbl">● Read this twice — primary vs secondary data</span>
+    <p>The <strong>report</strong> needs <strong>primary data</strong>: data your group collects yourselves, normally with a questionnaire. Downloading a ready-made file from DOSM or Kaggle is <em>secondary</em> data and does not satisfy this task. (Secondary data <em>is</em> allowed for the <a href="presentation.html">presentation</a> — the two tasks have different data rules, so don't mix them up.)</p>
+  </div>
+
+  <h2>1.3&nbsp; Choosing your objectives</h2>
+  <p>Two objectives, no more. Each one must be answerable with a table or a simple plot from the data you collected — if you cannot picture the chart, the objective is wrong.</p>
+  <div class="callout eg">
+    <span class="lbl">● Example — from the guidelines</span>
+    <p><strong>Objective 1:</strong> To describe the demographic profile of the respondents.<br>
+       <strong>Objective 2:</strong> To analyse anonymised student performance data (e.g. exam scores, attendance, GPA).</p>
+  </div>
+  <div class="two">
+    <div class="panel good">
+      <div class="tag">✓ Measurable</div>
+      <p style="font-size:.86rem;margin:0;line-height:1.7">“To compare average weekly study hours between first- and second-year diploma students at Kampus Raub.” — you know exactly what to measure, who to ask, and which chart (boxplot or clustered bar).</p>
+    </div>
+    <div class="panel bad">
+      <div class="tag">✗ Too vague</div>
+      <p style="font-size:.86rem;margin:0;line-height:1.7">“To study student life.” — nothing to count, nothing to plot, no way to tell whether you achieved it.</p>
+    </div>
+  </div>
+  <div class="tip"><b>Test:</b> write the objective, then sketch the chart that answers it on paper. If you can't sketch it in 30 seconds, rewrite the objective.</div>
+
+  <h2>1.4&nbsp; How the weeks fit together</h2>
+  <ol class="steps">
+    <li><strong>Week 5</strong> — project briefed. Form your group, agree on a topic, draft the two objectives.</li>
+    <li><strong>Weeks 6–7</strong> — build the questionnaire, pilot it on a few people, fix confusing questions, then start collecting.</li>
+    <li><strong>Weeks 8–11</strong> — clean the responses and build your tables and charts as you learn Google Sheets and Power BI.</li>
+    <li><strong>Week 12</strong> — supervision and group discussion. Bring your draft results — this is the week to catch problems.</li>
+    <li><strong>Week 13</strong> — write and polish. Abstract last.</li>
+    <li><strong>Week 14</strong> — submit the report and deliver the presentation.</li>
+  </ol>
+
+  <div class="callout try">
+    <span class="lbl">● Do this in Week 5</span>
+    <p>Before you leave the lab: names of your 3–4 members, a one-sentence topic, and the two objectives written out in full. Show them to your lecturer. A weak objective in Week 5 becomes a weak report in Week 14.</p>
+  </div>
+
+  <div class="pager"><span></span><button class="tab-next" data-tab="s2">Next: Writing each section →</button></div>
+</div>
+</div>
+
+<!-- ============ SESSION 2 ============ -->
+<div class="tab-panel" data-panel="s2">
+<div class="content">
+
+  <p class="note">Everything below comes straight from the official guidelines. Follow the order in the template, but <strong>write the Abstract last</strong>.</p>
+
+  <h2>2.1&nbsp; Title <span class="chip">0.5 weight</span></h2>
+  <p>A good title is typically <strong>10–12 words</strong> and uses descriptive terms that highlight the core content.</p>
+  <ul>
+    <li>Concise, accurate, meaningful — highlights the significant issue.</li>
+    <li>Interesting enough to attract attention, and different from the others.</li>
+    <li><strong>No abbreviations.</strong> Not too short, not too long.</li>
+    <li>It should answer: <em>What is my paper about? What techniques or designs were used? Who or what is studied?</em></li>
+  </ul>
+
+  <h2>2.2&nbsp; Abstract</h2>
+  <p>Write it <strong>after</strong> the full content is finished, in the <strong>past tense</strong>, as a <strong>single paragraph</strong> following IMRaD order.</p>
+  <ol class="steps">
+    <li>Answer “What problem are we trying to solve?” and “What motivated us?” — pull the major objectives from your Introduction.</li>
+    <li>Answer “How did we achieve the objective?” — key sentences from your Methods.</li>
+    <li>Reveal the findings — the major results.</li>
+    <li>Answer “What are the implications of our findings?”</li>
+    <li>Arrange steps 1–4 into one paragraph: <strong>Introduction → Methods → Results → Conclusions</strong>.</li>
+  </ol>
+  <div class="callout warn">
+    <span class="lbl">● An abstract must be self-contained</span>
+    <p>It must <strong>not</strong> contain: information that isn't in the paper, figures or tables, abbreviations, literature review, or citations. Check the flow reads as purpose → design → major findings → conclusions → implications.</p>
+  </div>
+
+  <h2>2.3&nbsp; Introduction <span class="chip">1.5 weight</span></h2>
+  <p>This section orients the reader — it gives them the perspective they need to understand everything that follows.</p>
+  <ul>
+    <li>Contains a review of <strong>up-to-date literature</strong>.</li>
+    <li>Discusses the <strong>objective(s) and the significance</strong> of the work.</li>
+    <li>Includes <strong>at least 3, maximum 5 citations</strong>.</li>
+  </ul>
+  <div class="fig">
+    <div class="figtitle">The five stages of an introduction</div>
+    <ol class="steps" style="margin:0">
+      <li><strong>Stage 1 — Establish the territory.</strong> Why does this topic matter at all?</li>
+      <li><strong>Stage 2 — Review what is known.</strong> What have other people already found? (cite them)</li>
+      <li><strong>Stage 3 — Show the gap.</strong> What is still missing or unclear? <em>This is the stage students skip.</em></li>
+      <li><strong>Stage 4 — State your objectives.</strong> How your study fills that gap.</li>
+      <li><strong>Stage 5 — Say what the paper does.</strong> A sentence on scope and structure.</li>
+    </ol>
+    <p class="figcap">Stage 3 is where the marks are. Use the literature review to establish a <strong>knowledge gap</strong>, then let your objectives answer it.</p>
+  </div>
+
+  <h2>2.4&nbsp; Methodology <span class="chip">1.5 weight</span></h2>
+  <p>Written in the <strong>past tense</strong> and <strong>passive voice</strong> (“a questionnaire was distributed…”, not “we sent out…”). It must contain these sub-sections:</p>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Sub-section</th><th>What to write</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Research design</strong></td><td>A simple description — e.g. a cross-sectional survey of diploma students.</td></tr>
+      <tr><td><strong>Population &amp; sampling</strong></td><td>Reference population, target sample, and sampling technique (required when using primary data).</td></tr>
+      <tr><td><strong>Instrumentation</strong></td><td>The questionnaire — its sections, number of items, scale used.</td></tr>
+      <tr><td><strong>Statistical analysis</strong></td><td>The data visualisation used to achieve each objective — and, critically, <strong>what</strong> you chose and <strong>why</strong>.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="tip"><b>The “why” is graded.</b> “A boxplot was used to compare the distribution of study hours across two groups because it shows median, spread and outliers in one view” earns marks. “A boxplot was used” does not.</div>
+
+  <h2>2.5&nbsp; Results / Findings <span class="chip">3.0 weight — the biggest</span></h2>
+  <p>This is the most important part: a <strong>critical analysis</strong> of your results, presented with tables, graphs, figures and dashboards.</p>
+  <ul>
+    <li>Provide a sufficient number of <strong>good-quality</strong> figures or tables.</li>
+    <li>Tables and figures must be <strong>complementary — never repeat the same information</strong> in both.</li>
+    <li><strong>Every table or figure must be referred to in the text.</strong> Anything not referred to should be removed.</li>
+    <li><strong>Do not paste raw software output.</strong> Summarise your results in words, using the figures to illustrate your points.</li>
+    <li>Explain the <strong>possible reasons</strong> for what you found.</li>
+  </ul>
+  <div class="two">
+    <div class="panel bad">
+      <div class="tag">✗ Screenshot dump</div>
+      <p style="font-size:.86rem;margin:0;line-height:1.7">A page of pasted Google Sheets output with the caption “Figure 3” and no sentence about it anywhere in the text.</p>
+    </div>
+    <div class="panel good">
+      <div class="tag">✓ Interpreted</div>
+      <p style="font-size:.86rem;margin:0;line-height:1.7">“Figure 3 shows that 62% of respondents studied fewer than 10 hours a week, with second-year students clustered at the lower end — possibly reflecting their heavier practical workload.”</p>
+    </div>
+  </div>
+
+  <h2>2.6&nbsp; Conclusion <span class="chip">1.5 weight</span></h2>
+  <p><strong>One paragraph only.</strong> Conclude the findings and make some recommendations.</p>
+  <ul>
+    <li>Refer back to the main purpose of the study.</li>
+    <li>Review the most important findings — reinforce the originality and significance of the work.</li>
+    <li>Stay <strong>consistent with your objectives</strong>; highlight what you achieved.</li>
+    <li>Refer <strong>only</strong> to work done in the present study.</li>
+    <li>Discuss applications and future work, and state the <strong>limitations</strong> of your study.</li>
+  </ul>
+
+  <h2>2.7&nbsp; References <span class="chip">1.0 weight</span></h2>
+  <ul>
+    <li><strong>At least 3, maximum 5</strong> references.</li>
+    <li><strong>APA 7th Edition</strong> style, formatted consistently.</li>
+    <li>Everything cited in the Introduction appears here, and nothing appears here that wasn't cited.</li>
+  </ul>
+
+  <h2>2.8&nbsp; Overall presentation <span class="chip">1.0 weight</span></h2>
+  <p>The last criterion is the report as an object: well-structured, professionally formatted, good grammar, clean visuals, and a flow that carries the reader from question to answer. Use the prescribed template, single spacing, and stay within <strong>10 pages</strong>.</p>
+
+  <div class="pager"><button class="tab-prev" data-tab="s1">← Back: The brief</button><button class="tab-next" data-tab="s3">Next: Rubric &amp; marks →</button></div>
+</div>
+</div>
+
+<!-- ============ SESSION 3 ============ -->
+<div class="tab-panel" data-panel="s3">
+<div class="content">
+
+  <h2>3.1&nbsp; How your lecturer scores it</h2>
+  <p>Each of the seven criteria is scored <strong>1–10</strong>. That score is multiplied by the criterion's weight, and the seven results are added up.</p>
+  <div class="callout key">
+    <span class="lbl">● The formula</span>
+    <p><strong>Marks awarded = Weight × Score (1–10)</strong> &nbsp;·&nbsp; Weights total 10, so the maximum total is <strong>100</strong>. That total is your project mark, which carries <strong>25%</strong> of the course.</p>
+  </div>
+
+  <h2>3.2&nbsp; What each score means</h2>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Score</th><th>Band</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><strong>9–10</strong></td><td>Excellent</td><td>Outstanding work, exceeds expectations, very clear, well-structured and accurate.</td></tr>
+      <tr><td><strong>7–8</strong></td><td>Good</td><td>Strong work with minor weaknesses; clear and mostly well-presented.</td></tr>
+      <tr><td><strong>5–6</strong></td><td>Satisfactory</td><td>Meets basic requirements; some clarity issues or lack of depth.</td></tr>
+      <tr><td><strong>3–4</strong></td><td>Weak</td><td>Below expectations; limited effort, many gaps in clarity, depth or accuracy.</td></tr>
+      <tr><td><strong>1–2</strong></td><td>Poor</td><td>Very weak or minimal effort; unclear, incomplete or irrelevant.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>3.3&nbsp; The seven criteria</h2>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>#</th><th>Criterion</th><th>Weight</th><th>Max</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Title</strong><br><small>Clear, concise and relevant to the topic</small></td><td>0.5</td><td>5</td></tr>
+      <tr><td>2</td><td><strong>Introduction</strong><br><small>Strong background, clear objectives, well-defined scope</small></td><td>1.5</td><td>15</td></tr>
+      <tr><td>3</td><td><strong>Methodology</strong><br><small>Method clearly explained, appropriate and logically structured</small></td><td>1.5</td><td>15</td></tr>
+      <tr><td>4</td><td><strong>Results / Findings</strong><br><small>Clear, accurate, well-presented with proper visualisation</small></td><td>3.0</td><td>30</td></tr>
+      <tr><td>5</td><td><strong>Conclusion</strong><br><small>Summarises findings effectively and links back to objectives</small></td><td>1.5</td><td>15</td></tr>
+      <tr><td>6</td><td><strong>References</strong><br><small>Properly formatted, relevant and sufficient</small></td><td>1.0</td><td>10</td></tr>
+      <tr><td>7</td><td><strong>Overall report presentation</strong><br><small>Structure, formatting, grammar, visuals and flow</small></td><td>1.0</td><td>10</td></tr>
+      <tr><td></td><td><strong>Total</strong></td><td><strong>10</strong></td><td><strong>100</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note"><strong>Read the weights as a plan.</strong> Results alone is worth 30 — nearly a third of the mark. Title and References together are worth 15. Spend your time accordingly.</p>
+
+  <h2>3.4&nbsp; Score yourself before you submit</h2>
+  <p>Be honest — give each criterion the score you think your lecturer would give it, and see where the mark actually goes.</p>
+  <div class="fig calc" id="calcProject">
+    <div class="figtitle">Self-assessment calculator</div>
+    <div class="scroll">
+    <table class="data">
+      <thead><tr><th>Criterion</th><th>Weight</th><th>Your score (1–10)</th><th>Marks</th></tr></thead>
+      <tbody>
+        <tr><td>Title</td><td data-w="0.5">0.5</td><td><input type="number" min="1" max="10" step="1" value="7"></td><td class="mk">3.5</td></tr>
+        <tr><td>Introduction</td><td data-w="1.5">1.5</td><td><input type="number" min="1" max="10" step="1" value="7"></td><td class="mk">10.5</td></tr>
+        <tr><td>Methodology</td><td data-w="1.5">1.5</td><td><input type="number" min="1" max="10" step="1" value="7"></td><td class="mk">10.5</td></tr>
+        <tr><td>Results / Findings</td><td data-w="3">3.0</td><td><input type="number" min="1" max="10" step="1" value="7"></td><td class="mk">21</td></tr>
+        <tr><td>Conclusion</td><td data-w="1.5">1.5</td><td><input type="number" min="1" max="10" step="1" value="7"></td><td class="mk">10.5</td></tr>
+        <tr><td>References</td><td data-w="1">1.0</td><td><input type="number" min="1" max="10" step="1" value="7"></td><td class="mk">7</td></tr>
+        <tr><td>Overall presentation</td><td data-w="1">1.0</td><td><input type="number" min="1" max="10" step="1" value="7"></td><td class="mk">7</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="calc-out">Report mark: <strong class="tot">70.0</strong> / 100 &nbsp;·&nbsp; contributes <strong class="wt">17.5</strong> / 25 to your course grade</div>
+  </div>
+
+  <h2>3.5&nbsp; How to submit</h2>
+  <div class="callout warn" id="submit">
+    <span class="lbl">● Submission — Week 14</span>
+    <p><strong>One submission per group.</strong> Upload your report as a <strong>PDF</strong> to the course submission folder, named <span class="fx">STA191_Group&lt;number&gt;_Report.pdf</span>.</p>
+    <p style="margin-top:.6rem"><strong>Submission folder: to be announced</strong> — the link will be posted here and shared in class before Week 12. Late submissions follow UiTM's standard penalty; if something goes wrong, <a href="contact.html">email me before the deadline</a>, not after.</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Academic integrity</span>
+    <p>The report must be your group's own work: cite every source in APA 7th, never fabricate or alter questionnaire data, and make sure every name on the cover belongs to someone who contributed. Read the full rules on the <a href="syllabus.html#integrity">syllabus page</a> — and if you're unsure whether something is allowed, ask before you submit.</p>
+  </div>
+
+  <h2>3.6&nbsp; Final checklist</h2>
+  <div class="callout try">
+    <span class="lbl">● Before you submit</span>
+    <ul style="margin:.4rem 0 0;padding-left:1.1rem;line-height:1.9">
+      <li>Title is 10–12 words with no abbreviations.</li>
+      <li>Abstract is one paragraph, past tense, no citations, no figures.</li>
+      <li>Introduction cites 3–5 sources and names a clear gap.</li>
+      <li>Methodology is past tense and passive, with all four sub-sections.</li>
+      <li>Every figure and table is referred to in the text — and none repeat each other.</li>
+      <li>No raw software screenshots pasted in without explanation.</li>
+      <li>Conclusion is one paragraph, tied to the objectives, with limitations.</li>
+      <li>3–5 references in APA 7th, matching the in-text citations.</li>
+      <li>Prescribed template, single spacing, <strong>10 pages or fewer</strong>.</li>
+      <li>Every member's name and student ID is on the cover.</li>
+    </ul>
+  </div>
+
+  <div class="pager"><button class="tab-prev" data-tab="s2">← Back: Writing each section</button><a href="presentation.html">Presentation task →</a></div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div><strong>STA191 — Fundamentals of Data Visualization</strong><br><small>Faculty of Computer &amp; Mathematical Sciences · UiTM</small></div>
+    <div class="right">A work by <a href="https://github.com/CikSuriyati">Suriyati Ujang</a><br><small>suriyatiujang@uitm.edu.my</small></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+/* rubric self-assessment calculator */
+document.querySelectorAll('.calc').forEach(box => {
+  const rows = box.querySelectorAll('tbody tr');
+  const tot = box.querySelector('.tot');
+  const wt  = box.querySelector('.wt');
+  const recalc = () => {
+    let sum = 0;
+    rows.forEach(r => {
+      const w = parseFloat(r.querySelector('[data-w]').dataset.w);
+      const inp = r.querySelector('input');
+      let s = parseFloat(inp.value);
+      if (isNaN(s)) s = 0;
+      s = Math.min(10, Math.max(0, s));
+      const m = w * s;
+      r.querySelector('.mk').textContent = (Math.round(m * 10) / 10).toString();
+      sum += m;
+    });
+    tot.textContent = sum.toFixed(1);
+    if (wt) wt.textContent = (sum * 0.25).toFixed(1);
+  };
+  box.querySelectorAll('input').forEach(i => i.addEventListener('input', recalc));
+  recalc();
+});
+</script>
+</body>
+</html>

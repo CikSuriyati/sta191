@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STA191 Week 8: data storytelling and storyboarding — the beginning, middle and end of a data story, narrative flow, repetition, and four tactics for checking your story works.">
+<meta name="author" content="Suriyati Ujang">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STA191 · Fundamentals of Data Visualization">
+<meta property="og:title" content="Week 8 · STA191">
+<meta property="og:description" content="STA191 Week 8: data storytelling and storyboarding — the beginning, middle and end of a data story, narrative flow, repetition, and four tactics for checking your story works.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>Week 8 · STA191</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="logo">📊</span>
+      <span>STA191<small>Data Visualization</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#weeks" class="active">Weekly materials</a>
+      <a href="index.html#assessment">Assessment</a>
+      <a href="syllabus.html">Syllabus</a>
+      <a href="references.html">References</a>
+      <a href="contact.html">Contact</a>
+      <a href="week1.html" class="cta">Week 1 &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HEAD -->
+<section class="lesson-head">
+  <span class="blob blob-1"></span>
+  <div class="lesson-inner">
+    <div class="crumb">Topic 4 · Storytelling &nbsp;›&nbsp; Week 8</div>
+    <h1>Storytelling — Make the Data Mean Something</h1>
+    <p class="sub">You can now build almost any chart. This week is about the harder half: <strong>why anyone should care</strong>. Charts show numbers; a <strong>story</strong> tells people what the numbers mean and what to do about them.</p>
+
+    <div class="outcomes">
+      <h4>By the end of this week you can…</h4>
+      <ul>
+        <li>Name the three elements of <strong>data visual storytelling</strong> and why all three are needed.</li>
+        <li><strong>Storyboard</strong> a presentation before opening any slide software.</li>
+        <li>Structure a data story with a clear <strong>beginning, middle and end</strong>.</li>
+        <li>Choose a <strong>narrative order</strong> — chronological, or conclusion-first — and know when each works.</li>
+        <li>Test your own story with <strong>horizontal logic, vertical logic, reverse storyboarding</strong> and a <strong>fresh perspective</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="callout warn" style="margin-top:1.4rem">
+      <span class="lbl">● Lab Test this week — 20%</span>
+      <p>The <strong>Lab Test</strong> is held in Week 8 and covers <strong>Chapters 1–2 and Google Sheets</strong> (Weeks 1–7). It's a practical test: you'll work with data and build charts. Format, timing and what to bring are explained <strong>in class</strong>. Passing mark is 50%.</p>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="s1">Session 1 · Storyboarding</button>
+      <button class="tab-btn" data-tab="s2">Session 2 · Narrative structure</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SESSION 1 ================= -->
+<div class="tab-panel active" data-panel="s1">
+<div class="content">
+
+  <h2>8.1&nbsp; What data visual storytelling is</h2>
+  <p>Data visual storytelling is the art of using a <strong>narrative</strong>, <strong>visuals</strong> and <strong>data</strong> to communicate insight and influence an audience. It turns complex information into a simple, clear story. Instead of just showing numbers and charts, you build a narrative that helps people understand what the data <em>means</em> — making it meaningful, relatable and actionable.</p>
+
+  <div class="fig">
+    <div class="figtitle">Three elements — you need all three</div>
+    <svg viewBox="0 0 340 170" role="img" aria-label="Three overlapping circles labelled Data, Narrative and Visuals">
+      <circle cx="120" cy="70" r="58" fill="#4f46e5" fill-opacity="0.16" stroke="#4f46e5" stroke-opacity="0.5"/>
+      <circle cx="220" cy="70" r="58" fill="#14b8a6" fill-opacity="0.16" stroke="#14b8a6" stroke-opacity="0.5"/>
+      <circle cx="170" cy="120" r="58" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-opacity="0.5"/>
+      <g font-family="Inter,sans-serif" text-anchor="middle">
+        <text x="98" y="52" font-size="10" font-weight="800" fill="#3730a3">DATA</text>
+        <text x="98" y="64" font-size="6.5" fill="#5b657f">accurate,</text>
+        <text x="98" y="73" font-size="6.5" fill="#5b657f">analysed</text>
+        <text x="243" y="52" font-size="10" font-weight="800" fill="#0b6b63">NARRATIVE</text>
+        <text x="243" y="64" font-size="6.5" fill="#5b657f">meaning &amp;</text>
+        <text x="243" y="73" font-size="6.5" fill="#5b657f">call to action</text>
+        <text x="170" y="145" font-size="10" font-weight="800" fill="#8a5a00">VISUALS</text>
+        <text x="170" y="157" font-size="6.5" fill="#5b657f">patterns made instantly clear</text>
+        <text x="170" y="88" font-size="7.5" font-weight="800" fill="#c2185b">a story</text>
+      </g>
+    </svg>
+    <p class="figcap"><strong>Data</strong> is the evidence — it must be accurate and properly analysed. <strong>Narrative</strong> explains what it means, with a beginning, middle and end. <strong>Visuals</strong> make the pattern clear without forcing anyone to decode a spreadsheet.</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Why bother</span>
+    <p>Combining the three turns a dry collection of numbers into something that <strong>resonates, is remembered, and drives a decision</strong>. A chart alone is information. A story is information people act on.</p>
+  </div>
+
+  <h2>8.2&nbsp; Storyboarding — plan before you build</h2>
+  <p>A <strong>storyboard</strong> is a visual plan of your story. It's the first step in making a clear, effective presentation — and it happens on paper, not in slide software.</p>
+  <div class="two">
+    <div class="panel bad">
+      <div class="tag">✗ What most students do</div>
+      <p style="font-size:.88rem;margin:0;line-height:1.7">Open Google Slides, start making slide 1, keep adding until it feels like enough. Result: a disorganised deck with no real point, and a main message buried on slide 14.</p>
+    </div>
+    <div class="panel good">
+      <div class="tag">✓ What to do instead</div>
+      <p style="font-size:.88rem;margin:0;line-height:1.7">Sketch a simple outline first — one box per idea. Focus on <strong>structure and flow</strong>. Establish your main point <strong>early</strong>, so the audience knows immediately why they should care.</p>
+    </div>
+  </div>
+
+  <div class="fig">
+    <div class="figtitle">A storyboard is just boxes in order</div>
+    <svg viewBox="0 0 340 120" role="img" aria-label="Six storyboard panels in sequence from problem to recommendation">
+      <g font-family="Inter,sans-serif" font-size="6.5" text-anchor="middle">
+        <g>
+          <rect x="6" y="22" width="48" height="40" rx="5" fill="#eef0fe" stroke="#c9cef7"/>
+          <text x="30" y="40" font-weight="700" fill="#3730a3">Problem</text><text x="30" y="50" fill="#5b657f">the gap</text>
+          <rect x="62" y="22" width="48" height="40" rx="5" fill="#fff" stroke="#e4e7f3"/>
+          <text x="86" y="40" font-weight="700" fill="#3730a3">Context</text><text x="86" y="50" fill="#5b657f">who &amp; when</text>
+          <rect x="118" y="22" width="48" height="40" rx="5" fill="#fff" stroke="#e4e7f3"/>
+          <text x="142" y="40" font-weight="700" fill="#3730a3">Evidence</text><text x="142" y="50" fill="#5b657f">chart 1</text>
+          <rect x="174" y="22" width="48" height="40" rx="5" fill="#fff" stroke="#e4e7f3"/>
+          <text x="198" y="40" font-weight="700" fill="#3730a3">Evidence</text><text x="198" y="50" fill="#5b657f">chart 2</text>
+          <rect x="230" y="22" width="48" height="40" rx="5" fill="#fff" stroke="#e4e7f3"/>
+          <text x="254" y="40" font-weight="700" fill="#3730a3">Solution</text><text x="254" y="50" fill="#5b657f">what works</text>
+          <rect x="286" y="22" width="48" height="40" rx="5" fill="#e3f7f4" stroke="#cdeee9"/>
+          <text x="310" y="40" font-weight="700" fill="#0b6b63">Action</text><text x="310" y="50" fill="#5b657f">next step</text>
+        </g>
+        <g stroke="#c9cde4" stroke-width="1.2">
+          <line x1="56" y1="42" x2="60" y2="42"/><line x1="112" y1="42" x2="116" y2="42"/><line x1="168" y1="42" x2="172" y2="42"/>
+          <line x1="224" y1="42" x2="228" y2="42"/><line x1="280" y1="42" x2="284" y2="42"/>
+        </g>
+        <path d="M310 70 C 310 92, 30 92, 30 74" fill="none" stroke="#c2185b" stroke-width="1.4" stroke-dasharray="3 3"/>
+        <text x="170" y="104" font-size="6.5" font-weight="700" fill="#c2185b">…or move the main idea to the front, so nobody waits to hear it</text>
+      </g>
+    </svg>
+    <p class="figcap">If your main idea only appears in the final box, consider <strong>starting</strong> with it — so the audience grasps the key message early and knows why it matters to them.</p>
+  </div>
+
+  <h2>8.3&nbsp; The beginning — set the context</h2>
+  <p>Open by introducing the situation. Five questions give you everything you need:</p>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Element</th><th>The question to answer</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Setting</strong></td><td>When and where does the story take place?</td></tr>
+      <tr><td><strong>Main character</strong></td><td>Who is taking action? (link them to your audience)</td></tr>
+      <tr><td><strong>Imbalance</strong></td><td>What has changed, or created the problem?</td></tr>
+      <tr><td><strong>Balance</strong></td><td>What outcome do we want?</td></tr>
+      <tr><td><strong>Solution</strong></td><td>How will the change happen?</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout warn">
+    <span class="lbl">● The problem statement carries the whole story</span>
+    <p>Problems and conflict create interest and keep an audience engaged. If the problem isn't clear, the story won't hold attention. Frame it around <strong>the audience's</strong> problem so they feel connected to the solution — and open by showing the <strong>gap</strong> between the situation now and what could be.</p>
+  </div>
+
+  <div class="callout eg">
+    <span class="lbl">● Example — Department of Science project</span>
+    <p><strong>Setting:</strong> the national Department of Science, 2025.<br>
+       <strong>Main character:</strong> the Department's research team.<br>
+       <strong>Imbalance:</strong> research findings aren't reaching the public — the reports are too technical to understand.<br>
+       <strong>Balance:</strong> the public and policymakers can clearly understand and use the research.<br>
+       <strong>Solution:</strong> use storyboarding and data storytelling to present findings simply and engagingly.</p>
+  </div>
+
+  <h2>8.4&nbsp; The middle — show what could be</h2>
+  <p>Having set the scene, convince the audience why action is needed. This is where your charts live. Keep the focus on the audience: why it matters to <em>them</em>, and what role <em>they</em> can play.</p>
+  <ul>
+    <li>Give clear examples of the problem.</li>
+    <li><strong>Show data that proves the issue exists</strong> — supported by your visualisations.</li>
+    <li>Explain what happens if no action is taken.</li>
+    <li>Share the possible solutions.</li>
+    <li>Highlight the benefits of the one you recommend.</li>
+    <li>Show the audience why they're in the right position to make the change.</li>
+  </ul>
+  <div class="tip"><b>This is where your Week 5–7 work goes.</b> Every chart in the middle should be answering one of the points above. If a chart doesn't advance the argument, it belongs in the appendix — or nowhere.</div>
+
+  <h2>8.5&nbsp; The end — call to action</h2>
+  <p>Every story needs an ending, and a data story ends with a <strong>call to action</strong>. Be clear about what you want the audience to do with what you've shared. A strong ending loops back to the beginning: remind them of the problem, show why action is urgent, and finish with the next step.</p>
+
+  <div class="callout key">
+    <span class="lbl">● Session 1 recap</span>
+    <p>Data + narrative + visuals = a story. <strong>Storyboard on paper first</strong>, main point early. Beginning sets the context and the problem; the middle proves it with data and offers a solution; the end asks for action.</p>
+  </div>
+
+  <div class="pager"><span></span><button class="tab-next" data-tab="s2">Next: Session 2 →</button></div>
+</div>
+</div>
+
+<!-- ================= SESSION 2 ================= -->
+<div class="tab-panel" data-panel="s2">
+<div class="content">
+
+  <h2>8.6&nbsp; Narrative structure — order changes meaning</h2>
+  <p>Narrative structure is how a story is organised: which events are included, and in what order. <strong>Change the order and you change how the story is understood.</strong></p>
+  <p>A <em>report</em> presents facts directly. A <em>narrative</em> reveals them gradually — and that step-by-step reveal creates curiosity, keeps an audience engaged, and makes the meaning clearer. Without structure, data and words carry very little meaning; each section should make its purpose obvious so listeners can focus on the part that matters to them.</p>
+
+  <h2>8.7&nbsp; Two ways to order it</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Chronological</h3>
+      <p style="font-size:.9rem">Walk through the work as it happened:</p>
+      <p class="fx" style="display:block;line-height:1.9">identify a problem → gather data → analyse → reach a conclusion → recommend an action</p>
+      <p style="font-size:.86rem;color:var(--muted)">Natural for a written report, where the reader can see how you got there.</p>
+    </div>
+    <div class="card">
+      <h3>Conclusion first</h3>
+      <p style="font-size:.9rem">Lead with the answer, then justify it:</p>
+      <p class="fx" style="display:block;line-height:1.9">state what you want them to know or do → present the key points that support it → explain why it matters to them</p>
+      <p style="font-size:.86rem;color:var(--muted)">Stronger for a presentation — it's clear from the first minute why the story matters.</p>
+    </div>
+  </div>
+
+  <h2>8.8&nbsp; The power of repetition</h2>
+  <p>Repetition helps people remember. The structure is simple, and it works:</p>
+  <ol class="steps">
+    <li><strong>Tell them what you'll say</strong> — in the introduction.</li>
+    <li><strong>Say it</strong> — in the main content.</li>
+    <li><strong>Remind them what you said</strong> — in the conclusion.</li>
+  </ol>
+  <div class="callout eg">
+    <span class="lbl">● Example — science learning programme</span>
+    <p><strong>Introduction:</strong> “Today we'll look at why students are losing interest in science, and how a new hands-on programme can help.”<br>
+       <strong>Main content:</strong> show the data on falling scores, explain the new programme, share results from other schools.<br>
+       <strong>Conclusion:</strong> “To sum up: students are struggling, the programme works, and we should adopt it to make science exciting again.”</p>
+  </div>
+  <div class="callout warn">
+    <span class="lbl">● Repetition ≠ duplication</span>
+    <p>Repeating the <em>message</em> helps the audience. Repeating the <em>evidence</em> does not — never show the same numbers as both a table and a chart. It will feel unnecessary to you because you already know the content; for the audience, hearing the message three times is what makes it stick.</p>
+  </div>
+
+  <h2>8.9&nbsp; Four tactics to check your story works</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>① Horizontal logic</h3>
+      <p>Ideas flow from one to the next like links in a chain — read only the slide titles and the argument should still make sense.</p>
+      <p style="font-size:.86rem;color:var(--muted)"><em>Example:</em> problem (students losing interest) → evidence (low scores) → solution (hands-on programme).</p>
+    </div>
+    <div class="card">
+      <h3>② Vertical logic</h3>
+      <p>Everything on a single slide reinforces itself: content supports the title, words support the image, and the other way round.</p>
+      <p style="font-size:.86rem;color:var(--muted)"><em>Example:</em> if the title says “students are bored with science,” the slide shows the survey results that prove it.</p>
+    </div>
+    <div class="card">
+      <h3>③ Reverse storyboarding</h3>
+      <p>Start from your conclusion and work backwards, checking that everything genuinely supports it. The result should read like an outline of your story.</p>
+      <p style="font-size:.86rem;color:var(--muted)"><em>Example:</em> conclusion = “we must adopt the new programme” → confirm the data, examples and story all lead there.</p>
+    </div>
+    <div class="card">
+      <h3>④ Fresh perspective</h3>
+      <p>Ask someone unfamiliar with the project to review it. If they can tell you the key message, your flow works. If they can't, it doesn't.</p>
+      <p style="font-size:.86rem;color:var(--muted)"><em>Example:</em> let a friend outside your group read your slides before you present.</p>
+    </div>
+  </div>
+  <p class="note">Use one tactic, combine several, or invent your own flow. What matters is only this: <strong>can the audience clearly understand the message?</strong></p>
+
+  <h2>8.10&nbsp; Using this in your assessments</h2>
+  <p>This chapter is not theory you'll forget after the test — it's the backbone of both Week 14 tasks.</p>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Where</th><th>How to apply it</th></tr></thead>
+    <tbody>
+      <tr><td><a href="project.html"><strong>Group project report</strong></a></td><td>Chronological order fits the report structure: Introduction (problem &amp; gap) → Methodology → Results (evidence) → Conclusion (recommendation). The <em>Introduction</em> section is your story's beginning.</td></tr>
+      <tr><td><a href="presentation.html"><strong>Presentation</strong></a></td><td>Try <strong>conclusion first</strong> — open with your headline insight, then let the dashboard prove it. Use the tell/say/remind structure across your 15 minutes.</td></tr>
+      <tr><td><strong>Both</strong></td><td>Run <strong>reverse storyboarding</strong> before you submit, and get a <strong>fresh perspective</strong> from someone outside your group.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout try">
+    <span class="lbl">● Try it · Storyboard your own project</span>
+    <p>On paper, draw six boxes. Fill them in for <em>your</em> group project: problem, context, evidence 1, evidence 2, solution, call to action. Then ask a member of another group to read only your box titles. Can they tell you your main message? If not, reorder the boxes before you build a single slide.</p>
+  </div>
+
+  <h2>Key terms &amp; definitions</h2>
+  <div class="gloss">
+    <dl>
+      <div class="row"><dt>Data visual storytelling</dt><dd>Using narrative, visuals and data together to communicate insight and influence an audience.</dd></div>
+      <div class="row"><dt>Storyboard</dt><dd>A visual plan of a story — one box per idea — made before any slides are built.</dd></div>
+      <div class="row"><dt>Imbalance</dt><dd>The change or problem that creates tension at the start of the story.</dd></div>
+      <div class="row"><dt>Balance</dt><dd>The outcome you want — where the story is heading.</dd></div>
+      <div class="row"><dt>Call to action</dt><dd>The explicit next step you want the audience to take, given at the end.</dd></div>
+      <div class="row"><dt>Narrative structure</dt><dd>Which events are included in a story and in what order; changing the order changes the meaning.</dd></div>
+      <div class="row"><dt>Horizontal logic</dt><dd>Each main point flows into the next, so the titles alone tell the story.</dd></div>
+      <div class="row"><dt>Vertical logic</dt><dd>Everything on one slide reinforces the slide's title and the other content on it.</dd></div>
+      <div class="row"><dt>Reverse storyboarding</dt><dd>Starting from the conclusion and checking backwards that all content supports it.</dd></div>
+    </dl>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <h3>✅ Quick self-check</h3>
+    <div class="q-item" data-correct="2">
+      <p>1. The three elements of data visual storytelling are…</p>
+      <button class="opt">Colour, font and layout</button>
+      <button class="opt">Tables, charts and dashboards</button>
+      <button class="opt">Data, narrative and visuals</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="1">
+      <p>2. When should you start building slides?</p>
+      <button class="opt">Immediately — you can reorganise later</button>
+      <button class="opt">After you've storyboarded the structure on paper</button>
+      <button class="opt">Only after the data is fully collected and analysed twice</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="0">
+      <p>3. “Imbalance” in a data story means…</p>
+      <button class="opt">The change or problem that creates the tension</button>
+      <button class="opt">An unequal y-axis scale</button>
+      <button class="opt">Too many charts on one slide</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="1">
+      <p>4. Reading only your slide <em>titles</em> should still tell the story. That's…</p>
+      <button class="opt">Vertical logic</button>
+      <button class="opt">Horizontal logic</button>
+      <button class="opt">Reverse storyboarding</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="2">
+      <p>5. For a 15-minute presentation, the usually stronger order is…</p>
+      <button class="opt">Every detail in the order you did the work</button>
+      <button class="opt">Charts first, explanation later</button>
+      <button class="opt">Conclusion first, then the evidence supporting it</button>
+      <div class="q-fb"></div>
+    </div>
+  </div>
+
+  <div class="pager">
+    <button class="tab-prev" data-tab="s1">← Session 1</button>
+    <a href="week9.html">Week 9 →</a>
+  </div>
+</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div><strong>STA191 — Fundamentals of Data Visualization</strong><br><small>Faculty of Computer &amp; Mathematical Sciences · UiTM</small></div>
+    <div class="right">A work by <a href="https://github.com/CikSuriyati">Suriyati Ujang</a><br><small>suriyatiujang@uitm.edu.my</small></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

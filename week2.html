@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STA191 Week 2: effective visuals and reporting — using tables, figures and text to present data clearly.">
+<meta name="author" content="Suriyati Ujang">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STA191 · Fundamentals of Data Visualization">
+<meta property="og:title" content="Week 2 · STA191">
+<meta property="og:description" content="STA191 Week 2: effective visuals and reporting — using tables, figures and text to present data clearly.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>Week 2 · Effective Visual &amp; Reporting · STA191</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="logo">📊</span><span>STA191<small>Data Visualization</small></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#weeks" class="active">Weekly materials</a>
+      <a href="index.html#assessment">Assessment</a>
+      <a href="syllabus.html">Syllabus</a>
+      <a href="references.html">References</a>
+      <a href="contact.html">Contact</a>
+      <a href="week1.html" class="cta">Week 1 &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson-head">
+  <span class="blob blob-1"></span>
+  <div class="lesson-inner">
+    <div class="crumb">Topic 2 · Effective Visuals &amp; Reporting &nbsp;›&nbsp; Week 2</div>
+    <h1>Effective Visual &amp; Reporting</h1>
+    <p class="sub">You found the gem in Week 1. This week is about <strong>showing it well</strong> — choosing between a table, a figure or plain text, and designing each so the message is instant.</p>
+
+    <div class="outcomes">
+      <h4>By the end of this week you can…</h4>
+      <ul>
+        <li>Decide when to use a <strong>table</strong>, a <strong>figure</strong>, or plain <strong>text</strong>.</li>
+        <li>Apply the rules of effective reporting — complementary, referenced, explained.</li>
+        <li>Design clean tables (combine, divide, declutter) and clear figures (labels, legends, units).</li>
+        <li>Use a heatmap to reveal patterns hiding inside a table.</li>
+      </ul>
+    </div>
+
+    <div class="downloads">
+      <span class="dl-label">Download this week:</span>
+      <a class="dl-btn pdf" href="downloads/STA191 Week 2 - Effective Visual and Reporting (Notes).pdf" download>📄 Notes (PDF)</a>
+      <a class="dl-btn ppt" href="downloads/STA191 Week 2 - Effective Visual and Reporting (Slides).pptx" download>📊 Slides (PPTX)</a>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="s1">Session 1 · Table, figure or text?</button>
+      <button class="tab-btn" data-tab="s2">Session 2 · Designing clean tables &amp; figures</button>
+    </div>
+  </div>
+</section>
+
+<!-- SESSION 1 -->
+<div class="tab-panel active" data-panel="s1">
+<div class="content">
+
+  <h2>2.1&nbsp; A good analysis, badly reported, persuades no one</h2>
+  <p>By now you can dig through data and find something worth saying. But the audience never sees your effort — they only see the <em>final</em> table or chart. Effective reporting is the craft of making that final piece do the talking, quickly and honestly.</p>
+
+  <div class="callout key">
+    <span class="lbl">● Key idea</span>
+    <p>Three ways to present data — <strong>text, tables, figures</strong> — each has a job. Choosing the wrong one buries your message even when the numbers are correct.</p>
+  </div>
+
+  <h2>2.2&nbsp; Text, table, or figure — how to choose</h2>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Use…</th><th>When you have…</th><th>Because…</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Plain text</strong></td><td>Only one or two numbers</td><td>A sentence is faster than a whole chart.</td></tr>
+      <tr><td><strong>A table</strong></td><td>Exact values, several variables or units</td><td>Readers can look up precise figures.</td></tr>
+      <tr><td><strong>A figure</strong></td><td>A trend, comparison or pattern</td><td>Shape is read instantly; numbers are not.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout eg">
+    <span class="lbl">● Example · One report, three choices</span>
+    <p>A university open-day report on the Diploma in Statistics:</p>
+    <ul>
+      <li><strong>Text:</strong> “Intake grew from 120 students in 2024 to 168 in 2026.” (two numbers — no chart needed)</li>
+      <li><strong>Table:</strong> intake by <em>programme</em> and <em>year</em> with exact counts — readers want the precise figures.</li>
+      <li><strong>Figure:</strong> a line chart of total intake 2018–2026 — the upward <em>trend</em> is the story.</li>
+    </ul>
+  </div>
+
+  <div class="fig">
+    <div class="figtitle">The same data, three ways — Diploma intake</div>
+    <div class="three">
+      <div class="panel">
+        <div class="plabel">As text</div>
+        <p class="big">“In 2026, intake reached <strong>168</strong> students — up from 120 in 2022, a <strong>40% rise</strong>.”</p>
+        <p style="font-size:.76rem;color:var(--muted);margin:.5rem 0 0">Best when it's just one or two numbers.</p>
+      </div>
+      <div class="panel">
+        <div class="plabel">As a table</div>
+        <table>
+          <tr><th>Year</th><th>Students</th></tr>
+          <tr><td>2022</td><td>120</td></tr>
+          <tr><td>2023</td><td>138</td></tr>
+          <tr><td>2024</td><td>145</td></tr>
+          <tr><td>2025</td><td>156</td></tr>
+          <tr><td>2026</td><td>168</td></tr>
+        </table>
+        <p style="font-size:.76rem;color:var(--muted);margin:.5rem 0 0">Best for exact values.</p>
+      </div>
+      <div class="panel">
+        <div class="plabel">As a figure</div>
+        <svg viewBox="0 0 230 132" role="img" aria-label="Line chart of intake rising from 2022 to 2026">
+          <line x1="25" y1="105" x2="218" y2="105" stroke="#c9cde4" stroke-width="1"/>
+          <polyline points="30,105 75,73 120,61 165,41 205,20" fill="none" stroke="#14b8a6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <g fill="#0d9488">
+            <circle cx="30" cy="105" r="3"/><circle cx="75" cy="73" r="3"/><circle cx="120" cy="61" r="3"/><circle cx="165" cy="41" r="3"/><circle cx="205" cy="20" r="3.5"/>
+          </g>
+          <g fill="#5b657f" font-size="8" text-anchor="middle" font-family="Inter,sans-serif">
+            <text x="30" y="118">’22</text><text x="75" y="118">’23</text><text x="120" y="118">’24</text><text x="165" y="118">’25</text><text x="205" y="118">’26</text>
+          </g>
+        </svg>
+        <p style="font-size:.76rem;color:var(--muted);margin:.2rem 0 0;text-align:center">Best for showing the trend.</p>
+      </div>
+    </div>
+    <p class="figcap">Identical numbers. Text answers "how much?", the table gives every value, and the figure shows the <em>trend</em> at a glance — choose the form that fits your message.</p>
+  </div>
+
+  <h2>2.3&nbsp; Four rules of effective reporting</h2>
+  <ol>
+    <li><strong>Complementary, not repetitive.</strong> A table and a chart should add to each other, never show the same numbers twice.</li>
+    <li><strong>Every table and figure is referenced in the text.</strong> If you never mention it, delete it.</li>
+    <li><strong>Summarise in words, illustrate with the visual.</strong> Tell the reader what to notice.</li>
+    <li><strong>Explain the unexpected.</strong> A surprising dip or spike needs a sentence of “why”.</li>
+  </ol>
+
+  <div class="callout key">
+    <span class="lbl">● Referencing phrases you can reuse</span>
+    <p><em>“Table 1 shows…”, “As illustrated in Figure 2…”, “From Table 3, we see that…”, “Figure 4 compares…”.</em> Every visual earns its place by being pointed to.</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="lbl">● Watch out</span>
+    <p>The most common student error is a table <em>and</em> a chart of the identical numbers, back to back. That's repetition, not reporting — pick the one that carries the message, or make them complementary (table for exact values, chart for the trend).</p>
+  </div>
+
+  <div class="callout try">
+    <span class="lbl">● Try it · Text, table or figure?</span>
+    <p>For each, decide the best format: (a) the single fact that 92% of graduates found jobs; (b) monthly e-wallet transactions over three years; (c) exact fees for six different diploma programmes. Justify each choice in one line.</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Session 1 recap</span>
+    <p>Match the format to the message: <strong>text</strong> for one or two numbers, a <strong>table</strong> for exact values, a <strong>figure</strong> for a trend or comparison. Then follow the four rules — complementary (not repetitive), referenced in the text, summarised in words, and explained where surprising.</p>
+  </div>
+
+  <div class="pager"><span></span><button class="tab-next" data-tab="s2">Next: Session 2 →</button></div>
+</div>
+</div>
+
+<!-- SESSION 2 -->
+<div class="tab-panel" data-panel="s2">
+<div class="content">
+
+  <h2>2.4&nbsp; Designing tables that get read</h2>
+  <p>A table works when the <em>data</em> stands out and the decoration disappears. Four habits do most of the work:</p>
+  <ul>
+    <li><strong>Combine</strong> repetitive tables into one so readers can compare at a glance.</li>
+    <li><strong>Divide</strong> large data into clearly, accurately titled columns.</li>
+    <li><strong>Declutter</strong> — light borders or white space, never heavy gridlines competing with the numbers.</li>
+    <li><strong>Move bulky data to an appendix</strong> if a full table would overwhelm the page.</li>
+  </ul>
+
+  <div class="callout key">
+    <span class="lbl">● Key idea</span>
+    <p>Borders should help reading, not shout. Let the data sit in the foreground; the table itself should almost vanish.</p>
+  </div>
+
+  <div class="fig">
+    <div class="figtitle">Same table — cluttered vs decluttered</div>
+    <div class="two">
+      <div class="panel bad">
+        <div class="tag">✗ Cluttered</div>
+        <table style="width:100%;border-collapse:collapse;font-size:.82rem">
+          <tr><th style="border:2px solid #b02a4a;background:#e11d63;color:#fff;padding:.4rem;font-weight:800">BRANCH</th><th style="border:2px solid #b02a4a;background:#e11d63;color:#fff;padding:.4rem;font-weight:800">SALES (RM)</th></tr>
+          <tr><td style="border:2px solid #b02a4a;background:#fbd6e1;padding:.4rem;font-weight:700">Ampang</td><td style="border:2px solid #b02a4a;background:#fbd6e1;padding:.4rem;font-weight:700">12,400</td></tr>
+          <tr><td style="border:2px solid #b02a4a;background:#f7b8ca;padding:.4rem;font-weight:700">Bangi</td><td style="border:2px solid #b02a4a;background:#f7b8ca;padding:.4rem;font-weight:700">9,800</td></tr>
+          <tr><td style="border:2px solid #b02a4a;background:#fbd6e1;padding:.4rem;font-weight:700">Cheras</td><td style="border:2px solid #b02a4a;background:#fbd6e1;padding:.4rem;font-weight:700">15,100</td></tr>
+        </table>
+      </div>
+      <div class="panel good">
+        <div class="tag">✓ Decluttered</div>
+        <table style="width:100%;border-collapse:collapse;font-size:.82rem">
+          <tr><th style="border-bottom:2px solid #0d9488;color:#0b6b63;padding:.4rem;text-align:left">Branch</th><th style="border-bottom:2px solid #0d9488;color:#0b6b63;padding:.4rem;text-align:right">Sales (RM)</th></tr>
+          <tr><td style="border-bottom:1px solid #e5e8f2;padding:.4rem">Ampang</td><td style="border-bottom:1px solid #e5e8f2;padding:.4rem;text-align:right">12,400</td></tr>
+          <tr><td style="border-bottom:1px solid #e5e8f2;padding:.4rem">Bangi</td><td style="border-bottom:1px solid #e5e8f2;padding:.4rem;text-align:right">9,800</td></tr>
+          <tr><td style="border-bottom:1px solid #e5e8f2;padding:.4rem">Cheras</td><td style="border-bottom:1px solid #e5e8f2;padding:.4rem;text-align:right">15,100</td></tr>
+        </table>
+      </div>
+    </div>
+    <p class="figcap">Same numbers. Heavy borders, shading and bold everywhere fight the data; light borders and white space let the numbers lead.</p>
+  </div>
+
+  <h2>2.5&nbsp; The heatmap — a table you can <em>see</em></h2>
+  <p>A heatmap (highlight table) keeps the exact numbers but adds colour: darker means higher. Your eye finds the highs and lows before you read a single value.</p>
+
+  <div class="demo">
+    <h4>🔎 See it for yourself</h4>
+    <p class="q">Which state had the highest SPM Add-Maths pass rate? Scan the plain table first…</p>
+    <div class="scroll">
+      <table class="data">
+        <thead><tr><th>State</th><th>2024</th><th>2025</th><th>2026</th></tr></thead>
+        <tbody>
+          <tr><td>Selangor</td><td>72</td><td>75</td><td>78</td></tr>
+          <tr><td>Pahang</td><td>61</td><td>64</td><td>69</td></tr>
+          <tr><td>Johor</td><td>68</td><td>66</td><td>71</td></tr>
+          <tr><td>Kelantan</td><td>55</td><td>58</td><td>63</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Now colour the same numbers — the pattern (and Selangor’s lead) jumps out.</p>
+    <button class="btn btn-primary" data-reveal="heatBox">Turn on heatmap →</button>
+    <div id="heatBox" style="display:none;margin-top:1rem">
+      <table class="heat">
+        <thead><tr><th></th><th>2024</th><th>2025</th><th>2026</th></tr></thead>
+        <tbody>
+          <tr><td class="label">Selangor</td><td class="h" style="background:#0d9488">72</td><td class="h" style="background:#0b7d72">75</td><td class="h" style="background:#0a6a61">78</td></tr>
+          <tr><td class="label">Pahang</td><td class="h" style="background:#7fccc4">61</td><td class="h" style="background:#5cbfb4">64</td><td class="h" style="background:#2ba99b">69</td></tr>
+          <tr><td class="label">Johor</td><td class="h" style="background:#43b3a7">68</td><td class="h" style="background:#66c3ba">66</td><td class="h" style="background:#1fa294">71</td></tr>
+          <tr><td class="label">Kelantan</td><td class="h" style="background:#bfe6e1;color:#0b6b63">55</td><td class="h" style="background:#a8ddd6;color:#0b6b63">58</td><td class="h" style="background:#7fccc4">63</td></tr>
+        </tbody>
+      </table>
+      <p class="hint" style="margin-top:.5rem">Darker = higher. Same numbers, but now you read the story in a second — and every year is improving.</p>
+    </div>
+  </div>
+
+  <h2>2.6&nbsp; Designing figures that are clear</h2>
+  <ul>
+    <li><strong>Make the image clear</strong> — legible fonts, sharp lines, readable against the background.</li>
+    <li><strong>Use a legend</strong> to carry the key message and explain any symbols.</li>
+    <li><strong>Label everything that matters</strong> — both axes, each series, the important points.</li>
+    <li><strong>Specify details</strong> — units on every quantity, scale bars on maps.</li>
+  </ul>
+
+  <div class="callout eg">
+    <span class="lbl">● Example · A figure that fixed itself</span>
+    <p>A Ramadan-bazaar sales chart labelled only “Amount” confused every reader. Adding the unit (<em>RM</em>), a title (“Daily stall sales, week 1”), and a one-line legend turned it from decoration into evidence — nothing about the data changed, only the labelling.</p>
+  </div>
+
+  <div class="fig">
+    <div class="figtitle">Same chart — unlabelled vs labelled</div>
+    <div class="two">
+      <div class="panel bad">
+        <div class="tag">✗ No labels</div>
+        <svg viewBox="0 0 170 105" aria-label="Unlabelled bar chart">
+          <rect x="18" y="48" width="22" height="37" fill="#b9c0d4"/><rect x="50" y="38" width="22" height="47" fill="#b9c0d4"/><rect x="82" y="41" width="22" height="44" fill="#b9c0d4"/><rect x="114" y="25" width="22" height="60" fill="#b9c0d4"/><rect x="146" y="15" width="22" height="70" fill="#b9c0d4"/>
+        </svg>
+        <p style="font-size:.74rem;color:var(--rose-ink);margin:.3rem 0 0">Amount of what? Which days? What units?</p>
+      </div>
+      <div class="panel good">
+        <div class="tag">✓ Fully labelled</div>
+        <svg viewBox="0 0 190 120" aria-label="Labelled bar chart of daily stall sales">
+          <text x="95" y="12" fill="#0b6b63" font-size="8.5" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Daily stall sales (RM), week 1</text>
+          <line x1="30" y1="22" x2="30" y2="92" stroke="#c9cde4" stroke-width="1"/><line x1="30" y1="92" x2="180" y2="92" stroke="#c9cde4" stroke-width="1"/>
+          <g fill="#5b657f" font-size="7" text-anchor="end" font-family="Inter,sans-serif"><text x="27" y="25">600</text><text x="27" y="59">300</text><text x="27" y="92">0</text></g>
+          <rect x="40" y="55" width="20" height="37" fill="#14b8a6"/><rect x="68" y="45" width="20" height="47" fill="#14b8a6"/><rect x="96" y="48" width="20" height="44" fill="#14b8a6"/><rect x="124" y="32" width="20" height="60" fill="#14b8a6"/><rect x="152" y="22" width="20" height="70" fill="#14b8a6"/>
+          <g fill="#5b657f" font-size="7" text-anchor="middle" font-family="Inter,sans-serif"><text x="50" y="101">Mon</text><text x="78" y="101">Tue</text><text x="106" y="101">Wed</text><text x="134" y="101">Thu</text><text x="162" y="101">Fri</text></g>
+        </svg>
+        <p style="font-size:.74rem;color:var(--accent-ink);margin:.3rem 0 0">Title, axis, units and day labels — now it's evidence.</p>
+      </div>
+    </div>
+    <p class="figcap">Identical bars. Labels (title, axes, units, categories) are what turn a shape into a message a reader can trust.</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="lbl">● Common mistakes</span>
+    <p>Chartjunk (heavy borders, background shading, 3D), figures with no units, and unreferenced visuals. Each adds effort for the reader and subtracts trust.</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Session 2 recap</span>
+    <p>Design tables so the data leads — combine, divide, declutter. A <strong>heatmap</strong> turns a grid of numbers into an instant pattern. Label figures fully (axes, units, legend) and cut the chartjunk.</p>
+  </div>
+
+  <h2>Key terms &amp; definitions</h2>
+  <div class="gloss">
+    <dl>
+      <div class="row"><dt>Complementary presentation</dt><dd>A table and a figure that add to each other — never showing the same numbers twice.</dd></div>
+      <div class="row"><dt>Referencing</dt><dd>Pointing to every table/figure in the text ("Table 1 shows…"); unreferenced visuals are removed.</dd></div>
+      <div class="row"><dt>Declutter</dt><dd>Removing heavy borders, shading and gridlines so the data stands out.</dd></div>
+      <div class="row"><dt>Heatmap (highlight table)</dt><dd>A table coloured by value — darker = higher — to reveal highs, lows and patterns at a glance.</dd></div>
+      <div class="row"><dt>Legend</dt><dd>The key that explains a figure's colours and symbols and carries its main message.</dd></div>
+      <div class="row"><dt>Chartjunk</dt><dd>Decorative clutter (3D, shadows, rainbow palettes) that adds effort but no meaning.</dd></div>
+    </dl>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <h3>✅ Quick self-check</h3>
+    <div class="q-item" data-correct="2">
+      <p>1. You need to report six programmes’ exact fees. Best format?</p>
+      <button class="opt">A pie chart</button>
+      <button class="opt">One sentence of text</button>
+      <button class="opt">A table</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="0">
+      <p>2. A figure appears in your report but is never mentioned in the text. You should…</p>
+      <button class="opt">Remove it or reference it</button>
+      <button class="opt">Leave it — more visuals is better</button>
+      <button class="opt">Add a matching table of the same numbers</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="1">
+      <p>3. What does a heatmap add to an ordinary table?</p>
+      <button class="opt">Exact numbers it didn’t have before</button>
+      <button class="opt">Colour that reveals highs and lows at a glance</button>
+      <button class="opt">A zero baseline</button>
+      <div class="q-fb"></div>
+    </div>
+  </div>
+
+  <div class="pager">
+    <button class="tab-prev" data-tab="s1">← Session 1</button>
+    <a href="week3.html">Week 3 →</a>
+  </div>
+</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div><strong>STA191 — Fundamentals of Data Visualization</strong><br><small>Faculty of Computer &amp; Mathematical Sciences · UiTM</small></div>
+    <div class="right">A work by <a href="https://github.com/CikSuriyati">Suriyati Ujang</a><br><small>suriyatiujang@uitm.edu.my</small></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

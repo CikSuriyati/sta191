@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STA191 Week 9: getting started with Microsoft Power BI — install Power BI Desktop, import and transform data, and build your first pie chart and scatter plot with a trendline.">
+<meta name="author" content="Suriyati Ujang">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STA191 · Fundamentals of Data Visualization">
+<meta property="og:title" content="Week 9 · STA191">
+<meta property="og:description" content="STA191 Week 9: getting started with Microsoft Power BI — install Power BI Desktop, import and transform data, and build your first pie chart and scatter plot with a trendline.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>Week 9 · STA191</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="logo">📊</span>
+      <span>STA191<small>Data Visualization</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#weeks" class="active">Weekly materials</a>
+      <a href="index.html#assessment">Assessment</a>
+      <a href="syllabus.html">Syllabus</a>
+      <a href="references.html">References</a>
+      <a href="contact.html">Contact</a>
+      <a href="week1.html" class="cta">Week 1 &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HEAD -->
+<section class="lesson-head">
+  <span class="blob blob-1"></span>
+  <div class="lesson-inner">
+    <div class="crumb">Topic 5 · Power BI &nbsp;›&nbsp; Week 9</div>
+    <h1>Power BI — Getting Started</h1>
+    <p class="sub">New tool, same thinking. Everything you learned about choosing charts still applies — you're just building them in <strong>Microsoft Power BI</strong> now, which handles bigger data and produces the interactive dashboards your <a href="presentation.html">presentation task</a> asks for.</p>
+
+    <div class="outcomes">
+      <h4>By the end of this week you can…</h4>
+      <ul>
+        <li>Explain the difference between <strong>Power BI Desktop</strong> and <strong>Power BI Service</strong>.</li>
+        <li>Install Power BI Desktop and sign in with your <strong>UiTM student email</strong>.</li>
+        <li><strong>Import</strong> an Excel file and clean it in <strong>Power Query</strong> before loading.</li>
+        <li>Build and format a <strong>pie chart</strong> and a <strong>scatter plot</strong>, including a <strong>trendline</strong>.</li>
+        <li>Share your work without a Pro licence.</li>
+      </ul>
+    </div>
+
+    <div class="downloads">
+      <span class="dl-label">Datasets:</span>
+      <a class="dl-btn ppt" href="downloads/Week 9 Examples (Budget &amp; Cars).xlsx" download>📘 Examples — budget &amp; cars</a>
+      <a class="dl-btn pdf" href="downloads/Week 9 Practice (Clubs &amp; Health).xlsx" download>📝 Practice — clubs &amp; health</a>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="s1">Session 1 · Set up &amp; import</button>
+      <button class="tab-btn" data-tab="s2">Session 2 · First charts</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SESSION 1 ================= -->
+<div class="tab-panel active" data-panel="s1">
+<div class="content">
+
+  <h2>9.1&nbsp; What Power BI is</h2>
+  <p>Microsoft Power BI is a business-intelligence platform for analysing, visualising and sharing data. You connect it to one or more sources, transform and clean the information into a structured model, then present it through interactive charts and graphs.</p>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Version</th><th>What it's for</th><th>Where it runs</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Power BI Desktop</strong></td><td>Building and designing reports — this is what you'll use all semester</td><td>Installed on your computer</td><td><strong>Free</strong></td></tr>
+      <tr><td><strong>Power BI Service</strong></td><td>Publishing, viewing, sharing and collaborating</td><td>In the cloud</td><td>Requires a <strong>Pro licence</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout warn">
+    <span class="lbl">● Before the lab — install it</span>
+    <p>Download <strong>Power BI Desktop</strong> from <a href="https://www.microsoft.com/en-us/power-platform/products/power-bi/desktop" target="_blank" rel="noopener">microsoft.com/power-bi/desktop</a> and install it <em>before</em> class. Sign in with your <strong>UiTM student email</strong>. This gives you a basic account — not a Pro licence, which is all you need for this course.</p>
+    <p style="margin-top:.6rem"><strong>On a Mac?</strong> Power BI Desktop is Windows-only. Use a lab PC, or run Windows through Boot Camp, Parallels or a virtual machine. Sort this out early — don't discover it in the lab.</p>
+  </div>
+
+  <h2>9.2&nbsp; Import your data</h2>
+  <ol class="steps">
+    <li>Open Power BI Desktop. When asked whether to import data or start fresh, choose <strong>Start with a blank report</strong>.</li>
+    <li><span class="path">Home ▸ Get data ▸ Excel workbook</span> → choose <strong>Week 9 Examples (Budget &amp; Cars)</strong>.</li>
+    <li>In the <strong>Navigator</strong> window, tick the worksheets you want — select <strong>all sheets</strong> for this exercise.</li>
+    <li>Click <strong>Load</strong> to import as-is, or <strong>Transform Data</strong> to clean it first.</li>
+  </ol>
+
+  <h2>9.3&nbsp; Power Query — clean before you load</h2>
+  <p><strong>Transform Data</strong> opens Power Query, where you prepare data before it reaches your report. It's the Power BI equivalent of the cleaning you did by hand in Week 5 — except every step is <strong>recorded and repeatable</strong>.</p>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Common transform</th><th>What it fixes</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Use first row as headers</strong></td><td>Column names imported as data.</td></tr>
+      <tr><td><strong>Change type</strong></td><td>Numbers or dates that arrived as text and won't chart properly.</td></tr>
+      <tr><td><strong>Remove columns / rows</strong></td><td>Fields you don't need, or blank rows at the top.</td></tr>
+      <tr><td><strong>Remove duplicates</strong></td><td>Repeated records inflating your totals.</td></tr>
+      <tr><td><strong>Replace values</strong></td><td>Inconsistent spellings — the “Selangor / SELANGOR / Selangorr” problem from Week 5.</td></tr>
+      <tr><td><strong>Split column</strong></td><td>Two pieces of information stuck in one field.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <ol class="steps">
+    <li>Make your edits in Power Query — each one appears in <strong>Applied Steps</strong> on the right.</li>
+    <li>Click <strong>Close &amp; Apply</strong> to send the cleaned data into your report.</li>
+  </ol>
+  <div class="tip"><b>Applied Steps is your undo history.</b> Made a mistake three steps ago? Delete that step instead of starting over. This is why cleaning in Power Query beats cleaning by hand — the recipe is saved, so refreshing the source re-runs it automatically.</div>
+
+  <h2>9.4&nbsp; Finding your way around</h2>
+  <p>Three panels do most of the work, and you'll use them in this order every single time:</p>
+  <div class="grid cols-3">
+    <div class="card">
+      <h3>Data</h3>
+      <p>Your tables and fields. <strong>Tick a field</strong> here to start a visual — Power BI makes a first guess at the chart type.</p>
+    </div>
+    <div class="card">
+      <h3>Visualizations</h3>
+      <p>The chart gallery. Click an icon to change type, and drag fields into the wells (X-axis, Y-axis, Legend, Values).</p>
+    </div>
+    <div class="card">
+      <h3>Format visual</h3>
+      <p>The paintbrush icon. Titles, legends, data labels, colours, gridlines — everything from Chapter 2 lives here.</p>
+    </div>
+  </div>
+  <div class="callout key">
+    <span class="lbl">● Session 1 recap</span>
+    <p><strong>Desktop</strong> to build (free), <strong>Service</strong> to publish (Pro). Get data → clean it in <strong>Power Query</strong> → <strong>Close &amp; Apply</strong>. Then: tick fields in <strong>Data</strong>, pick the chart in <strong>Visualizations</strong>, tidy it in <strong>Format visual</strong>.</p>
+  </div>
+
+  <div class="pager"><span></span><button class="tab-next" data-tab="s2">Next: Session 2 →</button></div>
+</div>
+</div>
+
+<!-- ================= SESSION 2 ================= -->
+<div class="tab-panel" data-panel="s2">
+<div class="content">
+
+  <h2>9.5&nbsp; Example 1 — pie chart, household budget</h2>
+  <p><strong>The situation.</strong> A family wants to understand how their monthly budget is split across expense categories. They've recorded a month of spending and want to see the percentage going to each category.</p>
+  <p>Use the <strong>Example 1 Pie Chart</strong> sheet — two columns, <span class="fx">Category</span> and <span class="fx">Amount (RM)</span>.</p>
+  <ol class="steps">
+    <li>In the <strong>Data</strong> panel, tick both fields.</li>
+    <li>In <strong>Visualizations</strong>, choose the <strong>Pie chart</strong>.</li>
+    <li>Open <strong>Format visual</strong> and set:
+      <ul style="margin:.4rem 0 0;line-height:1.8">
+        <li><strong>Legend</strong> → Position: <em>Top centre</em></li>
+        <li><strong>Data labels</strong> → Position: <em>Inside</em>; Overflow: <em>Off</em></li>
+        <li><strong>Data labels ▸ Values</strong> → Display units: <em>None</em></li>
+        <li><strong>General ▸ Title</strong> → “Total Expense by Category”, font size 20</li>
+      </ul>
+    </li>
+  </ol>
+  <div class="fig">
+    <div class="figtitle">Expected result — total expense by category</div>
+    <div class="cmp">
+      <div class="pie" style="background:conic-gradient(#4f46e5 0 133.2deg,#14b8a6 0 222.1deg,#f59e0b 0 271.9deg,#e11d63 0 316.2deg,#8b5cf6 0 349.5deg,#64748b 0 360deg)"></div>
+      <ul class="legend">
+        <li><i style="background:#4f46e5"></i> Rent — 37.0%</li>
+        <li><i style="background:#14b8a6"></i> Groceries — 24.7%</li>
+        <li><i style="background:#f59e0b"></i> Transport — 13.8%</li>
+        <li><i style="background:#e11d63"></i> Utilities — 12.3%</li>
+        <li><i style="background:#8b5cf6"></i> Entertainment — 9.3%</li>
+        <li><i style="background:#64748b"></i> Other — 3.0%</li>
+      </ul>
+    </div>
+    <p class="figcap">Rent alone takes over a third of the budget. Percentages are exactly why a pie works here — six parts of one whole. Your own figures will differ slightly depending on the file.</p>
+  </div>
+  <div class="callout warn">
+    <span class="lbl">● Remember Chapter 2</span>
+    <p>A pie is only appropriate because this is <strong>parts of one whole</strong> with few categories. Had there been fifteen expense types, a horizontal bar chart would win. The tool changed this week; the judgement didn't.</p>
+  </div>
+
+  <h2>9.6&nbsp; Example 2 — scatter plot, engine size vs fuel efficiency</h2>
+  <p><strong>The situation.</strong> An automotive researcher wants to know whether larger engines (litres) go with lower fuel efficiency (miles per gallon). A scatter plot shows the relationship between two numeric variables.</p>
+  <p>Use the <strong>Example 2 Scatter Plot</strong> sheet — <span class="fx">Car Model</span>, <span class="fx">Engine Size (L)</span>, <span class="fx">Fuel Efficiency (MPG)</span>.</p>
+  <ol class="steps">
+    <li>Select the dataset in the <strong>Data</strong> panel and include all variables.</li>
+    <li>In <strong>Visualizations</strong>, choose the <strong>Scatter chart</strong>.</li>
+    <li>Set <strong>X-axis</strong> = Engine Size (L), <strong>Y-axis</strong> = Fuel Efficiency (MPG).</li>
+    <li>Title it “Engine Size vs. Fuel Efficiency” and <strong>remove the gridlines</strong>.</li>
+    <li>Open the <strong>Analytics</strong> pane (the magnifying-glass icon) → add a solid <strong>Trend line</strong>.</li>
+  </ol>
+  <div class="fig">
+    <div class="figtitle">Expected result — a clear negative relationship</div>
+    <svg viewBox="0 0 320 175" role="img" aria-label="Scatter plot of engine size against fuel efficiency with a downward trendline">
+      <line x1="34" y1="14" x2="34" y2="140" stroke="#c9cde4"/><line x1="34" y1="140" x2="306" y2="140" stroke="#c9cde4"/>
+      <line x1="46" y1="28" x2="296" y2="124" stroke="#e11d63" stroke-width="2" stroke-dasharray="0"/>
+      <g fill="#4f46e5">
+        <circle cx="52" cy="34" r="3.4"/><circle cx="74" cy="44" r="3.4"/><circle cx="92" cy="52" r="3.4"/>
+        <circle cx="116" cy="50" r="3.4"/><circle cx="134" cy="66" r="3.4"/><circle cx="158" cy="72" r="3.4"/>
+        <circle cx="178" cy="86" r="3.4"/><circle cx="200" cy="84" r="3.4"/><circle cx="222" cy="100" r="3.4"/>
+        <circle cx="244" cy="110" r="3.4"/><circle cx="266" cy="106" r="3.4"/><circle cx="288" cy="122" r="3.4"/>
+      </g>
+      <g font-family="Inter,sans-serif" font-size="7.5" fill="#5b657f">
+        <text x="170" y="158" text-anchor="middle">Engine size (litres) →</text>
+        <text x="14" y="80" text-anchor="middle" transform="rotate(-90 14 80)">MPG →</text>
+        <text x="250" y="34" fill="#c2185b" font-weight="700">trendline</text>
+      </g>
+    </svg>
+    <p class="figcap">A <strong>negative correlation</strong>: as engine size increases, fuel efficiency falls. The trendline makes the direction unmistakable — but remember, it shows association, not proof of cause.</p>
+  </div>
+
+  <h2>9.7&nbsp; Sharing without a Pro licence</h2>
+  <p>Publishing to Power BI Service needs a Pro licence you don't have. The way around it is OneDrive.</p>
+  <ol class="steps">
+    <li>Sign in to <a href="https://onedrive.live.com/login" target="_blank" rel="noopener">OneDrive</a> with your UiTM account.</li>
+    <li>In Power BI, finish your visuals, then click <strong>Share</strong>.</li>
+    <li>Choose <strong>Save a copy in OneDrive</strong> — create a folder, name it clearly, and save the <span class="fx">.pbix</span> file.</li>
+    <li>Copy the link and share it.</li>
+  </ol>
+  <div class="tip"><b>Opening someone else's link:</b> easiest is to paste the link, <strong>download</strong> the file, then open it in your own Power BI Desktop.</div>
+
+  <h2>9.8&nbsp; Practice</h2>
+  <p>Both use the <strong>Week 9 Practice (Clubs &amp; Health)</strong> file. Do them in Power BI Desktop.</p>
+
+  <div class="callout try">
+    <span class="lbl">● Practice 1 · Pie chart — student clubs</span>
+    <p>A university wants to see how students are spread across five co-curricular clubs, to help allocate funding.</p>
+    <ul style="margin:.4rem 0 0;padding-left:1.1rem;line-height:1.85">
+      <li>Insert a pie chart from the <strong>Practice 1</strong> sheet.</li>
+      <li>Add data labels showing <strong>percentage</strong>, and a sensible legend.</li>
+      <li>Use contrasting colours for each slice.</li>
+      <li><strong>Emphasise the largest segment</strong> with a bolder colour or a border.</li>
+      <li>Title it “Distribution of Student Club Membership”.</li>
+    </ul>
+  </div>
+
+  <div class="callout try">
+    <span class="lbl">● Practice 2 · Scatter plot — exercise and blood pressure</span>
+    <p>A medical researcher is studying whether weekly exercise hours affect blood pressure in adults.</p>
+    <ul style="margin:.4rem 0 0;padding-left:1.1rem;line-height:1.85">
+      <li>Load the <strong>Practice 2</strong> sheet and insert a scatter chart.</li>
+      <li>X-axis → Weekly Exercise (hours); Y-axis → Blood Pressure (mmHg).</li>
+      <li>Title it “Exercise vs. Blood Pressure” and add a <strong>trendline</strong>.</li>
+      <li><strong>Then answer in words:</strong> what relationship does the chart show — and can you conclude that exercise <em>causes</em> lower blood pressure?</li>
+    </ul>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Session 2 recap</span>
+    <p>Tick the fields, choose the visual, format it properly. <strong>Pie</strong> for parts of a whole with few categories; <strong>scatter</strong> for the relationship between two numeric variables, with a trendline from the <strong>Analytics</strong> pane. Share via OneDrive, not Power BI Service.</p>
+  </div>
+
+  <h2>Key terms &amp; definitions</h2>
+  <div class="gloss">
+    <dl>
+      <div class="row"><dt>Power BI Desktop</dt><dd>The free Windows application used to build and design reports.</dd></div>
+      <div class="row"><dt>Power BI Service</dt><dd>The cloud platform for publishing and sharing; needs a Pro licence.</dd></div>
+      <div class="row"><dt>Power Query</dt><dd>The data-preparation window opened by <em>Transform Data</em>, where cleaning steps are recorded and repeatable.</dd></div>
+      <div class="row"><dt>Applied Steps</dt><dd>The list of every transform you've made, in order — editable and removable at any time.</dd></div>
+      <div class="row"><dt>Close &amp; Apply</dt><dd>Commits your Power Query edits and loads the cleaned data into the report.</dd></div>
+      <div class="row"><dt>Navigator</dt><dd>The window for choosing which worksheets or tables to import from a source file.</dd></div>
+      <div class="row"><dt>Analytics pane</dt><dd>Where you add reference elements to a visual, such as a trendline or average line.</dd></div>
+      <div class="row"><dt>.pbix file</dt><dd>The Power BI report file format — holds your data model, visuals and layout together.</dd></div>
+    </dl>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <h3>✅ Quick self-check</h3>
+    <div class="q-item" data-correct="1">
+      <p>1. Which version of Power BI do you use to build reports on your own computer, for free?</p>
+      <button class="opt">Power BI Service</button>
+      <button class="opt">Power BI Desktop</button>
+      <button class="opt">Power BI Pro</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="2">
+      <p>2. You want to fix inconsistent spellings before the data reaches your report. You click…</p>
+      <button class="opt">Load</button>
+      <button class="opt">Close &amp; Apply</button>
+      <button class="opt">Transform Data</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="0">
+      <p>3. A trendline is added from which pane?</p>
+      <button class="opt">Analytics</button>
+      <button class="opt">Data</button>
+      <button class="opt">Navigator</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="2">
+      <p>4. The scatter plot slopes downward from left to right. This shows…</p>
+      <button class="opt">That bigger engines cause worse fuel efficiency</button>
+      <button class="opt">No relationship between the variables</button>
+      <button class="opt">A negative correlation between the two variables</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="1">
+      <p>5. Without a Pro licence, the practical way to share your report is…</p>
+      <button class="opt">Publish to Power BI Service anyway</button>
+      <button class="opt">Save a copy of the .pbix to OneDrive and share the link</button>
+      <button class="opt">Email a screenshot</button>
+      <div class="q-fb"></div>
+    </div>
+  </div>
+
+  <div class="pager">
+    <button class="tab-prev" data-tab="s1">← Session 1</button>
+    <a href="week10.html">Week 10 →</a>
+  </div>
+</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div><strong>STA191 — Fundamentals of Data Visualization</strong><br><small>Faculty of Computer &amp; Mathematical Sciences · UiTM</small></div>
+    <div class="right">A work by <a href="https://github.com/CikSuriyati">Suriyati Ujang</a><br><small>suriyatiujang@uitm.edu.my</small></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

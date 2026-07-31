@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STA191 Presentation (25%): build an interactive infographic dashboard, present it publicly, and see the full marking rubric with a self-assessment calculator.">
+<meta name="author" content="Suriyati Ujang">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STA191 · Fundamentals of Data Visualization">
+<meta property="og:title" content="Presentation (25%) · STA191">
+<meta property="og:description" content="STA191 Presentation (25%): build an interactive infographic dashboard, present it publicly, and see the full marking rubric with a self-assessment calculator.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>Presentation (25%) · STA191</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="logo">📊</span>
+      <span>STA191<small>Data Visualization</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#weeks">Weekly materials</a>
+      <a href="index.html#assessment" class="active">Assessment</a>
+      <a href="syllabus.html">Syllabus</a>
+      <a href="references.html">References</a>
+      <a href="contact.html">Contact</a>
+      <a href="week1.html" class="cta">Week 1 &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HEAD -->
+<section class="lesson-head">
+  <span class="blob blob-1"></span>
+  <span class="blob blob-2"></span>
+  <div class="lesson-inner">
+    <div class="crumb">Assessment &nbsp;›&nbsp; Presentation · 25%</div>
+    <h1>Presentation — Infographic Dashboard</h1>
+    <p class="sub">Build an <strong>interactive infographic dashboard</strong> from an open dataset, then present it <strong>publicly</strong> — not just to your lecturer. This task marks your entrepreneurial skills as much as your charts: confidence, delivery, creativity and teamwork.</p>
+
+    <div class="outcomes">
+      <h4>What you deliver</h4>
+      <ul>
+        <li>An <strong>interactive infographic dashboard</strong> built in Google Sheets or Power BI.</li>
+        <li>A presentation of <strong>15 minutes maximum</strong>, delivered <strong>publicly</strong> (Facebook, YouTube or another suitable platform).</li>
+        <li>Three parts: <strong>Introduction &amp; Objectives → Analysis → Results</strong>.</li>
+        <li>At least one <strong>hidden insight uncovered using a slicer or filter</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="downloads">
+      <span class="dl-label">Download:</span>
+      <a class="dl-btn pdf" href="downloads/STA191 Presentation - Guidelines.pdf" download>📄 Guidelines (PDF)</a>
+      <a class="dl-btn pdf" href="downloads/STA191 Presentation - Rubric.pdf" download>📋 Rubric (PDF)</a>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="s1">1 · The brief</button>
+      <button class="tab-btn" data-tab="s2">2 · Build &amp; deliver</button>
+      <button class="tab-btn" data-tab="s3">3 · Rubric &amp; marks</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SESSION 1 ============ -->
+<div class="tab-panel active" data-panel="s1">
+<div class="content">
+
+  <h2>1.1&nbsp; The task in one line</h2>
+  <div class="callout key">
+    <span class="lbl">● Objective</span>
+    <p>To exhibit <strong>entrepreneurial capabilities</strong> — confidence, delivery skills, creativity &amp; innovation, teamwork &amp; collaboration — through data visualization and clear, effective reporting. The task is also a way to <strong>extend your skills to the wider community</strong>.</p>
+  </div>
+  <p>Notice what is being graded: half the rubric is about the dashboard, and half is about <em>you</em> — how you decide, how you deliver, how original you are, and how well your group works. A beautiful dashboard read out nervously from a script does not score well.</p>
+
+  <h2>1.2&nbsp; At a glance</h2>
+  <div class="scroll">
+  <table class="data">
+    <tbody>
+      <tr><td><strong>Weight</strong></td><td>25% of the course</td></tr>
+      <tr><td><strong>Group size</strong></td><td>3 members (maximum 4)</td></tr>
+      <tr><td><strong>Tools</strong></td><td>Google Spreadsheet <em>or</em> Power BI</td></tr>
+      <tr><td><strong>Data</strong></td><td><strong>Any freely available (secondary) dataset</strong> — see the sources below</td></tr>
+      <tr><td><strong>Product</strong></td><td>An interactive infographic dashboard</td></tr>
+      <tr><td><strong>Length</strong></td><td>Maximum 15 minutes · format is flexible</td></tr>
+      <tr><td><strong>Audience</strong></td><td><strong>Public</strong> — Facebook, YouTube or similar</td></tr>
+      <tr><td><strong>Briefed</strong></td><td>Week 9</td></tr>
+      <tr><td><strong>Due</strong></td><td>Week 14, with the report</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="callout warn">
+    <span class="lbl">● Different data rules from the report</span>
+    <p>The presentation uses <strong>secondary data</strong> — an open dataset you find. The <a href="project.html">written report</a> uses <strong>primary data</strong> your group collects. Don't apply one task's rule to the other.</p>
+  </div>
+
+  <h2>1.3&nbsp; Where to find a dataset</h2>
+  <ul>
+    <li><a href="https://open.dosm.gov.my/data-catalogue" target="_blank" rel="noopener"><strong>open.dosm.gov.my/data-catalogue</strong></a> — Department of Statistics Malaysia: population, prices, employment, health.</li>
+    <li><a href="https://www.data.gov.my/" target="_blank" rel="noopener"><strong>data.gov.my</strong></a> — the national open-data portal.</li>
+    <li><a href="https://data.uitm.edu.my" target="_blank" rel="noopener"><strong>data.uitm.edu.my</strong></a> — UiTM open data.</li>
+    <li>UiTM Library, HEA or HEP records, or any other credible secondary source.</li>
+  </ul>
+  <div class="tip"><b>Choose a dataset you can explain.</b> Before committing, check it has at least one category column to slice by (state, year, gender, category) and one number to measure. Without a category column you cannot build a useful slicer — and the rubric asks for one.</div>
+
+  <h2>1.4&nbsp; The three required parts</h2>
+  <div class="grid cols-3">
+    <div class="card">
+      <h3>1 · Introduction &amp; Objectives</h3>
+      <p>Describe the dataset — where it came from, what a row means, how big it is. Then state the objectives of your analysis clearly.</p>
+    </div>
+    <div class="card">
+      <h3>2 · Analysis</h3>
+      <p>Develop the infographic dashboard, and explain to the audience <strong>why you chose each chart type</strong>.</p>
+    </div>
+    <div class="card">
+      <h3>3 · Results</h3>
+      <p>Present the interactive dashboard as the final product, demonstrate its usefulness, and <strong>uncover a hidden insight using a slicer or filter</strong>.</p>
+    </div>
+  </div>
+
+  <div class="callout try">
+    <span class="lbl">● Do this in Week 9</span>
+    <p>Pick your dataset and write one sentence describing it plus two objectives. Then find the one column you will use as your main slicer. Bring all three to the lab.</p>
+  </div>
+
+  <div class="pager"><span></span><button class="tab-next" data-tab="s2">Next: Build &amp; deliver →</button></div>
+</div>
+</div>
+
+<!-- ============ SESSION 2 ============ -->
+<div class="tab-panel" data-panel="s2">
+<div class="content">
+
+  <h2>2.1&nbsp; What makes it an <em>infographic dashboard</em></h2>
+  <p>Not a folder of charts — a single screen that answers a question. Weeks 7 and 11 teach the mechanics in Google Sheets and Power BI; here is what the finished thing needs.</p>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Element</th><th>Why it earns marks</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A headline number or two</strong></td><td>Gives the audience an anchor in the first three seconds.</td></tr>
+      <tr><td><strong>3–5 charts, each with a job</strong></td><td>Every chart answers part of an objective. If you can't say what a chart is for, delete it.</td></tr>
+      <tr><td><strong>At least one slicer / filter</strong></td><td>This is what makes it <em>interactive</em> — and the rubric explicitly asks you to reveal a hidden insight with it.</td></tr>
+      <tr><td><strong>Consistent colour and layout</strong></td><td>One accent colour used meaningfully, aligned tiles, readable fonts (Chapter 2).</td></tr>
+      <tr><td><strong>Clear titles &amp; labels</strong></td><td>A stranger scrolling past on Facebook should understand it without you talking.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>2.2&nbsp; Justify every chart you chose</h2>
+  <p>The rubric rewards <strong>decision-making</strong>: choosing appropriate visualization methods to highlight key insights. During the presentation, say the reason out loud — one sentence per chart.</p>
+  <div class="two">
+    <div class="panel good">
+      <div class="tag">✓ Justified</div>
+      <p style="font-size:.86rem;margin:0;line-height:1.7">“We used a line chart for monthly cases because the message is the <em>trend over time</em>, and a line makes the rise in June obvious.”</p>
+    </div>
+    <div class="panel bad">
+      <div class="tag">✗ Unjustified</div>
+      <p style="font-size:.86rem;margin:0;line-height:1.7">“Here is a pie chart of 14 states.” — no reason given, and a poor choice: too many slices to compare.</p>
+    </div>
+  </div>
+
+  <h2>2.3&nbsp; The hidden insight</h2>
+  <p>A hidden insight is something the <strong>overall view hides but a filter reveals</strong>. It is the moment your dashboard proves it was worth building.</p>
+  <div class="callout eg">
+    <span class="lbl">● Example</span>
+    <p>“Overall, sales rose 12% last year — but filter to <strong>East Malaysia</strong> and they actually <em>fell</em> 8%. The national average was hiding a regional problem.”</p>
+  </div>
+  <ol class="steps">
+    <li>Show the dashboard unfiltered and state the headline.</li>
+    <li>Click the slicer live, in front of the audience.</li>
+    <li>Say what changed and why it matters.</li>
+  </ol>
+
+  <h2>2.4&nbsp; Delivering it publicly</h2>
+  <p>The presentation must be delivered publicly — Facebook, YouTube or another suitable platform. The guidelines recommend creating a <strong>social-media group that includes participants from industry, academia and the local community</strong>.</p>
+  <ol class="steps">
+    <li>Decide the platform early — live session or recorded video both work.</li>
+    <li>Create the group or event and invite a real audience beyond your classmates.</li>
+    <li>Rehearse with a timer. <strong>15 minutes is the maximum</strong>, and running over reads as poor planning.</li>
+    <li>Split speaking time so every member presents — teamwork is a scored criterion.</li>
+    <li>Record it, and keep the link. Submit the link with your report in Week 14.</li>
+  </ol>
+  <div class="tip"><b>Test your tech first.</b> Screen-share the live dashboard rather than pasting screenshots — the interactivity <em>is</em> the product. Have a backup video in case the connection fails.</div>
+
+  <h2>2.5&nbsp; Presenting well</h2>
+  <ul>
+    <li><strong>Open with the question</strong>, not with “Assalamualaikum, today my group will present…”. Say what you set out to find.</li>
+    <li><strong>Talk to the audience, not the slides.</strong> Look up; the dashboard is behind you, not your script.</li>
+    <li><strong>One idea per screen.</strong> Point at what you want people to look at.</li>
+    <li><strong>Close with the insight and a recommendation</strong> — what should someone do with this?</li>
+  </ul>
+
+  <div class="pager"><button class="tab-prev" data-tab="s1">← Back: The brief</button><button class="tab-next" data-tab="s3">Next: Rubric &amp; marks →</button></div>
+</div>
+</div>
+
+<!-- ============ SESSION 3 ============ -->
+<div class="tab-panel" data-panel="s3">
+<div class="content">
+
+  <h2>3.1&nbsp; How your lecturer scores it</h2>
+  <p>Six criteria, each scored <strong>1–10</strong>, multiplied by its weight and totalled.</p>
+  <div class="callout key">
+    <span class="lbl">● The formula</span>
+    <p><strong>Marks awarded = Weight × Score (1–10)</strong> &nbsp;·&nbsp; Weights total 10, so the maximum total is <strong>100</strong>. That total is your presentation mark, which carries <strong>25%</strong> of the course.</p>
+  </div>
+
+  <h2>3.2&nbsp; What each score means</h2>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Score</th><th>Band</th><th>Description</th></tr></thead>
+    <tbody>
+      <tr><td><strong>9–10</strong></td><td>Excellent</td><td>Outstanding work, exceeds expectations, very clear, well-structured and accurate.</td></tr>
+      <tr><td><strong>7–8</strong></td><td>Good</td><td>Strong work with minor weaknesses; clear and mostly well-presented.</td></tr>
+      <tr><td><strong>5–6</strong></td><td>Satisfactory</td><td>Meets basic requirements; some clarity issues or lack of depth.</td></tr>
+      <tr><td><strong>3–4</strong></td><td>Weak</td><td>Below expectations; limited effort, many gaps in clarity, depth or accuracy.</td></tr>
+      <tr><td><strong>1–2</strong></td><td>Poor</td><td>Very weak or minimal effort; unclear, incomplete or irrelevant.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>3.3&nbsp; The six criteria</h2>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>#</th><th>Criterion</th><th>What is being judged</th><th>Weight</th><th>Max</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Introduction &amp; Objectives</strong></td><td><em>Resourcefulness</em> — independently finding and using suitable data, and clarity in defining the objectives.</td><td>1.0</td><td>10</td></tr>
+      <tr><td>2</td><td><strong>Analysis</strong><br><small>Plots &amp; dashboard construction</small></td><td><em>Decision-making</em> — choosing appropriate visualization methods to highlight key insights, with correctness, clarity and logical steps.</td><td>2.5</td><td>25</td></tr>
+      <tr><td>3</td><td><strong>Results &amp; Findings</strong><br><small>Final product &amp; usefulness</small></td><td><em>Value creation</em> — visualizations that deliver clear and useful insights.</td><td>2.5</td><td>25</td></tr>
+      <tr><td>4</td><td><strong>Delivery &amp; Communication</strong></td><td>Effectiveness, clarity and confidence; professional delivery, clear, timely and responsible.</td><td>1.5</td><td>15</td></tr>
+      <tr><td>5</td><td><strong>Creativity &amp; Innovation</strong></td><td>Originality and innovative use of visualization to make the presentation engaging and easy to understand.</td><td>1.5</td><td>15</td></tr>
+      <tr><td>6</td><td><strong>Teamwork &amp; Collaboration</strong></td><td>Working effectively with others to complete tasks successfully.</td><td>1.0</td><td>10</td></tr>
+      <tr><td></td><td><strong>Total</strong></td><td></td><td><strong>10</strong></td><td><strong>100</strong></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note"><strong>Half the marks are the dashboard</strong> (criteria 2 and 3 = 50), and <strong>40 marks are how you work and present</strong> (criteria 1, 4, 5, 6). Rehearsal is worth as much as another chart.</p>
+
+  <h2>3.4&nbsp; Score yourself before you present</h2>
+  <div class="fig calc" id="calcPresentation">
+    <div class="figtitle">Self-assessment calculator</div>
+    <div class="scroll">
+    <table class="data">
+      <thead><tr><th>Criterion</th><th>Weight</th><th>Your score (1–10)</th><th>Marks</th></tr></thead>
+      <tbody>
+        <tr><td>Introduction &amp; Objectives</td><td data-w="1">1.0</td><td><input type="number" min="1" max="10" step="1" value="7"></td><td class="mk">7</td></tr>
+        <tr><td>Analysis (plots &amp; dashboard)</td><td data-w="2.5">2.5</td><td><input type="number" min="1" max="10" step="1" value="7"></td><td class="mk">17.5</td></tr>
+        <tr><td>Results &amp; Findings</td><td data-w="2.5">2.5</td><td><input type="number" min="1" max="10" step="1" value="7"></td><td class="mk">17.5</td></tr>
+        <tr><td>Delivery &amp; Communication</td><td data-w="1.5">1.5</td><td><input type="number" min="1" max="10" step="1" value="7"></td><td class="mk">10.5</td></tr>
+        <tr><td>Creativity &amp; Innovation</td><td data-w="1.5">1.5</td><td><input type="number" min="1" max="10" step="1" value="7"></td><td class="mk">10.5</td></tr>
+        <tr><td>Teamwork &amp; Collaboration</td><td data-w="1">1.0</td><td><input type="number" min="1" max="10" step="1" value="7"></td><td class="mk">7</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="calc-out">Presentation mark: <strong class="tot">70.0</strong> / 100 &nbsp;·&nbsp; contributes <strong class="wt">17.5</strong> / 25 to your course grade</div>
+  </div>
+
+  <h2>3.5&nbsp; How to submit</h2>
+  <div class="callout warn" id="submit">
+    <span class="lbl">● Submission — Week 14</span>
+    <p><strong>One submission per group.</strong> Submit the <strong>public link</strong> to your recorded or live presentation, plus your dashboard file (<span class="fx">.pbix</span> or a shared Google Sheets link set to “anyone with the link can view”).</p>
+    <p style="margin-top:.6rem"><strong>Submission folder: to be announced</strong> — the link will be posted here and shared in class before Week 12. Check your public link opens in a private browser window before you submit; a link nobody can open counts as not submitted.</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Academic integrity</span>
+    <p>Cite the source of your dataset on your opening slide, never alter values to make a chart look better, and make sure every member listed actually presents. Read the full rules on the <a href="syllabus.html#integrity">syllabus page</a>.</p>
+  </div>
+
+  <h2>3.6&nbsp; Final checklist</h2>
+  <div class="callout try">
+    <span class="lbl">● Before you go live</span>
+    <ul style="margin:.4rem 0 0;padding-left:1.1rem;line-height:1.9">
+      <li>Dataset is from a credible open source, and you can describe it in one sentence.</li>
+      <li>Objectives are stated clearly at the start.</li>
+      <li>Dashboard is on one screen, with a headline number and 3–5 purposeful charts.</li>
+      <li>You can justify every chart type in one sentence.</li>
+      <li>At least one slicer works live, and you have rehearsed the hidden-insight moment.</li>
+      <li>Every group member speaks.</li>
+      <li>Timed rehearsal comes in <strong>under 15 minutes</strong>.</li>
+      <li>Public platform is set up and a real audience is invited.</li>
+      <li>Recording or link is saved, ready to submit in Week 14.</li>
+    </ul>
+  </div>
+
+  <div class="pager"><button class="tab-prev" data-tab="s2">← Back: Build &amp; deliver</button><a href="project.html">Written report task →</a></div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div><strong>STA191 — Fundamentals of Data Visualization</strong><br><small>Faculty of Computer &amp; Mathematical Sciences · UiTM</small></div>
+    <div class="right">A work by <a href="https://github.com/CikSuriyati">Suriyati Ujang</a><br><small>suriyatiujang@uitm.edu.my</small></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+<script>
+/* rubric self-assessment calculator */
+document.querySelectorAll('.calc').forEach(box => {
+  const rows = box.querySelectorAll('tbody tr');
+  const tot = box.querySelector('.tot');
+  const wt  = box.querySelector('.wt');
+  const recalc = () => {
+    let sum = 0;
+    rows.forEach(r => {
+      const w = parseFloat(r.querySelector('[data-w]').dataset.w);
+      const inp = r.querySelector('input');
+      let s = parseFloat(inp.value);
+      if (isNaN(s)) s = 0;
+      s = Math.min(10, Math.max(0, s));
+      const m = w * s;
+      r.querySelector('.mk').textContent = (Math.round(m * 10) / 10).toString();
+      sum += m;
+    });
+    tot.textContent = sum.toFixed(1);
+    if (wt) wt.textContent = (sum * 0.25).toFixed(1);
+  };
+  box.querySelectorAll('input').forEach(i => i.addEventListener('input', recalc));
+  recalc();
+});
+</script>
+</body>
+</html>

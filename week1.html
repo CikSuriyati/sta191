@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STA191 Week 1: introduction to data visualization — exploratory vs explanatory analysis and communicating visually with data.">
+<meta name="author" content="Suriyati Ujang">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STA191 · Fundamentals of Data Visualization">
+<meta property="og:title" content="Week 1 · STA191">
+<meta property="og:description" content="STA191 Week 1: introduction to data visualization — exploratory vs explanatory analysis and communicating visually with data.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>Week 1 · Introduction to Data Visualization · STA191</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="logo">📊</span>
+      <span>STA191<small>Data Visualization</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#weeks" class="active">Weekly materials</a>
+      <a href="index.html#assessment">Assessment</a>
+      <a href="syllabus.html">Syllabus</a>
+      <a href="references.html">References</a>
+      <a href="contact.html">Contact</a>
+      <a href="week1.html" class="cta">Week 1 &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<!-- LESSON HEAD -->
+<section class="lesson-head">
+  <span class="blob blob-1"></span>
+  <div class="lesson-inner">
+    <div class="crumb">Topic 1 · Introduction &nbsp;›&nbsp; Week 1</div>
+    <h1>Introduction to Data Visualization</h1>
+    <p class="sub">The “why” week. Before we make a single chart, we learn the two ideas the whole course rests on: <strong>know your purpose</strong> and <strong>know your audience</strong>.</p>
+
+    <div class="outcomes">
+      <h4>By the end of this week you can…</h4>
+      <ul>
+        <li>Explain what data visualization is and where it sits in the data-analysis process.</li>
+        <li>Tell exploratory from explanatory analysis, and pick which one a situation needs.</li>
+        <li>Ask the three context questions — audience, message, mechanism — before charting.</li>
+        <li>Describe how to meet a new dataset for the first time.</li>
+        <li>Justify why we visualize: to communicate, to turn data into information, and to show evidence.</li>
+      </ul>
+    </div>
+
+    <div class="downloads">
+      <span class="dl-label">Download this week:</span>
+      <a class="dl-btn pdf" href="downloads/STA191 Week 1 - Introduction (Notes).pdf" download>📄 Notes (PDF)</a>
+      <a class="dl-btn ppt" href="downloads/STA191 Week 1 - Introduction (Slides).pptx" download>📊 Slides (PPTX)</a>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="s1">Session 1 · Why &amp; for whom</button>
+      <button class="tab-btn" data-tab="s2">Session 2 · From dataset to evidence</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SESSION 1 ============ -->
+<div class="tab-panel active" data-panel="s1">
+<div class="content">
+
+  <h2>1.1&nbsp; Why does a statistician care about pictures?</h2>
+  <p>Statistics is the science of making decisions when data varies. But here is the catch: <strong>a correct answer that nobody understands changes nothing.</strong> A perfect analysis on a slide the audience can't read is a wasted analysis. Data visualization closes that gap.</p>
+  <p>Here is <em>why</em> it works. When you read numbers, your brain processes them slowly, one at a time, using the same system you use for words. But <strong>position, length and colour are processed by your visual system all at once</strong> — before you even consciously try. A chart quietly moves the hard work of comparing from slow reading to fast seeing. That is why the answer to "which month is highest?" arrives from a chart before you finish the question, but takes real effort to dig out of a table.</p>
+
+  <div class="callout key">
+    <span class="lbl">● Key idea</span>
+    <p>A table of 500 rows is <em>data</em>. A chart that shows those rows leaning one way is <em>understanding</em>. Visualization is a thinking tool you use throughout — first to help <strong>you</strong> understand the data, later to help <strong>others</strong> understand your conclusion. It is not decoration added at the end.</p>
+  </div>
+
+  <!-- INTERACTIVE DEMO -->
+  <div class="demo">
+    <h4>🔎 See it for yourself</h4>
+    <p class="q">Question: which month had the highest sales?</p>
+    <div class="scroll">
+      <table class="month">
+        <thead><tr><th>Month</th><th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th><th>May</th><th>Jun</th><th>Jul</th><th>Aug</th><th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th></tr></thead>
+        <tbody><tr><td>Sales (RM ’000)</td><td>42</td><td>38</td><td>47</td><td>55</td><td>51</td><td>60</td><td>58</td><td>63</td><td>49</td><td>71</td><td>68</td><td>62</td></tr></tbody>
+      </table>
+    </div>
+    <p class="hint">Scanning the table takes a few seconds. Now press the button — the answer jumps out before you finish reading.</p>
+    <button class="btn btn-primary reveal-btn" id="revealChart">Show as chart →</button>
+    <div class="chartbox" id="chartBox" style="display:none">
+      <p class="cap">Monthly sales (RM ’000) — October is the clear winner, and you can read the value off each bar.</p>
+      <div class="bars">
+        <div class="bar"><b>42</b><i style="height:59%;animation-delay:.00s"></i><span>Jan</span></div>
+        <div class="bar"><b>38</b><i style="height:54%;animation-delay:.04s"></i><span>Feb</span></div>
+        <div class="bar"><b>47</b><i style="height:66%;animation-delay:.08s"></i><span>Mar</span></div>
+        <div class="bar"><b>55</b><i style="height:77%;animation-delay:.12s"></i><span>Apr</span></div>
+        <div class="bar"><b>51</b><i style="height:72%;animation-delay:.16s"></i><span>May</span></div>
+        <div class="bar"><b>60</b><i style="height:85%;animation-delay:.20s"></i><span>Jun</span></div>
+        <div class="bar"><b>58</b><i style="height:82%;animation-delay:.24s"></i><span>Jul</span></div>
+        <div class="bar"><b>63</b><i style="height:89%;animation-delay:.28s"></i><span>Aug</span></div>
+        <div class="bar"><b>49</b><i style="height:69%;animation-delay:.32s"></i><span>Sep</span></div>
+        <div class="bar top"><b>71</b><i style="height:100%;animation-delay:.36s"></i><span>Oct</span></div>
+        <div class="bar"><b>68</b><i style="height:96%;animation-delay:.40s"></i><span>Nov</span></div>
+        <div class="bar"><b>62</b><i style="height:87%;animation-delay:.44s"></i><span>Dec</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>1.2&nbsp; Two jobs, two mindsets</h2>
+  <p>Every visual you make does one of two jobs. Naming which one you are doing is one of the most useful habits this course can build.</p>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th></th><th>Exploratory</th><th>Explanatory</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Audience</strong></td><td>You (the analyst)</td><td>Others (decision-makers, public)</td></tr>
+      <tr><td><strong>Goal</strong></td><td>Discover what’s interesting</td><td>Communicate one clear message</td></tr>
+      <tr><td><strong>How many charts</strong></td><td>Many, rough, disposable</td><td>Few, polished, deliberate</td></tr>
+      <tr><td><strong>Mindset</strong></td><td>“What’s in here?”</td><td>“Here’s what matters — and why.”</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p><strong>Exploratory</strong> is a conversation between you and the data — sifting through 100 rough stones to find one or two gems. <strong>Explanatory</strong> is a conversation between the data and the audience — showing those gems clearly.</p>
+  <p><strong>Where this happens in STA191:</strong> the exploratory stage is what you'll do in the tool weeks (Google Sheets and Power BI, Weeks 5–11) — trying many quick charts. The explanatory stage is what Chapters 2, 3 and 5 are about — designing the few clean visuals and the report that go to your audience. Almost always you do exploratory <em>first</em>, then explanatory: exploration finds the message; explanation delivers it. They are <strong>stages, not alternatives.</strong></p>
+
+  <div class="callout eg">
+    <span class="lbl">● Example · Grab drivers in KL</span>
+    <p>A ride-hailing analyst has a year of trip data. <em>Exploratory:</em> she makes dozens of quick charts by hour, day, weather, district — and spots that demand spikes on rainy evenings in the city centre. <em>Explanatory:</em> for the operations manager she makes <strong>one</strong> clean chart titled <em>“Rainy evenings drive 40% more trips in KL city centre — put more drivers on standby.”</em> Same data, two different jobs.</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="lbl">● Watch out</span>
+    <p>Exploratory and explanatory are <strong>stages, not alternatives</strong> — you almost always explore first, then explain. And mind the spelling: <em>explOratory</em> (explore) vs <em>explAnatory</em> (explain).</p>
+  </div>
+
+  <h2>1.3&nbsp; Before you draw anything: three questions</h2>
+  <p>The most common beginner mistake is opening a charting tool <em>first</em>. Stop and answer three questions:</p>
+  <ol>
+    <li><strong>Who</strong> are we communicating to?</li>
+    <li><strong>What</strong> do we want them to know or do? (One sentence — if you can’t say it, you’re not ready to chart.)</li>
+    <li><strong>How</strong> can the data support that point?</li>
+  </ol>
+
+  <div class="callout eg">
+    <span class="lbl">● Example · One finding, three audiences</span>
+    <p>Finding: <em>dengue cases in Selangor rose sharply this quarter.</em></p>
+    <ul>
+      <li><strong>State Health Director:</strong> detailed line chart, weekly cases by district — she needs precision.</li>
+      <li><strong>Public on Instagram:</strong> one big number — <em>“Dengue up 3× — clear stagnant water now.”</em></li>
+      <li><strong>Fellow researchers:</strong> full time series with methodology and past-year comparison.</li>
+    </ul>
+    <p>The data never changed. The <em>purpose</em> did.</p>
+  </div>
+
+  <div class="callout try">
+    <span class="lbl">● Try it · Who’s it for?</span>
+    <p>Take this finding: <em>“UiTM students who attend tutorials score 12 marks higher on average.”</em> Sketch — on paper — how you’d show it to (a) the Dean, (b) first-year students, (c) parents at open day. What did you emphasise differently each time?</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Session 1 recap</span>
+    <p>Visualization turns slow reading into fast seeing. <strong>Exploratory</strong> analysis (you + data) finds the gem; <strong>explanatory</strong> analysis (data + audience) shows it — explore first, then explain. Before charting anything, answer <strong>who</strong>, <strong>what</strong> and <strong>how</strong>: the audience, not the data, drives the design.</p>
+  </div>
+
+  <div class="pager">
+    <span></span>
+    <button class="tab-next" data-tab="s2">Next: Session 2 →</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ============ SESSION 2 ============ -->
+<div class="tab-panel" data-panel="s2">
+<div class="content">
+
+  <h2>1.4&nbsp; Meeting a new dataset</h2>
+  <p>Before visualization comes understanding what you’re holding. When a dataset lands on your desk, resist the urge to chart it. First, interrogate it:</p>
+  <ul>
+    <li>What does it represent in the real world? Where did it come from, who collected it?</li>
+    <li>Who owns it — are you allowed to use and share it?</li>
+    <li>What do the rows and columns mean? What period does it cover?</li>
+  </ul>
+  <p>Then prepare it: check for <strong>missing values</strong> and <strong>outliers</strong>, rename confusing variables, and compute <strong>descriptive statistics</strong> (mean, median, quartiles, spread, skewness) to feel the shape before you plot.</p>
+
+  <div class="callout eg">
+    <span class="lbl">● Example · Naming attributes</span>
+    <p>In a <strong>UiTM student</strong> dataset each row is one student, with attributes: <em>Student ID, Programme, Semester, State, CGPA, Tutorial attendance %.</em> In a <strong>kopitiam daily-sales</strong> dataset each row is one day: <em>Date, Day, Total sales (RM), Customers, Weather, Public holiday?</em> Before charting, what would you check? (A missing day? A CGPA of 4.5 that can’t exist? A state typed three different ways?)</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Connect it back</span>
+    <p>You already compute mean, median, quartiles and skewness. Visualization is just <em>seeing</em> them: a boxplot is a five-number summary you can look at; a histogram is a frequency table you can see.</p>
+  </div>
+
+  <h2>1.5&nbsp; What the experts say it is</h2>
+  <p>The field’s leading authors converge on one idea — <strong>visualization is storytelling with data</strong>:</p>
+  <ul>
+    <li>A graphical representation of data or concepts <em>(Ware, 2008)</em>.</li>
+    <li>Presented well, information flows most clearly to the viewer <em>(Wong, 2010)</em>.</li>
+    <li>A narrative that answers a question without unnecessary detail <em>(Fry, 2008)</em>.</li>
+    <li>The numbers are the source; the diagram is how we describe them <em>(Yau, 2013)</em>.</li>
+  </ul>
+  <p>The common thread: <strong>clarity in service of a message</strong> — not “make it pretty,” make it <em>clear</em>.</p>
+
+  <h2>1.6&nbsp; Why we visualize — three reasons</h2>
+  <div class="grid cols-3">
+    <div class="card"><h3 style="font-size:1.05rem">1 · To communicate</h3><p style="color:var(--muted);font-size:.9rem;margin:0">Shape reveals patterns that stay hidden in a table — dots show relationships, lines show trends, bars show comparisons.</p></div>
+    <div class="card"><h3 style="font-size:1.05rem">2 · To inform</h3><p style="color:var(--muted);font-size:.9rem;margin:0">We climb the ladder: <strong>data → information → knowledge → action</strong>. A chart that drives a decision has done real work.</p></div>
+    <div class="card"><h3 style="font-size:1.05rem">3 · To show evidence</h3><p style="color:var(--muted);font-size:.9rem;margin:0">A graphic is visual proof the audience can see for themselves — but only as good as the message behind it.</p></div>
+  </div>
+
+  <div class="fig">
+    <div class="figtitle">How the shape carries the message</div>
+    <div class="three">
+      <div class="panel">
+        <div class="plabel">Dots → relationship</div>
+        <svg viewBox="0 0 120 80" aria-label="Scatter showing a relationship">
+          <line x1="14" y1="8" x2="14" y2="66" stroke="#c9cde4" stroke-width="1"/><line x1="14" y1="66" x2="112" y2="66" stroke="#c9cde4" stroke-width="1"/>
+          <g fill="#0d9488"><circle cx="26" cy="58" r="2.6"/><circle cx="40" cy="52" r="2.6"/><circle cx="52" cy="46" r="2.6"/><circle cx="66" cy="40" r="2.6"/><circle cx="80" cy="30" r="2.6"/><circle cx="94" cy="24" r="2.6"/><circle cx="104" cy="18" r="2.6"/></g>
+        </svg>
+      </div>
+      <div class="panel">
+        <div class="plabel">Lines → trend</div>
+        <svg viewBox="0 0 120 80" aria-label="Line showing a trend">
+          <line x1="14" y1="8" x2="14" y2="66" stroke="#c9cde4" stroke-width="1"/><line x1="14" y1="66" x2="112" y2="66" stroke="#c9cde4" stroke-width="1"/>
+          <polyline points="22,58 42,50 60,54 80,34 104,16" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="panel">
+        <div class="plabel">Bars → comparison</div>
+        <svg viewBox="0 0 120 80" aria-label="Bars showing a comparison">
+          <line x1="14" y1="66" x2="112" y2="66" stroke="#c9cde4" stroke-width="1"/>
+          <rect x="24" y="40" width="16" height="26" fill="#6366f1"/><rect x="48" y="28" width="16" height="38" fill="#6366f1"/><rect x="72" y="46" width="16" height="20" fill="#6366f1"/><rect x="96" y="18" width="16" height="48" fill="#14b8a6"/>
+        </svg>
+      </div>
+    </div>
+    <p class="figcap">The way you draw data decides what the eye notices: dots reveal a <em>relationship</em>, a line reveals a <em>trend</em>, bars reveal a <em>comparison</em>.</p>
+  </div>
+
+  <div class="callout eg">
+    <span class="lbl">● Example · The ladder in action</span>
+    <p><strong>Data:</strong> a clinic’s monthly patient counts. <strong>Information:</strong> a line chart shows visits spike every haze season. <strong>Knowledge:</strong> respiratory cases drive it. <strong>Action:</strong> the clinic pre-orders inhalers and adds staff before the haze arrives.</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Session 2 recap</span>
+    <p>Meet a dataset before you chart it — know its source, clean it, and read its descriptive statistics. Then visualize for three reasons: to <strong>communicate</strong>, to turn <strong>data into information</strong>, and to <strong>show evidence</strong>. A chart is only as good as the message it carries.</p>
+  </div>
+
+  <h2>Key terms &amp; definitions</h2>
+  <div class="gloss">
+    <dl>
+      <div class="row"><dt>Exploratory data analysis</dt><dd>Looking at data from many angles to discover what's interesting — for yourself. Many rough, disposable charts.</dd></div>
+      <div class="row"><dt>Explanatory data analysis</dt><dd>Communicating one specific finding to a specific audience. Few, polished, deliberate visuals.</dd></div>
+      <div class="row"><dt>Context</dt><dd>The three questions before charting: who is the audience, what is the message, how does the data support it.</dd></div>
+      <div class="row"><dt>Attribute</dt><dd>A characteristic that describes each record in a dataset — usually a column (e.g. CGPA, State, Sales).</dd></div>
+      <div class="row"><dt>Descriptive statistics</dt><dd>Summary numbers that describe a dataset's shape: mean, median, quartiles, spread, skewness.</dd></div>
+      <div class="row"><dt>Big Data</dt><dd>Data too large or fast to grasp unaided — not just "a lot" of data; visualization helps make sense of it.</dd></div>
+      <div class="row"><dt>Data → information → knowledge → action</dt><dd>The ladder a good chart climbs: raw numbers become an insight that drives a decision.</dd></div>
+    </dl>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="quiz" id="quiz">
+    <h3>✅ Quick self-check</h3>
+    <div class="q-item" data-correct="1">
+      <p>1. You make 30 rough charts to figure out what’s interesting in a dataset. Which job is this?</p>
+      <button class="opt">Explanatory analysis</button>
+      <button class="opt">Exploratory analysis</button>
+      <button class="opt">Neither — it’s reporting</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="2">
+      <p>2. Which is <em>not</em> one of the three context questions to ask before charting?</p>
+      <button class="opt">Who is the audience?</button>
+      <button class="opt">What do we want them to know?</button>
+      <button class="opt">Which software is cheapest?</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="0">
+      <p>3. “A clean upward line proves sales are recovering.” This is visualization used to…</p>
+      <button class="opt">show evidence</button>
+      <button class="opt">clean the data</button>
+      <button class="opt">replace descriptive statistics</button>
+      <div class="q-fb"></div>
+    </div>
+  </div>
+
+  <div class="pager">
+    <button class="tab-prev" data-tab="s1">← Session 1</button>
+    <a href="week2.html">Week 2 →</a>
+  </div>
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div><strong>STA191 — Fundamentals of Data Visualization</strong><br><small>Faculty of Computer &amp; Mathematical Sciences · UiTM</small></div>
+    <div class="right">A work by <a href="https://github.com/CikSuriyati">Suriyati Ujang</a><br><small>suriyatiujang@uitm.edu.my</small></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

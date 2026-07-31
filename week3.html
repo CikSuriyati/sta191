@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STA191 Week 3: chart types I — tables, points and lines, ending with the Gantt chart.">
+<meta name="author" content="Suriyati Ujang">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STA191 · Fundamentals of Data Visualization">
+<meta property="og:title" content="Week 3 · STA191">
+<meta property="og:description" content="STA191 Week 3: chart types I — tables, points and lines, ending with the Gantt chart.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>Week 3 · Visual Types I — Table, Points, Lines · STA191</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="logo">📊</span><span>STA191<small>Data Visualization</small></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#weeks" class="active">Weekly materials</a>
+      <a href="index.html#assessment">Assessment</a>
+      <a href="syllabus.html">Syllabus</a>
+      <a href="references.html">References</a>
+      <a href="contact.html">Contact</a>
+      <a href="week1.html" class="cta">Week 1 &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson-head">
+  <span class="blob blob-1"></span>
+  <div class="lesson-inner">
+    <div class="crumb">Topic 2 · Effective Visuals &amp; Reporting &nbsp;›&nbsp; Week 3</div>
+    <h1>Visual Types I — Table, Points &amp; Lines</h1>
+    <p class="sub">Now we meet the charts themselves. This week: the <strong>points</strong> family (pie, scatter) and the <strong>lines</strong> family (line chart, slopegraph, Gantt) — and when each is the right tool.</p>
+
+    <div class="outcomes">
+      <h4>By the end of this week you can…</h4>
+      <ul>
+        <li>Use a <strong>pie chart</strong> correctly — and know when a bar chart is better.</li>
+        <li>Read a <strong>scatterplot</strong> and describe the relationship it shows.</li>
+        <li>Build <strong>line charts</strong> and <strong>slopegraphs</strong> for change over time.</li>
+        <li>Plan a project with a <strong>Gantt chart</strong>.</li>
+      </ul>
+    </div>
+
+    <div class="downloads">
+      <span class="dl-label">Download this week:</span>
+      <a class="dl-btn pdf" href="downloads/STA191 Week 3 - Table Points Lines (Notes).pdf" download>📄 Notes (PDF)</a>
+      <a class="dl-btn ppt" href="downloads/STA191 Week 3 - Table Points Lines (Slides).pptx" download>📊 Slides (PPTX)</a>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="s1">Session 1 · Points — pie &amp; scatter</button>
+      <button class="tab-btn" data-tab="s2">Session 2 · Lines, slopegraph &amp; Gantt</button>
+    </div>
+  </div>
+</section>
+
+<!-- SESSION 1 -->
+<div class="tab-panel active" data-panel="s1">
+<div class="content">
+
+  <h2>3.1&nbsp; The pie chart — useful, but easy to misuse</h2>
+  <p>A pie shows <strong>parts of a whole</strong>. It works only when there are a few slices (six or fewer), the categories don't overlap, and you're not trying to show a trend. Always label each slice — colour alone fails colour-blind readers.</p>
+
+  <div class="callout key">
+    <span class="lbl">● Key idea</span>
+    <p>The eye is bad at comparing <em>angles</em>. The moment you want the audience to compare sizes precisely, a pie fights you — a bar chart wins because the eye compares aligned lengths easily.</p>
+  </div>
+
+  <div class="demo">
+    <h4>🔎 See it for yourself</h4>
+    <p class="q">Which two e-wallets are closest in student market share? Try to judge it from the pie…</p>
+    <div class="cmp">
+      <div class="pie" style="background:conic-gradient(#4f46e5 0 136.8deg,#14b8a6 0 234deg,#f59e0b 0 298.8deg,#e11d63 0 342deg,#94a3b8 0 360deg)"></div>
+      <ul class="legend">
+        <li><i style="background:#4f46e5"></i> Touch ’n Go — 38%</li>
+        <li><i style="background:#14b8a6"></i> GrabPay — 27%</li>
+        <li><i style="background:#f59e0b"></i> Boost — 18%</li>
+        <li><i style="background:#e11d63"></i> ShopeePay — 12%</li>
+        <li><i style="background:#94a3b8"></i> Others — 5%</li>
+      </ul>
+    </div>
+    <p class="hint" style="margin-top:1rem">Hard to rank by eye, right? Now the same data as a bar chart.</p>
+    <button class="btn btn-primary" data-reveal="barBox">Show as bar chart →</button>
+    <div class="chartbox" id="barBox" style="display:none">
+      <p class="cap">Aligned bars make the ranking obvious in a glance.</p>
+      <div class="bars" style="height:180px">
+        <div class="bar top"><i style="height:100%;animation-delay:0s"></i><span>TnG 38</span></div>
+        <div class="bar"><i style="height:71%;animation-delay:.05s"></i><span>Grab 27</span></div>
+        <div class="bar"><i style="height:47%;animation-delay:.10s"></i><span>Boost 18</span></div>
+        <div class="bar"><i style="height:32%;animation-delay:.15s"></i><span>Shopee 12</span></div>
+        <div class="bar"><i style="height:13%;animation-delay:.20s"></i><span>Others 5</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout warn">
+    <span class="lbl">● Watch out</span>
+    <p>Never dress a pie with 3D or shadows — they distort the slice sizes. And if you have more than six categories, a pie becomes confetti; switch to a bar chart.</p>
+  </div>
+
+  <h2>3.2&nbsp; The scatterplot — showing a relationship</h2>
+  <p>A scatterplot places one variable on the x-axis and another on the y-axis, one dot per observation. It answers: <em>are these two things related, and how?</em> The pattern can be positive, negative, none, or non-linear.</p>
+
+  <div class="callout eg">
+    <span class="lbl">● Example · Revision hours vs CGPA</span>
+    <p>Plot each student's weekly revision hours (x) against CGPA (y). If the cloud of dots rises left-to-right, more revision is associated with higher CGPA — a <strong>positive</strong> relationship. A shapeless cloud means no clear relationship. (Association, not proof of cause — remind students of that.)</p>
+  </div>
+
+  <div class="fig">
+    <div class="figtitle">Scatterplot — revision hours vs CGPA</div>
+    <svg viewBox="0 0 300 165" role="img" aria-label="Scatterplot of revision hours against CGPA showing a positive relationship">
+      <line x1="34" y1="10" x2="34" y2="135" stroke="#c9cde4" stroke-width="1"/>
+      <line x1="34" y1="135" x2="285" y2="135" stroke="#c9cde4" stroke-width="1"/>
+      <line x1="48" y1="122" x2="272" y2="34" stroke="#a8ddd6" stroke-width="2" stroke-dasharray="4 4"/>
+      <g fill="#0d9488">
+        <circle cx="52" cy="120" r="3.2"/><circle cx="70" cy="112" r="3.2"/><circle cx="82" cy="118" r="3.2"/><circle cx="98" cy="100" r="3.2"/><circle cx="112" cy="104" r="3.2"/><circle cx="128" cy="92" r="3.2"/><circle cx="142" cy="84" r="3.2"/><circle cx="158" cy="88" r="3.2"/><circle cx="172" cy="72" r="3.2"/><circle cx="190" cy="64" r="3.2"/><circle cx="208" cy="58" r="3.2"/><circle cx="230" cy="46" r="3.2"/><circle cx="252" cy="40" r="3.2"/>
+      </g>
+      <text x="160" y="158" fill="#5b657f" font-size="9" text-anchor="middle" font-family="Inter,sans-serif">Revision hours per week →</text>
+      <text x="12" y="72" fill="#5b657f" font-size="9" text-anchor="middle" font-family="Inter,sans-serif" transform="rotate(-90 12 72)">CGPA ↑</text>
+    </svg>
+    <p class="figcap">Each dot is one student. The dots rise left-to-right — a <strong>positive</strong> relationship. (Dashed line = the general direction; association is not proof of cause.)</p>
+  </div>
+
+  <div class="callout try">
+    <span class="lbl">● Try it · Pick the chart</span>
+    <p>You want to show (a) the share of students by faculty, and (b) whether taller students also weigh more. Which is a pie and which is a scatterplot — and why?</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Session 1 recap</span>
+    <p><strong>Points</strong> charts show one value each. A <strong>pie</strong> works for a few parts of a whole (≤6, labelled, no trend) — but the eye can't compare angles, so use <strong>bars</strong> to rank. A <strong>scatterplot</strong> shows the relationship between two variables (positive, negative, none, non-linear) — association, not cause.</p>
+  </div>
+
+  <div class="pager"><span></span><button class="tab-next" data-tab="s2">Next: Session 2 →</button></div>
+</div>
+</div>
+
+<!-- SESSION 2 -->
+<div class="tab-panel" data-panel="s2">
+<div class="content">
+
+  <h2>3.3&nbsp; The line chart — change over time</h2>
+  <p>Lines connect points, which implies continuity — so they're for <strong>continuous data over time</strong> (days, months, years). Plot time on the x-axis at even intervals. One line, or several to compare series.</p>
+
+  <div class="callout eg">
+    <span class="lbl">● Example · MRT ridership</span>
+    <p>Monthly ridership on the MRT Kajang line over a year sits perfectly on a line chart — you instantly see the school-holiday dips and the year-end climb. A second line for a different route lets you compare the two trends at once.</p>
+  </div>
+
+  <div class="fig">
+    <div class="figtitle">Line chart — MRT ridership over a year (’000)</div>
+    <svg viewBox="0 0 320 160" role="img" aria-label="Line chart of monthly MRT ridership showing dips and a year-end climb">
+      <line x1="30" y1="20" x2="30" y2="128" stroke="#c9cde4" stroke-width="1"/>
+      <line x1="30" y1="128" x2="308" y2="128" stroke="#c9cde4" stroke-width="1"/>
+      <polyline points="40,120 63,107 86,93 109,103 132,83 155,120 178,93 201,73 224,60 247,47 270,57 293,20" fill="none" stroke="#4f46e5" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="#4f46e5">
+        <circle cx="40" cy="120" r="2.6"/><circle cx="63" cy="107" r="2.6"/><circle cx="86" cy="93" r="2.6"/><circle cx="109" cy="103" r="2.6"/><circle cx="132" cy="83" r="2.6"/><circle cx="155" cy="120" r="2.6"/><circle cx="178" cy="93" r="2.6"/><circle cx="201" cy="73" r="2.6"/><circle cx="224" cy="60" r="2.6"/><circle cx="247" cy="47" r="2.6"/><circle cx="270" cy="57" r="2.6"/><circle cx="293" cy="20" r="3"/>
+      </g>
+      <g fill="#5b657f" font-size="7.5" text-anchor="middle" font-family="Inter,sans-serif">
+        <text x="40" y="140">J</text><text x="63" y="140">F</text><text x="86" y="140">M</text><text x="109" y="140">A</text><text x="132" y="140">M</text><text x="155" y="140">J</text><text x="178" y="140">J</text><text x="201" y="140">A</text><text x="224" y="140">S</text><text x="247" y="140">O</text><text x="270" y="140">N</text><text x="293" y="140">D</text>
+      </g>
+    </svg>
+    <p class="figcap">The <em>shape</em> tells the story — mid-year holiday dips (June) and a strong year-end climb. A line chart doesn't need a zero baseline; the trend is what matters.</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Key idea</span>
+    <p>Line charts do <strong>not</strong> need a zero baseline (unlike bars) — their message is the <em>shape</em> of the trend, not length from zero. You can also add a shaded band to show a range (min–max or a forecast).</p>
+  </div>
+
+  <h2>3.4&nbsp; The slopegraph — two points, clear change</h2>
+  <p>When you only have <strong>two</strong> time points and several categories, a slopegraph beats a busy chart: two columns of dots joined by lines, so a rising or falling slope shows each category's change instantly.</p>
+
+  <div class="callout eg">
+    <span class="lbl">● Example · E-wallet use before vs after a campus cashless drive</span>
+    <p>Left column = 2024, right column = 2026, one line per age group. Most slopes rise; one dips. Your eye is drawn straight to the group that fell — no “rate of change” explanation needed.</p>
+  </div>
+
+  <div class="fig">
+    <div class="figtitle">Slopegraph — e-wallet use (%), 2024 → 2026</div>
+    <svg viewBox="0 0 320 150" role="img" aria-label="Slopegraph of e-wallet use by age group, mostly rising with one falling">
+      <text x="90" y="14" fill="#5b657f" font-size="9" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">2024</text>
+      <text x="230" y="14" fill="#5b657f" font-size="9" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">2026</text>
+      <g stroke-width="2.5" fill="none">
+        <line x1="90" y1="91" x2="230" y2="32" stroke="#14b8a6"/>
+        <line x1="90" y1="106" x2="230" y2="58" stroke="#14b8a6"/>
+        <line x1="90" y1="80" x2="230" y2="47" stroke="#14b8a6"/>
+        <line x1="90" y1="98" x2="230" y2="124" stroke="#e11d63" stroke-width="3"/>
+      </g>
+      <g fill="#0d9488"><circle cx="90" cy="91" r="3"/><circle cx="230" cy="32" r="3"/><circle cx="90" cy="106" r="3"/><circle cx="230" cy="58" r="3"/><circle cx="90" cy="80" r="3"/><circle cx="230" cy="47" r="3"/></g>
+      <g fill="#e11d63"><circle cx="90" cy="98" r="3"/><circle cx="230" cy="124" r="3"/></g>
+      <g fill="#5b657f" font-size="7.5" text-anchor="end" font-family="Inter,sans-serif">
+        <text x="83" y="94">18–20</text><text x="83" y="109">21–23</text><text x="83" y="83">24–26</text><text x="83" y="101" fill="#c2185b" font-weight="700">27+</text>
+      </g>
+      <g font-size="7.5" text-anchor="start" font-family="Inter,sans-serif" fill="#0b6b63">
+        <text x="237" y="34">82</text><text x="237" y="60">70</text><text x="237" y="49">75</text><text x="237" y="127" fill="#c2185b" font-weight="700">40</text>
+      </g>
+    </svg>
+    <p class="figcap">Three age groups rose; the <strong style="color:var(--rose-ink)">27+ group fell</strong> — and your eye jumps straight to that falling red line without any explanation.</p>
+  </div>
+
+  <h2>3.5&nbsp; The Gantt chart — planning your project</h2>
+  <p>A Gantt chart is a horizontal-bar timeline of a project: tasks down the side, time across the top, each bar showing when a task starts, how long it runs, and where tasks overlap.</p>
+
+  <div class="callout try">
+    <span class="lbl">● Try it · Gantt for your own case study</span>
+    <p>This is the tool for your <strong>STA191 group project</strong>. Sketch a Gantt with: choose topic → collect data → clean data → build charts → write report → rehearse presentation, laid across Weeks 5–14. Which tasks can overlap?</p>
+  </div>
+
+  <div class="fig">
+    <div class="figtitle">Gantt chart — a sample STA191 project timeline</div>
+    <div class="gantt">
+      <div class="ghead"><span>W5</span><span>W6</span><span>W7</span><span>W8</span><span>W9</span><span>W10</span><span>W11</span><span>W12</span><span>W13</span><span>W14</span></div>
+      <div class="gtask"><span class="glabel">Choose topic</span><div class="gtrack"><div class="gbar" style="left:0%;width:20%"></div></div></div>
+      <div class="gtask"><span class="glabel">Collect data</span><div class="gtrack"><div class="gbar" style="left:10%;width:30%"></div></div></div>
+      <div class="gtask"><span class="glabel">Clean data</span><div class="gtrack"><div class="gbar" style="left:30%;width:20%"></div></div></div>
+      <div class="gtask"><span class="glabel">Build charts</span><div class="gtrack"><div class="gbar" style="left:40%;width:30%"></div></div></div>
+      <div class="gtask"><span class="glabel">Write report</span><div class="gtrack"><div class="gbar" style="left:60%;width:30%"></div></div></div>
+      <div class="gtask"><span class="glabel">Rehearse</span><div class="gtrack"><div class="gbar hl" style="left:80%;width:20%"></div></div></div>
+    </div>
+    <p class="figcap">Tasks down the side, weeks across the top. Each bar shows start, duration and where tasks <strong>overlap</strong> (e.g. collecting data while still choosing the topic).</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Session 2 recap</span>
+    <p><strong>Lines</strong> are for change over time: a <strong>line chart</strong> shows a trend (no zero baseline needed), a <strong>slopegraph</strong> shows change between two points, and a <strong>Gantt chart</strong> plans a project — the tool for your own case study.</p>
+  </div>
+
+  <h2>Key terms &amp; definitions</h2>
+  <div class="gloss">
+    <dl>
+      <div class="row"><dt>Pie chart</dt><dd>Shows parts of a whole; use only for ≤6 non-overlapping, labelled categories with no trend.</dd></div>
+      <div class="row"><dt>Scatterplot</dt><dd>One dot per observation on two axes; shows whether and how two variables are related.</dd></div>
+      <div class="row"><dt>Positive / negative relationship</dt><dd>Dots rising left-to-right (positive) or falling (negative); a shapeless cloud means no relationship.</dd></div>
+      <div class="row"><dt>Line chart</dt><dd>Connected points for continuous data over time at even intervals; shows the shape of a trend.</dd></div>
+      <div class="row"><dt>Slopegraph</dt><dd>Two columns of points joined by lines; a rising or falling slope shows each category's change.</dd></div>
+      <div class="row"><dt>Gantt chart</dt><dd>A horizontal-bar project timeline — tasks vs time, showing start, duration and overlaps.</dd></div>
+    </dl>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <h3>✅ Quick self-check</h3>
+    <div class="q-item" data-correct="1">
+      <p>1. You must let the audience rank eight vendors by exact share. Best choice?</p>
+      <button class="opt">A 3D pie chart</button>
+      <button class="opt">A bar chart</button>
+      <button class="opt">A scatterplot</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="0">
+      <p>2. Monthly ridership across a year is best shown with a…</p>
+      <button class="opt">Line chart</button>
+      <button class="opt">Pie chart</button>
+      <button class="opt">Gantt chart</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="2">
+      <p>3. Which statement about line charts is true?</p>
+      <button class="opt">They must always start at zero</button>
+      <button class="opt">They are best for categories</button>
+      <button class="opt">They show the shape of a trend over time</button>
+      <div class="q-fb"></div>
+    </div>
+  </div>
+
+  <div class="pager">
+    <button class="tab-prev" data-tab="s1">← Session 1</button>
+    <a href="week4.html">Week 4 →</a>
+  </div>
+</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div><strong>STA191 — Fundamentals of Data Visualization</strong><br><small>Faculty of Computer &amp; Mathematical Sciences · UiTM</small></div>
+    <div class="right">A work by <a href="https://github.com/CikSuriyati">Suriyati Ujang</a><br><small>suriyatiujang@uitm.edu.my</small></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

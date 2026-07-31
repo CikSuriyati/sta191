@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STA191 Week 13: the Final Test (30%) — format, scope and a revision map — plus finishing the case-study report and rehearsing the presentation for Week 14.">
+<meta name="author" content="Suriyati Ujang">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STA191 · Fundamentals of Data Visualization">
+<meta property="og:title" content="Week 13 · STA191">
+<meta property="og:description" content="STA191 Week 13: the Final Test (30%) — format, scope and a revision map — plus finishing the case-study report and rehearsing the presentation for Week 14.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>Week 13 · STA191</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="logo">📊</span>
+      <span>STA191<small>Data Visualization</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#weeks" class="active">Weekly materials</a>
+      <a href="index.html#assessment">Assessment</a>
+      <a href="syllabus.html">Syllabus</a>
+      <a href="references.html">References</a>
+      <a href="contact.html">Contact</a>
+      <a href="week1.html" class="cta">Week 1 &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HEAD -->
+<section class="lesson-head">
+  <span class="blob blob-1"></span>
+  <div class="lesson-inner">
+    <div class="crumb">Topic 6 · Case Study &amp; Reporting &nbsp;›&nbsp; Week 13</div>
+    <h1>Final Test &amp; Final Preparation</h1>
+    <p class="sub">The busiest week of the semester. The <strong>Final Test (30%)</strong> is held now, and everything for Week 14 — report and presentation — has to be finished alongside it.</p>
+
+    <div class="callout warn" style="margin-top:1.2rem">
+      <span class="lbl">● Final Test this week — 30%</span>
+      <p>A <strong>practical test</strong> covering <strong>Chapter 2 and Power BI</strong>. Marked out of <strong>70</strong> and worth <strong>30%</strong> of your course grade; the passing mark is <strong>14/70</strong>. Date, time, venue and what to bring are confirmed <strong>in class</strong>.</p>
+    </div>
+
+    <div class="outcomes">
+      <h4>This week you will…</h4>
+      <ul>
+        <li>Know the <strong>format and scope</strong> of the Final Test, and revise efficiently.</li>
+        <li>Finish and proofread the <strong>case-study report</strong>.</li>
+        <li><strong>Rehearse</strong> the presentation against the clock.</li>
+        <li>Have everything ready to submit in Week 14.</li>
+      </ul>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="s1">Session 1 · The Final Test</button>
+      <button class="tab-btn" data-tab="s2">Session 2 · Finishing both tasks</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SESSION 1 ================= -->
+<div class="tab-panel active" data-panel="s1">
+<div class="content">
+
+  <h2>13.1&nbsp; What the paper looks like</h2>
+  <p>Three sections. Most of the marks are in the practical work — this is a test of what you can <em>build</em>, not what you can recite.</p>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Section</th><th>Type</th><th>Marks</th><th>What it asks</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A</strong></td><td>Multiple choice</td><td>10</td><td>Concepts from Chapters 1–2: good tables, chart choice, colour, what Power BI is for.</td></tr>
+      <tr><td><strong>B</strong></td><td>Short answer</td><td>10</td><td>Short, clear written answers with examples — comparing chart types, spotting problems in a bad visual.</td></tr>
+      <tr><td><strong>C</strong></td><td><strong>Practical tasks</strong></td><td><strong>50</strong></td><td>Case studies with real datasets: build charts to a specification, then interpret them.</td></tr>
+      <tr><td></td><td><strong>Total</strong></td><td><strong>70</strong></td><td>Worth 30% of the course · pass mark 14</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="callout warn">
+    <span class="lbl">● Section C is 71% of the paper</span>
+    <p>Fifty of the seventy marks come from building and explaining visuals. Revise by <strong>opening the software and building charts</strong>, not by rereading slides.</p>
+  </div>
+
+  <h2>13.2&nbsp; How Section C is usually structured</h2>
+  <p>Expect several case studies, each following the same shape:</p>
+  <ol class="steps">
+    <li>A short business scenario and a stated <strong>objective</strong>.</li>
+    <li>Instructions to <strong>construct a specific chart</strong> with exact formatting — a centred title, legend in a named position, data labels showing value and percentage.</li>
+    <li>A question asking you to <strong>read the chart and explain what it shows</strong> — usually worth 2 marks.</li>
+  </ol>
+  <div class="callout key">
+    <span class="lbl">● Both halves are marked</span>
+    <p>Building a beautiful chart and skipping the explanation loses marks, and so does the reverse. <strong>Always write the sentence</strong> — which category is largest, what the percentage is, what the trend means.</p>
+  </div>
+  <div class="tip"><b>Follow formatting instructions literally.</b> If the paper says “legend positioned top-right, stacked, bold, size 14”, every one of those is a mark you either earn or don't. Read the requirement twice, then check your chart against it before moving on.</div>
+
+  <h2>13.3&nbsp; Revision map</h2>
+  <p>Go back to the weeks, not to a summary. Each row links straight to the lesson.</p>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Revise</th><th>From</th><th>Why it's testable</th></tr></thead>
+    <tbody>
+      <tr><td>Exploratory vs explanatory analysis</td><td><a href="week1.html">Week 1</a></td><td>Section A concepts.</td></tr>
+      <tr><td>Features of a good table; tables vs figures</td><td><a href="week2.html">Week 2</a></td><td>Appears in Section A and B almost every time.</td></tr>
+      <tr><td>Chart choice — tables, points, lines</td><td><a href="week3.html">Week 3</a></td><td>“Which chart is most suitable for…”</td></tr>
+      <tr><td>Bars, histogram, boxplot, geospatial</td><td><a href="week4.html">Week 4</a></td><td>Section B comparisons: histogram vs boxplot, line vs bar.</td></tr>
+      <tr><td>Cautious elements — too many colours, 3-D, pies with many slices</td><td><a href="week4.html">Week 4</a></td><td>The classic Section B case study: “what's wrong with this pie chart?”</td></tr>
+      <tr><td>Power BI: import, Power Query, formatting visuals</td><td><a href="week9.html">Week 9</a></td><td>Section C, every question.</td></tr>
+      <tr><td>Line, bar, clustered/stacked, histogram, boxplot, maps in Power BI</td><td><a href="week10.html">Week 10</a></td><td>Section C — the chart you're asked to build.</td></tr>
+      <tr><td>Dashboards, slicers, cross-filtering</td><td><a href="week11.html">Week 11</a></td><td>Longer Section C tasks.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>13.4&nbsp; On the day</h2>
+  <ol class="steps">
+    <li>Check <strong>Power BI Desktop works on the machine you'll use</strong> — before the test, not during it.</li>
+    <li>Read all three sections first and budget your time by marks: Section C deserves most of it.</li>
+    <li>Answer in the booklet provided, arranged in order.</li>
+    <li>For every chart: build it, format it to spec, <strong>then write the interpretation sentence</strong>.</li>
+    <li>Save your completed work as a <strong>PDF</strong> named <span class="fx">FullName_StudentID.pdf</span> for submission.</li>
+    <li>Bring nothing unauthorised into the room.</li>
+  </ol>
+  <div class="callout warn">
+    <span class="lbl">● The filename is part of the instructions</span>
+    <p>Past papers specify <span class="fx">FullName_StudentID.pdf</span> exactly. Get it right — a file your lecturer can't identify is a problem you don't want on results day.</p>
+  </div>
+
+  <div class="pager"><span></span><button class="tab-next" data-tab="s2">Next: Session 2 →</button></div>
+</div>
+</div>
+
+<!-- ================= SESSION 2 ================= -->
+<div class="tab-panel" data-panel="s2">
+<div class="content">
+
+  <h2>13.5&nbsp; Finishing the report</h2>
+  <p>The <a href="project.html">full checklist lives on the project page</a>. These are the things that most often cost marks in the final days.</p>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Check</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Write the Abstract last</strong>, as one past-tense paragraph</td><td>It summarises a finished paper. No citations, no figures, no abbreviations.</td></tr>
+      <tr><td>Every figure and table is <strong>referred to in the text</strong></td><td>Anything not referred to should be removed — that's the rule in the guidelines.</td></tr>
+      <tr><td>No raw software screenshots pasted in without explanation</td><td>Summarise results in words, using figures to illustrate.</td></tr>
+      <tr><td>Tables and figures are <strong>complementary</strong>, never duplicating each other</td><td>Same information twice reads as padding.</td></tr>
+      <tr><td>Conclusion is <strong>one paragraph</strong>, tied to the objectives, with limitations</td><td>Directly on the rubric.</td></tr>
+      <tr><td>3–5 references in <strong>APA 7th</strong>, matching the in-text citations</td><td>See the <a href="references.html#">reference examples</a>.</td></tr>
+      <tr><td>Prescribed template, single spacing, <strong>10 pages maximum</strong></td><td>Format is a graded criterion.</td></tr>
+      <tr><td>All members' names and IDs on the cover</td><td>And every name should belong to someone who contributed.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="tip"><b>Read it aloud once.</b> It is the fastest way to catch the grammar and flow problems that cost you marks under “Overall report presentation”.</div>
+
+  <h2>13.6&nbsp; Rehearsing the presentation</h2>
+  <p>Half the <a href="presentation.html">presentation rubric</a> is delivery, creativity and teamwork — none of which improve by adding another chart. They improve by rehearsing.</p>
+  <ol class="steps">
+    <li><strong>Run it with a timer.</strong> Fifteen minutes is the maximum; aim for thirteen.</li>
+    <li><strong>Every member speaks.</strong> Decide who covers what and practise the handovers — they're where groups look unprepared.</li>
+    <li><strong>Rehearse the slicer moment.</strong> Click it live, out loud: “overall it looks like this — but filter to here, and…”</li>
+    <li><strong>Practise your chart justifications</strong> — one sentence each, said aloud, not read.</li>
+    <li><strong>Test the technology</strong> on the actual setup: screen share, cable, internet.</li>
+    <li><strong>Record a backup video</strong> in case the live version fails.</li>
+    <li><strong>Get a fresh perspective</strong> — present to someone outside your group and ask what they took away.</li>
+  </ol>
+  <div class="callout warn">
+    <span class="lbl">● Check your public link works</span>
+    <p>Your presentation must be delivered publicly and the link submitted. <strong>Open it in a private browser window</strong> before you submit — a link only you can open counts as not submitted.</p>
+  </div>
+
+  <h2>13.7&nbsp; Ready for Week 14?</h2>
+  <div class="grid cols-2">
+    <div class="card">
+      <h3>Report</h3>
+      <ul style="margin:.4rem 0 0;padding-left:1.1rem;line-height:1.85">
+        <li>All seven sections written.</li>
+        <li>Within 10 pages, on the template.</li>
+        <li>Proofread by someone who didn't write it.</li>
+        <li>Exported to PDF, named correctly.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Presentation</h3>
+      <ul style="margin:.4rem 0 0;padding-left:1.1rem;line-height:1.85">
+        <li>Dashboard finished and interactive.</li>
+        <li>Timed under 15 minutes.</li>
+        <li>Every member has their part.</li>
+        <li>Public link tested; backup recorded.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Session 2 recap</span>
+    <p>Abstract last. Every figure referenced. Rehearse with a timer and hand over cleanly. Test the link before you need it.</p>
+  </div>
+
+  <div class="pager">
+    <button class="tab-prev" data-tab="s1">← Session 1</button>
+    <a href="week14.html">Week 14 →</a>
+  </div>
+</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div><strong>STA191 — Fundamentals of Data Visualization</strong><br><small>Faculty of Computer &amp; Mathematical Sciences · UiTM</small></div>
+    <div class="right">A work by <a href="https://github.com/CikSuriyati">Suriyati Ujang</a><br><small>suriyatiujang@uitm.edu.my</small></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

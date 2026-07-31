@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STA191 Fundamentals of Data Visualization at UiTM — weekly lessons, datasets, assessment briefs and rubrics.">
+<meta name="author" content="Suriyati Ujang">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STA191 · Fundamentals of Data Visualization">
+<meta property="og:title" content="Week 5 · Google Sheets Vol 1 — Clean, Pie &amp; Scatter · STA191">
+<meta property="og:description" content="STA191 Fundamentals of Data Visualization at UiTM — weekly lessons, datasets, assessment briefs and rubrics.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>Week 5 · Google Sheets Vol 1 — Clean, Pie &amp; Scatter · STA191</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><span class="logo">📊</span><span>STA191<small>Data Visualization</small></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#weeks" class="active">Weekly materials</a>
+      <a href="index.html#assessment">Assessment</a>
+      <a href="syllabus.html">Syllabus</a>
+      <a href="references.html">References</a>
+      <a href="contact.html">Contact</a>
+      <a href="week1.html" class="cta">Week 1 &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<section class="lesson-head">
+  <span class="blob blob-1"></span>
+  <div class="lesson-inner">
+    <div class="crumb">Topic 3 · Google Spreadsheets &nbsp;›&nbsp; Week 5</div>
+    <h1>Google Sheets — Clean the Data, then Pie &amp; Scatter</h1>
+    <p class="sub">Hands-on labs begin. This week you meet our course dataset — <strong>MYMart</strong>, a Malaysian retail chain — <strong>clean it</strong>, then build your first two charts in Google Sheets.</p>
+
+    <div class="outcomes">
+      <h4>By the end of this week you can…</h4>
+      <ul>
+        <li>Import a dataset into Google Sheets and find your way around the interface.</li>
+        <li>Spot and fix common <strong>data-quality problems</strong> — inconsistent text, stray spaces, duplicates, errors.</li>
+        <li>Build and format a <strong>pie chart</strong> and a <strong>scatter plot</strong> with the Chart editor.</li>
+        <li>Judge whether the chart you built actually fits the message (back to Chapter 2).</li>
+      </ul>
+    </div>
+
+    <div class="downloads">
+      <span class="dl-label">Datasets:</span>
+      <a class="dl-btn ppt" href="downloads/MYMart_Sales_RAW.xlsx" download>📥 MYMart RAW (to clean)</a>
+      <a class="dl-btn" href="downloads/MYMart_Sales_CLEAN.xlsx" download>✅ MYMart CLEAN (+ data dictionary)</a>
+      <a class="dl-btn pdf" href="downloads/Week 5 Practice.xlsx" download>📝 Practice data</a>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="s1">Session 1 · Meet &amp; clean the data</button>
+      <button class="tab-btn" data-tab="s2">Session 2 · First plots — pie &amp; scatter</button>
+    </div>
+  </div>
+</section>
+
+<!-- SESSION 1 -->
+<div class="tab-panel active" data-panel="s1">
+<div class="content">
+
+  <h2>5.1&nbsp; Getting into Google Sheets</h2>
+  <p>Google Sheets is a free spreadsheet that runs in your browser — no install. Sign in with a Google account, then open a blank sheet at <span class="fx">sheets.new</span>.</p>
+  <ol class="steps">
+    <li>Go to <span class="fx">sheets.new</span> (or Google Drive → <span class="path">New ▸ Google Sheets</span>).</li>
+    <li>Import the data: <span class="path">File ▸ Import ▸ Upload</span> → choose <strong>MYMart_Sales_RAW.xlsx</strong> → <em>Insert new sheet(s)</em>.</li>
+    <li>Rename the tab (double-click it) to <strong>Raw</strong> so you know it's the untouched data.</li>
+  </ol>
+
+  <h2>5.2&nbsp; Meet the MYMart data</h2>
+  <p>Before charting, understand what you're holding (Chapter 1 §1.4). MYMart is a fictional Malaysian retail chain. Each <strong>row is one sale line</strong>; the columns describe the sale.</p>
+  <div class="scroll">
+  <table class="data">
+    <thead><tr><th>Column group</th><th>Columns</th><th>Good for…</th></tr></thead>
+    <tbody>
+      <tr><td><strong>When</strong></td><td>Date, Month, Quarter</td><td>line charts (trends)</td></tr>
+      <tr><td><strong>Where</strong></td><td>State, City, Branch</td><td>bar charts, maps</td></tr>
+      <tr><td><strong>What</strong></td><td>Product Category, Product</td><td>pie, stacked/clustered bars</td></tr>
+      <tr><td><strong>Who</strong></td><td>Gender, Age, Membership</td><td>histogram, boxplot</td></tr>
+      <tr><td><strong>How much</strong></td><td>Quantity, Unit Price, Discount, Cost, Sales, Profit, Rating</td><td>scatter, distributions</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="tip"><b>Tip:</b> the full column meanings are on the <strong>Data Dictionary</strong> tab inside the CLEAN file — keep it open while you work.</div>
+
+  <h2>5.3&nbsp; Clean it first — this data is messy on purpose</h2>
+  <p>Real data is never tidy, and MYMart RAW is no exception. If you chart it as-is, "Selangor" splits into a dozen fake states and your totals are wrong. Fix these five problems in order:</p>
+
+  <div class="fig">
+    <div class="figtitle">Why cleaning matters — the "State" column</div>
+    <div class="two">
+      <div class="panel bad">
+        <div class="tag">✗ Raw — 40+ "states"</div>
+        <p style="font-size:.82rem;margin:0;line-height:1.7"><span class="fx">SELANGOR</span> <span class="fx">Selangorr</span> <span class="fx">selangor</span> <span class="fx">Selangor&nbsp;</span> <span class="fx">K.Lumpur</span> <span class="fx">KualaLumpur</span> <span class="fx">N9</span> <span class="fx">N.Sembilan</span> <span class="fx">Malacca</span> <span class="fx">Pulau Pinang</span> <span class="fx">Johorr</span> …</p>
+      </div>
+      <div class="panel good">
+        <div class="tag">✓ Cleaned — 11 states</div>
+        <p style="font-size:.82rem;margin:0;line-height:1.8">Johor · Kedah · Kuala Lumpur · Melaka · Negeri Sembilan · Pahang · Penang · Perak · Sabah · Sarawak · Selangor</p>
+      </div>
+    </div>
+    <p class="figcap">A chart groups by exact text — so “SELANGOR”, “selangor” and “Selangorr” become <em>three</em> different bars until you standardise them.</p>
+  </div>
+
+  <p>Follow these seven steps <strong>in order</strong>. (Column letters below match the file: State = <span class="fx">E</span>, Gender = <span class="fx">I</span>, Membership = <span class="fx">K</span>, Category = <span class="fx">L</span>, Quantity = <span class="fx">N</span>, Unit Price = <span class="fx">O</span>, Sales = <span class="fx">R</span>, Payment Method = <span class="fx">T</span>.)</p>
+
+  <h3>Step 1 · Work on a copy — never the raw</h3>
+  <ol class="steps">
+    <li>Right-click the <strong>Raw</strong> tab → <em>Duplicate</em> → rename the copy <strong>Clean</strong>. You'll do all cleaning on <strong>Clean</strong> and keep <strong>Raw</strong> untouched as a safety net.</li>
+    <li>Freeze the header so it stays visible while you scroll: <span class="path">View ▸ Freeze ▸ 1 row</span>.</li>
+  </ol>
+
+  <h3>Step 2 · Remove stray spaces</h3>
+  <ol class="steps">
+    <li>Select everything (<span class="fx">Ctrl/⌘ + A</span>) → <span class="path">Data ▸ Data cleanup ▸ Trim whitespace</span>. This strips the leading/trailing spaces in values like <span class="fx">"Chocolate Bar&nbsp;&nbsp;&nbsp;"</span> and <span class="fx">"&nbsp;LED Bulb&nbsp;"</span>.</li>
+    <li>For <em>double</em> spaces inside text, open <span class="path">Edit ▸ Find and replace</span>, Find <span class="fx">"  "</span> (two spaces), Replace with <span class="fx">" "</span> (one space) → <em>Replace all</em>. Repeat until it finds none.</li>
+  </ol>
+
+  <h3>Step 3 · Standardise the text columns</h3>
+  <p>A chart groups by <em>exact</em> text, so <span class="fx">SELANGOR</span>, <span class="fx">selangor</span> and <span class="fx">Selangorr</span> must all become one value. Two techniques:</p>
+  <ol class="steps">
+    <li><strong>Casing only (Gender, Membership).</strong> These are just wrong capitalisation. In an empty column type <span class="fx">=PROPER(TRIM(I2))</span> and fill down (PROPER turns <span class="fx">MALE / male / mALE</span> → <span class="fx">Male</span>). Then copy the helper column → <span class="path">Edit ▸ Paste special ▸ Values only</span> back over the original, and delete the helper. Do the same for Membership (<span class="fx">=PROPER(TRIM(K2))</span> → Gold / Silver / Non-Member).</li>
+    <li><strong>Casing + misspellings + nicknames (State, Payment Method).</strong> Use <span class="path">Edit ▸ Find and replace</span> with <em>Match case</em> OFF and <em>Match entire cell contents</em> ON, replacing each bad value with the correct one. For <strong>State</strong>, map every variant to the 11 standard names:
+      <div style="font-size:.85rem;margin:.5rem 0;line-height:1.9">
+        <span class="fx">SELANGOR / selangor / Selangorr → Selangor</span> · <span class="fx">K.Lumpur / KualaLumpur / KUALA LUMPUR → Kuala Lumpur</span> · <span class="fx">Johorr / JOHOR → Johor</span> · <span class="fx">Pulau Pinang / PENANG → Penang</span> · <span class="fx">Malacca / MELAKA → Melaka</span> · <span class="fx">N9 / N.Sembilan / NEGERI SEMBILAN → Negeri Sembilan</span> · plus the plain UPPER/lowercase versions of Perak, Sabah, Sarawak, Kedah, Pahang.
+      </div>
+      For <strong>Payment Method</strong>, collapse everything to the five real methods: <span class="fx">E-wALLET (tNg) / e-wallet (tng) → e-Wallet (TnG)</span>, <span class="fx">DUITNOW QR → DuitNow QR</span>, <span class="fx">DEBIT CARD → Debit Card</span>, <span class="fx">CREDIT CARD → Credit Card</span>, <span class="fx">CASH → Cash</span>.
+    </li>
+    <li><strong>Faster for many corrections (optional).</strong> On a new tab make a two-column <em>Corrections</em> table (wrong → right). In a helper column use <span class="fx">=IFERROR(VLOOKUP(TRIM(E2), Corrections!$A:$B, 2, FALSE), E2)</span>, fill down, then paste the result back as values. This scales better than dozens of find-and-replaces.</li>
+  </ol>
+
+  <h3>Step 4 · Remove duplicate rows</h3>
+  <ol class="steps">
+    <li>Each sale should appear once. Select all the data → <span class="path">Data ▸ Data cleanup ▸ Remove duplicates</span> (keep <em>Data has header row</em> ticked). This drops the ~150 repeated rows.</li>
+    <li>To confirm by ID: in a helper column type <span class="fx">=COUNTIF($A:$A, A2)</span> — any result greater than 1 is a repeated <strong>InvoiceID</strong>. Check those, then delete the helper column.</li>
+  </ol>
+
+  <h3>Step 5 · Delete impossible values (data errors)</h3>
+  <ol class="steps">
+    <li>Turn on a filter: <span class="path">Data ▸ Create a filter</span>.</li>
+    <li>Click the filter arrow on <strong>Quantity</strong> → <em>Sort A→Z</em>. Negative quantities (e.g. <span class="fx">−10</span>) rise to the top — you can't sell −10 units. Select those rows → right-click → <em>Delete rows</em>.</li>
+    <li>Do the same for <strong>Unit Price</strong> — negative prices (e.g. <span class="fx">−68.72</span>) are errors; delete them.</li>
+    <li>Sort Unit Price <em>Z→A</em> and eyeball the very top for absurd outliers (e.g. <span class="fx">2220</span>) — verify it's real before keeping it.</li>
+  </ol>
+
+  <h3>Step 6 · Decide what to do with blanks</h3>
+  <ol class="steps">
+    <li><strong>Never fill a blank with 0</strong> — that invents data and will lie in your chart.</li>
+    <li>Blank <strong>Age, City, CustomerID, Rating</strong> — leave them. Charts simply skip blank rows.</li>
+    <li>Blank <strong>Unit Price</strong> — you need it for the scatter, so filter Unit Price → <em>(Blanks)</em> → delete those rows (or exclude them when you chart).</li>
+  </ol>
+
+  <h3>Step 7 · Final check</h3>
+  <ol class="steps">
+    <li>Confirm State is fixed: in a spare cell type <span class="fx">=COUNTUNIQUE(E2:E)</span> — it should read <strong>11</strong>. (Or drop a quick pivot of State to eyeball the list.)</li>
+    <li>Turn the filter off (<span class="path">Data ▸ Remove filter</span>) and save. This <strong>Clean</strong> sheet is now the single source for every chart in Weeks 5–7 — and again in Power BI.</li>
+  </ol>
+  <div class="tip"><b>Golden rule:</b> clean once, then chart everything from the clean copy. You'll reuse this exact clean data for the rest of Weeks 5–7 (and again in Power BI).</div>
+
+  <div class="callout try">
+    <span class="lbl">● Try it · Clean a column</span>
+    <p>Take the <strong>Payment Method</strong> column in the RAW file — it has values like <span class="fx">E-wALLET (tNg)</span>, <span class="fx">e-wallet (tng)&nbsp;</span>, <span class="fx">DUITNOW QR</span>. Standardise it down to the five real methods. How many distinct values did you start with, and end with?</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Session 1 recap</span>
+    <p>A chart is only as good as the data under it. Before plotting: <strong>duplicate</strong> the sheet, <strong>trim</strong> spaces, <strong>standardise</strong> text, <strong>remove duplicates</strong>, and <strong>delete impossible values</strong>. Then never touch the raw copy again.</p>
+  </div>
+
+  <div class="pager"><span></span><button class="tab-next" data-tab="s2">Next: Session 2 →</button></div>
+</div>
+</div>
+
+<!-- SESSION 2 -->
+<div class="tab-panel" data-panel="s2">
+<div class="content">
+
+  <h2>5.4&nbsp; The Chart editor</h2>
+  <p>Every chart in Sheets is made the same way: select the data you want to show, then <span class="path">Insert ▸ Chart</span>. The <strong>Chart editor</strong> opens on the right, with two tabs — <em>Setup</em> (chart type &amp; data) and <em>Customize</em> (titles, colours, labels).</p>
+
+  <h2>5.5&nbsp; Pie chart — sales share by product category</h2>
+  <p>A pie shows parts of a whole, so first we need one number per category. Build a small summary table, then chart it.</p>
+  <ol class="steps">
+    <li>On a blank area, make a 2-column summary: <strong>Product Category</strong> and <strong>Total Sales</strong>. Use <span class="fx">=SUMIF(Clean!L:L, "Fashion", Clean!R:R)</span> for each category (column L = Category, R = Sales), or faster — insert a <strong>Pivot table</strong> (<span class="path">Insert ▸ Pivot table</span>): Rows = Product Category, Values = SUM of Sales.</li>
+    <li>Select the summary (both columns) → <span class="path">Insert ▸ Chart</span> → in <em>Setup</em> choose <strong>Pie chart</strong>.</li>
+    <li>In <em>Customize ▸ Pie chart</em>, turn on <strong>Slice label → Percentage</strong>, add a clear <strong>Chart title</strong>: “MYMart sales share by category”.</li>
+  </ol>
+
+  <div class="fig">
+    <div class="figtitle">Expected result — sales share by category</div>
+    <div class="cmp">
+      <div class="pie" style="background:conic-gradient(#4f46e5 0 80.6deg,#14b8a6 0 156.6deg,#f59e0b 0 224.6deg,#e11d63 0 262.4deg,#8b5cf6 0 293.8deg,#10b981 0 322.2deg,#64748b 0 341.3deg,#fb7185 0 360deg)"></div>
+      <ul class="legend">
+        <li><i style="background:#4f46e5"></i> Fashion — 22.4%</li>
+        <li><i style="background:#14b8a6"></i> Baby &amp; Kids — 21.1%</li>
+        <li><i style="background:#f59e0b"></i> Electronics &amp; Acc. — 18.9%</li>
+        <li><i style="background:#e11d63"></i> Groceries — 10.5%</li>
+        <li><i style="background:#8b5cf6"></i> Household — 8.7%</li>
+        <li><i style="background:#10b981"></i> Beauty &amp; Health — 7.9%</li>
+        <li><i style="background:#64748b"></i> Snacks — 5.3%</li>
+        <li><i style="background:#fb7185"></i> Beverages — 5.1%</li>
+      </ul>
+    </div>
+    <p class="figcap">Fashion and Baby &amp; Kids together are ~44% of sales.</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="lbl">● Watch out — design judgement (Chapter 2)</span>
+    <p>This pie has <strong>8 slices</strong> — beyond the ≤6 rule. The three smallest (Beverages, Snacks, Beauty) are hard to rank by eye. For a report you'd either group the small ones into “Others”, or show this as a <strong>bar chart</strong>. Building the chart is a tool skill; choosing the right one is the Chapter 2 skill — always ask both.</p>
+  </div>
+
+  <h2>5.6&nbsp; Scatter plot — is quantity linked to sales?</h2>
+  <p>A scatter needs two numeric columns. Let's ask: do sales with more units sold bring in more money? Plot <strong>Quantity (x)</strong> against <strong>Sales (y)</strong>.</p>
+  <ol class="steps">
+    <li>Select the <strong>Quantity</strong> and <strong>Sales</strong> columns (for a clear demo, use a sample of ~100 rows so the cloud isn't too dense).</li>
+    <li><span class="path">Insert ▸ Chart</span> → <em>Setup</em> → <strong>Scatter chart</strong>.</li>
+    <li>In <em>Customize ▸ Series</em>, tick <strong>Trend line</strong> to show the direction. Label both axes with units (RM).</li>
+  </ol>
+
+  <div class="fig">
+    <div class="figtitle">Expected result — Quantity vs Sales (positive relationship)</div>
+    <svg viewBox="0 0 300 165" role="img" aria-label="Scatter of quantity against sales, positive">
+      <line x1="34" y1="10" x2="34" y2="135" stroke="#c9cde4" stroke-width="1"/>
+      <line x1="34" y1="135" x2="285" y2="135" stroke="#c9cde4" stroke-width="1"/>
+      <line x1="48" y1="124" x2="272" y2="36" stroke="#a8ddd6" stroke-width="2" stroke-dasharray="4 4"/>
+      <g fill="#4f46e5">
+        <circle cx="50" cy="120" r="3"/><circle cx="66" cy="118" r="3"/><circle cx="78" cy="108" r="3"/><circle cx="96" cy="112" r="3"/><circle cx="108" cy="98" r="3"/><circle cx="124" cy="102" r="3"/><circle cx="140" cy="86" r="3"/><circle cx="156" cy="92" r="3"/><circle cx="172" cy="74" r="3"/><circle cx="190" cy="70" r="3"/><circle cx="206" cy="60" r="3"/><circle cx="224" cy="54" r="3"/><circle cx="242" cy="46" r="3"/><circle cx="260" cy="40" r="3"/>
+      </g>
+      <text x="160" y="158" fill="#5b657f" font-size="9" text-anchor="middle" font-family="Inter,sans-serif">Quantity (units) →</text>
+      <text x="12" y="74" fill="#5b657f" font-size="9" text-anchor="middle" font-family="Inter,sans-serif" transform="rotate(-90 12 74)">Sales (RM) ↑</text>
+    </svg>
+    <p class="figcap">The cloud rises left-to-right — more units sold generally means higher sales (a positive relationship, as expected).</p>
+  </div>
+
+  <div class="callout eg">
+    <span class="lbl">● Practice — apply your skills</span>
+    <p>Open <strong>Week 5 Practice.xlsx</strong>:</p>
+    <ul>
+      <li><strong>Practice 1 · Pie</strong> — a student's monthly budget (Food, Transport, Phone…). Build a pie of spending share. Which category is biggest? Is a pie a good choice here (≤6 slices)?</li>
+      <li><strong>Practice 2 · Scatter</strong> — 18 small shops' ad spend vs weekly sales. Build a scatter with a trend line. Positive, negative, or none?</li>
+    </ul>
+  </div>
+
+  <h2>Key terms &amp; definitions</h2>
+  <div class="gloss">
+    <dl>
+      <div class="row"><dt>Data cleaning</dt><dd>Fixing inconsistent text, stray spaces, duplicates and errors so charts summarise correctly.</dd></div>
+      <div class="row"><dt>Trim whitespace</dt><dd>Removing leading/trailing spaces so <span class="fx">"Cash "</span> and <span class="fx">"Cash"</span> count as one.</dd></div>
+      <div class="row"><dt>Find &amp; replace</dt><dd>Bulk-standardising text values (e.g. every "SELANGOR" → "Selangor").</dd></div>
+      <div class="row"><dt>Pivot table</dt><dd>A tool that summarises rows into group totals (e.g. total Sales per Category) — the fastest way to feed a chart.</dd></div>
+      <div class="row"><dt>Chart editor</dt><dd>The Sheets panel (Setup + Customize) where you pick the chart type and format it.</dd></div>
+      <div class="row"><dt>Trend line</dt><dd>A line added to a scatter that shows the overall direction of the relationship.</dd></div>
+    </dl>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <h3>✅ Quick self-check</h3>
+    <div class="q-item" data-correct="1">
+      <p>1. Why must you standardise the State column before charting?</p>
+      <button class="opt">To make the file smaller</button>
+      <button class="opt">A chart groups by exact text, so “SELANGOR” and “Selangor” become separate bars</button>
+      <button class="opt">Google Sheets can't read capital letters</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="2">
+      <p>2. What's the fastest way to get one total per category for a pie?</p>
+      <button class="opt">Type each total by hand</button>
+      <button class="opt">Delete the other categories</button>
+      <button class="opt">A pivot table (or SUMIF)</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="0">
+      <p>3. Your pie has 8 slices. The best response is…</p>
+      <button class="opt">Group small slices into “Others”, or use a bar chart</button>
+      <button class="opt">Add 3D to make it clearer</button>
+      <button class="opt">Leave it — more slices show more detail</button>
+      <div class="q-fb"></div>
+    </div>
+  </div>
+
+  <div class="pager">
+    <button class="tab-prev" data-tab="s1">← Session 1</button>
+    <a href="week6.html">Week 6 →</a>
+  </div>
+</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div><strong>STA191 — Fundamentals of Data Visualization</strong><br><small>Faculty of Computer &amp; Mathematical Sciences · UiTM</small></div>
+    <div class="right">A work by <a href="https://github.com/CikSuriyati">Suriyati Ujang</a><br><small>suriyatiujang@uitm.edu.my</small></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

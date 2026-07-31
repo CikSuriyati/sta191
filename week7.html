@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="STA191 Week 7: build an interactive infographic dashboard in Google Sheets — pivot tables, charts, scorecards and slicers, plus combining data from several sheets and files.">
+<meta name="author" content="Suriyati Ujang">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="STA191 · Fundamentals of Data Visualization">
+<meta property="og:title" content="Week 7 · STA191">
+<meta property="og:description" content="STA191 Week 7: build an interactive infographic dashboard in Google Sheets — pivot tables, charts, scorecards and slicers, plus combining data from several sheets and files.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<title>Week 7 · STA191</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html">
+      <span class="logo">📊</span>
+      <span>STA191<small>Data Visualization</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="index.html#weeks" class="active">Weekly materials</a>
+      <a href="index.html#assessment">Assessment</a>
+      <a href="syllabus.html">Syllabus</a>
+      <a href="references.html">References</a>
+      <a href="contact.html">Contact</a>
+      <a href="week1.html" class="cta">Week 1 &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HEAD -->
+<section class="lesson-head">
+  <span class="blob blob-1"></span>
+  <div class="lesson-inner">
+    <div class="crumb">Topic 3 · Google Spreadsheets &nbsp;›&nbsp; Week 7</div>
+    <h1>Google Sheets — Build an Interactive Dashboard</h1>
+    <p class="sub">Everything from Weeks 5 and 6 comes together on <strong>one screen</strong>. This week you turn separate charts into an <strong>interactive infographic dashboard</strong> — with scorecards and slicers, and data pulled from several sheets and even several files.</p>
+
+    <div class="outcomes">
+      <h4>By the end of this week you can…</h4>
+      <ul>
+        <li>Explain how an <strong>interactive dashboard</strong> differs from a static report.</li>
+        <li>Lay out a dashboard sheet with <strong>charts, scorecards and a slicer</strong> that filter together.</li>
+        <li>Combine data from <strong>several sheets</strong> in one file, and from <strong>separate files</strong> using <span class="fx">IMPORTRANGE</span>.</li>
+        <li>Summarise a large dataset with <strong>pivot tables</strong>, including grouping dates by month.</li>
+        <li>Judge whether a dashboard is designed well — or just decorated.</li>
+      </ul>
+    </div>
+
+    <div class="downloads">
+      <span class="dl-label">Datasets:</span>
+      <a class="dl-btn" href="downloads/MYMart_Sales_CLEAN.xlsx" download>✅ MYMart CLEAN</a>
+      <a class="dl-btn ppt" href="downloads/Week 7 Dataset 3 (Fruits).xlsx" download>🍎 Dataset 3 (Fruits)</a>
+      <a class="dl-btn ppt" href="downloads/Week 7 Case 1 (Three shops, one file).xlsx" download>🏪 Case 1 — 3 shops, 1 file</a>
+      <a class="dl-btn ppt" href="downloads/Week 7 Case 2 - SHOP-A.xlsx" download>📄 Case 2 — Shop A</a>
+      <a class="dl-btn ppt" href="downloads/Week 7 Case 2 - SHOP-B.xlsx" download>📄 Case 2 — Shop B</a>
+      <a class="dl-btn pdf" href="downloads/Week 7 Practice (Retail Sales).xlsx" download>📝 Practice (Retail Sales)</a>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="s1">Session 1 · Your first dashboard</button>
+      <button class="tab-btn" data-tab="s2">Session 2 · Combining data &amp; design</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SESSION 1 ================= -->
+<div class="tab-panel active" data-panel="s1">
+<div class="content">
+
+  <h2>7.1&nbsp; What makes a dashboard <em>interactive</em></h2>
+  <p>An interactive dashboard is a digital interface that shows data as charts, graphs and numbers — but lets the reader <strong>explore, filter and drill down in real time</strong>. A static report shows fixed charts and nothing more. A dashboard is a control panel: click an option, and every visual updates to match.</p>
+
+  <div class="callout eg">
+    <span class="lbl">● Picture a sales dashboard</span>
+    <p>A map shows sales by region. A bar chart shows product sales. A line chart shows revenue over time. The reader selects <strong>“Q2 2025”</strong> or <strong>“Product A”</strong> — and instantly all three visuals redraw for only that selection.</p>
+  </div>
+
+  <div class="fig">
+    <div class="figtitle">Anatomy of a dashboard — one screen, four parts</div>
+    <svg viewBox="0 0 340 190" role="img" aria-label="Diagram of a dashboard layout with scorecards, bar chart, line chart and a slicer">
+      <rect x="2" y="2" width="336" height="186" rx="8" fill="#f7f8fd" stroke="#e2e5fb"/>
+      <text x="12" y="18" font-family="Inter,sans-serif" font-size="8.5" font-weight="800" fill="#3730a3">MYMART SALES DASHBOARD</text>
+      <!-- slicer -->
+      <rect x="238" y="8" width="92" height="16" rx="5" fill="#eef0fe" stroke="#c9cef7"/>
+      <text x="245" y="19" font-family="Inter,sans-serif" font-size="7" fill="#3730a3">▼ State: All</text>
+      <text x="284" y="34" font-family="Inter,sans-serif" font-size="6.5" font-weight="700" fill="#c2185b" text-anchor="middle">the slicer</text>
+      <!-- scorecards -->
+      <g>
+        <rect x="12" y="30" width="66" height="34" rx="6" fill="#fff" stroke="#e4e7f3"/>
+        <text x="18" y="42" font-family="Inter,sans-serif" font-size="6" fill="#5b657f">TOTAL SALES</text>
+        <text x="18" y="56" font-family="Fredoka,Inter,sans-serif" font-size="13" font-weight="700" fill="#4f46e5">RM512k</text>
+        <rect x="84" y="30" width="66" height="34" rx="6" fill="#fff" stroke="#e4e7f3"/>
+        <text x="90" y="42" font-family="Inter,sans-serif" font-size="6" fill="#5b657f">INVOICES</text>
+        <text x="90" y="56" font-family="Fredoka,Inter,sans-serif" font-size="13" font-weight="700" fill="#0d9488">9,894</text>
+        <rect x="156" y="30" width="66" height="34" rx="6" fill="#fff" stroke="#e4e7f3"/>
+        <text x="162" y="42" font-family="Inter,sans-serif" font-size="6" fill="#5b657f">AVG RATING</text>
+        <text x="162" y="56" font-family="Fredoka,Inter,sans-serif" font-size="13" font-weight="700" fill="#f59e0b">4.2</text>
+      </g>
+      <text x="45" y="74" font-family="Inter,sans-serif" font-size="6.5" font-weight="700" fill="#c2185b" text-anchor="middle">scorecards</text>
+      <!-- bar chart -->
+      <rect x="12" y="82" width="150" height="96" rx="6" fill="#fff" stroke="#e4e7f3"/>
+      <text x="18" y="94" font-family="Inter,sans-serif" font-size="6.5" fill="#5b657f">SALES BY CATEGORY</text>
+      <g fill="#4f46e5">
+        <rect x="20" y="146" width="16" height="26" rx="2"/><rect x="42" y="134" width="16" height="38" rx="2"/>
+        <rect x="64" y="120" width="16" height="52" rx="2"/><rect x="86" y="140" width="16" height="32" rx="2"/>
+        <rect x="108" y="152" width="16" height="20" rx="2"/><rect x="130" y="158" width="16" height="14" rx="2"/>
+      </g>
+      <!-- line chart -->
+      <rect x="170" y="82" width="158" height="96" rx="6" fill="#fff" stroke="#e4e7f3"/>
+      <text x="176" y="94" font-family="Inter,sans-serif" font-size="6.5" fill="#5b657f">SALES TREND BY MONTH</text>
+      <polyline points="180,150 198,158 216,132 234,140 252,148 270,130 288,136 306,104 320,112"
+                fill="none" stroke="#14b8a6" stroke-width="2.2" stroke-linejoin="round"/>
+      <g fill="#14b8a6"><circle cx="180" cy="150" r="2"/><circle cx="216" cy="132" r="2"/><circle cx="270" cy="130" r="2"/><circle cx="306" cy="104" r="2.4"/></g>
+    </svg>
+    <p class="figcap">One <strong>slicer</strong> at the top controls everything below it. Change it, and the scorecards, bar chart and line chart all redraw together.</p>
+  </div>
+
+  <h2>7.2&nbsp; The recipe — four steps, every time</h2>
+  <p>Every dashboard in this course is built the same way. Learn the loop once and the rest is repetition.</p>
+  <ol class="steps">
+    <li><strong>Summarise</strong> — build a pivot table so each chart has clean numbers to draw from.</li>
+    <li><strong>Chart</strong> — create the chart from the pivot output.</li>
+    <li><strong>Collect</strong> — move every chart onto one <strong>Dashboard</strong> sheet.</li>
+    <li><strong>Connect</strong> — add a slicer so one control filters them all, then test it.</li>
+  </ol>
+  <div class="tip"><b>Make a Dashboard sheet first.</b> At the bottom of your file click <span class="fx">+</span> and name a new sheet <strong>Dashboard</strong>. Keep your data on <strong>Clean</strong>, your pivots on their own sheets, and the Dashboard sheet for display only.</div>
+
+  <h2>7.3&nbsp; Build it — MYMart, step by step</h2>
+  <p>Open your cleaned <strong>MYMart</strong> file from Week 5. We'll build the dashboard in the figure above.</p>
+
+  <h3>Chart 1 — sales by category (bar)</h3>
+  <ol class="steps">
+    <li><span class="path">Insert ▸ Pivot table</span> → Rows = <strong>Product Category</strong>, Values = <strong>SUM of Sales</strong>. Sort descending.</li>
+    <li>Select the pivot output → <span class="path">Insert ▸ Chart</span> → <strong>Column chart</strong>. Title it “Sales by category”.</li>
+    <li>Click the chart → <span class="path">⋮ ▸ Copy chart</span>, then paste it onto the <strong>Dashboard</strong> sheet.</li>
+  </ol>
+
+  <h3>Chart 2 — sales trend by month (line)</h3>
+  <ol class="steps">
+    <li>New pivot: Rows = <strong>Month</strong>, Values = <strong>SUM of Sales</strong>. Fix the month order as you did in Week 6.</li>
+    <li><span class="path">Insert ▸ Chart</span> → <strong>Line chart</strong> → title “Sales trend by month” → copy onto the Dashboard sheet.</li>
+  </ol>
+
+  <h3>Scorecards — the headline numbers</h3>
+  <p>A <strong>scorecard</strong> shows one number, big. It's the first thing a reader's eye lands on, so use it for the figure that matters most.</p>
+  <ol class="steps">
+    <li>Select your data → <span class="path">Insert ▸ Chart</span> → chart type <strong>Scorecard chart</strong>.</li>
+    <li>Set <strong>Key value</strong> = <strong>Sales</strong>, and tick <strong>Aggregate</strong> → <strong>SUM</strong>.</li>
+    <li>Optionally set a <strong>Baseline value</strong> (for example the previous period) so Sheets shows the change.</li>
+    <li>Copy it to the Dashboard sheet. Repeat for <strong>Invoices</strong> (COUNT of InvoiceID) and <strong>Rating</strong> (AVERAGE).</li>
+  </ol>
+
+  <h3>The slicer — what makes it interactive</h3>
+  <ol class="steps">
+    <li>Select your whole data table on the <strong>Clean</strong> sheet.</li>
+    <li><span class="path">Data ▸ Add a slicer</span> → choose the column to filter by, e.g. <strong>State</strong> (or <strong>Month</strong>).</li>
+    <li>Copy the slicer and paste it onto the <strong>Dashboard</strong> sheet, near the top where readers will find it.</li>
+    <li><strong>Test it.</strong> Pick one state — every chart and scorecard fed by that data should change together.</li>
+  </ol>
+  <div class="callout warn">
+    <span class="lbl">● Two things that trip students up</span>
+    <p><strong>Click a single empty cell</strong> before pasting a chart or slicer, otherwise Sheets drops it over your existing work. And a slicer only filters visuals built from <strong>the same data range</strong> — if a chart doesn't respond, it's reading from somewhere else.</p>
+  </div>
+
+  <div class="callout try">
+    <span class="lbl">● Try it · Dataset 3 (Fruits)</span>
+    <p>Open <strong>Week 7 Dataset 3 (Fruits)</strong> — three months of fruit sales. Build a clustered bar chart (Rows = Fruit, Columns = Month, Values = Sales), a line chart of the sales trend, and a slicer on <strong>Month</strong>. Put all three on a Dashboard sheet and check that selecting “Feb” updates both charts.</p>
+  </div>
+
+  <div class="callout key">
+    <span class="lbl">● Session 1 recap</span>
+    <p><strong>Summarise → chart → collect → connect.</strong> Pivot tables feed the charts, scorecards carry the headline numbers, and the slicer is what turns a page of charts into a dashboard. Always paste onto a single empty cell, and always test the slicer before you call it done.</p>
+  </div>
+
+  <div class="pager"><span></span><button class="tab-next" data-tab="s2">Next: Session 2 →</button></div>
+</div>
+</div>
+
+<!-- ================= SESSION 2 ================= -->
+<div class="tab-panel" data-panel="s2">
+<div class="content">
+
+  <p class="note">Real data rarely sits in one tidy sheet. Two situations come up constantly — several sheets in one file, and several separate files.</p>
+
+  <h2>7.4&nbsp; Case 1 — several sheets, one file</h2>
+  <p>Three shops each record their daily sales on their own sheet inside the same file. You need one table that adds them up.</p>
+  <p>Open <strong>Week 7 Case 1 (Three shops, one file)</strong>. It has a sheet for Shop A, Shop B and Shop C, each with the same <span class="fx">Day</span> and <span class="fx">Sale</span> columns.</p>
+  <ol class="steps">
+    <li>Create a new sheet and name it <strong>Dashboard</strong>.</li>
+    <li>Build a small table: column A = <strong>Day</strong>, column B = <strong>Total Sale</strong>.</li>
+    <li>Pull each shop's figure using <strong>sheet references</strong>. The pattern is <span class="fx">='Sheet name'!Cell</span> — the quotes matter when the sheet name has a space.</li>
+    <li>Add them together for each day:<br>
+        <span class="fx">=</span><span class="fx">'Shop A'!B2 + 'Shop B'!B2 + 'Shop C'!B2</span><br>
+        then drag the formula down the column.</li>
+    <li>Now build from <em>this</em> table: select it → add a <strong>column chart</strong>, a <strong>scorecard</strong> (Key value = Sale, Baseline = Day, Aggregate = SUM), and a <strong>slicer</strong> on <strong>Day</strong>.</li>
+  </ol>
+  <div class="tip"><b>Why a summary table first?</b> Charts can only read one range. Consolidating into a single table on the Dashboard sheet gives every visual — and the slicer — the same source to work from.</div>
+
+  <h2>7.5&nbsp; Case 2 — separate files, with IMPORTRANGE</h2>
+  <p>Now the harder case. A company runs two shops. <strong>Manager A</strong> keeps Shop-A's daily profit in one file; <strong>Manager B</strong> keeps Shop-B's in a different file. You need a dashboard tracking both, without asking either of them to change how they work.</p>
+  <p>Open <strong>Week 7 Case 2 — Shop A</strong> and <strong>Shop B</strong> as two separate Google Sheets files, then create a third file for the dashboard.</p>
+
+  <div class="fig">
+    <div class="figtitle">How IMPORTRANGE connects three files</div>
+    <svg viewBox="0 0 340 130" role="img" aria-label="Diagram showing Shop A and Shop B files feeding a dashboard file via IMPORTRANGE">
+      <rect x="6" y="10" width="92" height="40" rx="7" fill="#fff" stroke="#e4e7f3"/>
+      <text x="52" y="28" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#3730a3" text-anchor="middle">SHOP-A file</text>
+      <text x="52" y="40" font-family="Inter,sans-serif" font-size="6.5" fill="#5b657f" text-anchor="middle">Manager A</text>
+      <rect x="6" y="76" width="92" height="40" rx="7" fill="#fff" stroke="#e4e7f3"/>
+      <text x="52" y="94" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#3730a3" text-anchor="middle">SHOP-B file</text>
+      <text x="52" y="106" font-family="Inter,sans-serif" font-size="6.5" fill="#5b657f" text-anchor="middle">Manager B</text>
+      <path d="M100 30 C 140 30, 140 56, 176 60" fill="none" stroke="#14b8a6" stroke-width="2"/>
+      <path d="M100 96 C 140 96, 140 70, 176 66" fill="none" stroke="#14b8a6" stroke-width="2"/>
+      <text x="140" y="24" font-family="Inter,sans-serif" font-size="6.5" font-weight="700" fill="#0b6b63" text-anchor="middle">IMPORTRANGE</text>
+      <rect x="180" y="34" width="152" height="58" rx="7" fill="#eef0fe" stroke="#c9cef7"/>
+      <text x="256" y="52" font-family="Inter,sans-serif" font-size="8" font-weight="700" fill="#3730a3" text-anchor="middle">DASHBOARD file</text>
+      <text x="256" y="66" font-family="Inter,sans-serif" font-size="6.5" fill="#5b657f" text-anchor="middle">combined table → chart,</text>
+      <text x="256" y="76" font-family="Inter,sans-serif" font-size="6.5" fill="#5b657f" text-anchor="middle">scorecard, slicer</text>
+    </svg>
+    <p class="figcap">Each manager keeps their own file. The dashboard file <em>reads</em> from both — it never edits them.</p>
+  </div>
+
+  <ol class="steps">
+    <li>Open the Shop-A file and copy its <strong>URL</strong> from the browser address bar.</li>
+    <li>In the dashboard file, type:<br>
+        <span class="fx">=IMPORTRANGE("paste-the-URL-here", "Sheet1!A1:B8")</span></li>
+    <li>The first time, the cell shows a <strong>#REF!</strong> error with an <strong>Allow access</strong> button. Click it — this is a one-off permission, not a mistake.</li>
+    <li>Repeat for the Shop-B file in another column.</li>
+    <li>Add a <strong>Total</strong> column that sums the two shops for each day.</li>
+    <li>Select roughly <span class="fx">A1:B8</span> → add a <strong>bar chart</strong> and a <strong>slicer</strong>. Select the total cell → insert a <strong>scorecard</strong> with Aggregate = SUM.</li>
+    <li>Test the slicer and the scorecard together.</li>
+  </ol>
+  <div class="callout warn">
+    <span class="lbl">● IMPORTRANGE gotchas</span>
+    <p>The URL and the range both go in <strong>quotation marks</strong>. The range needs the sheet name and an exclamation mark: <span class="fx">"Sheet1!A1:B8"</span>. And the import is <strong>live</strong> — when Manager A updates her file, your dashboard changes too. That's the point, but it also means a typo in her file becomes a wrong number in yours.</p>
+  </div>
+
+  <h2>7.6&nbsp; Pivot tables on a bigger dataset</h2>
+  <p>The <strong>Retail Sales</strong> practice file has one row per sale, with Date, Store, Salesperson, Product, Quantity, Price and Total Sales. Far too much to read raw — which is exactly what pivot tables are for.</p>
+  <ol class="steps">
+    <li>Click any cell inside the data → <span class="path">Insert ▸ Pivot table</span> → new sheet.</li>
+    <li>Set <strong>Rows = Store</strong> and <strong>Values = SUM of Total Sales</strong>.</li>
+    <li>Copy that pivot table and change the Rows field to <strong>Salesperson</strong>, then <strong>Product</strong> — one pivot per question.</li>
+    <li>For a monthly view: Rows = <strong>Date</strong>, Values = SUM of Total Sales. Then right-click any date in the pivot → <strong>Create pivot date group</strong> → <strong>Month</strong>. Daily rows collapse into months.</li>
+    <li>Build a dashboard from those pivots, with a slicer on <strong>Store</strong> or <strong>Product</strong>.</li>
+  </ol>
+  <div class="tip"><b>One pivot, one question.</b> Don't try to force every field into a single pivot table. Four small pivots are easier to chart, and easier to fix when something looks wrong.</div>
+
+  <h2>7.7&nbsp; Design it like a designer</h2>
+  <p>A working dashboard and a <em>good</em> dashboard are different things. Everything you learned in Chapter 2 applies here — the dashboard is just several charts sharing one page.</p>
+  <div class="two">
+    <div class="panel good">
+      <div class="tag">✓ Designed</div>
+      <ul style="margin:.4rem 0 0;padding-left:1.1rem;line-height:1.8;font-size:.86rem">
+        <li>Headline number top-left, where the eye starts.</li>
+        <li>Slicer somewhere obvious and consistent.</li>
+        <li>Charts aligned to a grid; equal gaps.</li>
+        <li>One accent colour, used to mean something.</li>
+        <li>Every chart titled in plain language.</li>
+        <li>Gridlines off, chart clutter removed.</li>
+      </ul>
+    </div>
+    <div class="panel bad">
+      <div class="tag">✗ Just decorated</div>
+      <ul style="margin:.4rem 0 0;padding-left:1.1rem;line-height:1.8;font-size:.86rem">
+        <li>Charts scattered wherever they landed.</li>
+        <li>Six colours, none of them meaningful.</li>
+        <li>Default titles like “Chart 1”.</li>
+        <li>A 3-D pie squeezed into the corner.</li>
+        <li>Slicer hidden at the bottom.</li>
+        <li>Reader can't tell what to look at first.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout key">
+    <span class="lbl">● The test</span>
+    <p>Show your dashboard to someone who has never seen the data. If they can't tell you the main message within <strong>ten seconds</strong>, the problem is the design, not the reader.</p>
+  </div>
+
+  <div class="callout try">
+    <span class="lbl">● Try it · Practice (Retail Sales)</span>
+    <p>Using the Retail Sales file, build a dashboard with: a scorecard for total sales, a bar chart by <strong>Store</strong>, a bar chart by <strong>Product</strong>, a line chart of <strong>monthly</strong> sales, and a slicer on <strong>Salesperson</strong>. Then apply the design checklist above before you show anyone.</p>
+  </div>
+
+  <h2>Key terms &amp; definitions</h2>
+  <div class="gloss">
+    <dl>
+      <div class="row"><dt>Interactive dashboard</dt><dd>A single screen of visuals the reader can filter and explore in real time, rather than a fixed report.</dd></div>
+      <div class="row"><dt>Dashboard sheet</dt><dd>A sheet used only for display — charts, scorecards and slicers pasted together, with the raw data kept elsewhere.</dd></div>
+      <div class="row"><dt>Scorecard chart</dt><dd>A chart type that displays one aggregated number, optionally compared against a baseline.</dd></div>
+      <div class="row"><dt>Slicer</dt><dd>A filter control on the sheet. It filters every visual built from the same data range at once.</dd></div>
+      <div class="row"><dt>Sheet reference</dt><dd><span class="fx">='Sheet name'!Cell</span> — reads a value from another sheet in the same file.</dd></div>
+      <div class="row"><dt>IMPORTRANGE</dt><dd><span class="fx">=IMPORTRANGE("url","Sheet1!A1:B8")</span> — reads a live range from a different file, after a one-time access approval.</dd></div>
+      <div class="row"><dt>Pivot date group</dt><dd>Collapsing daily dates in a pivot table into months, quarters or years.</dd></div>
+    </dl>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <h3>✅ Quick self-check</h3>
+    <div class="q-item" data-correct="1">
+      <p>1. What turns a page of charts into an interactive dashboard?</p>
+      <button class="opt">Using more colours</button>
+      <button class="opt">A slicer that filters every visual at once</button>
+      <button class="opt">Putting the charts in a PDF</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="2">
+      <p>2. Your slicer changes the bar chart but not the line chart. The most likely reason is…</p>
+      <button class="opt">The line chart is the wrong chart type</button>
+      <button class="opt">Slicers only work on one chart</button>
+      <button class="opt">The line chart is built from a different data range</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="0">
+      <p>3. To pull daily sales from a colleague's <em>separate</em> Google Sheets file, you use…</p>
+      <button class="opt">IMPORTRANGE, then click Allow access</button>
+      <button class="opt">='Sheet name'!Cell</button>
+      <button class="opt">Copy and paste every morning</button>
+      <div class="q-fb"></div>
+    </div>
+    <div class="q-item" data-correct="1">
+      <p>4. A scorecard chart is best used for…</p>
+      <button class="opt">Showing a trend across twelve months</button>
+      <button class="opt">One headline number, shown large</button>
+      <button class="opt">Comparing eleven states</button>
+      <div class="q-fb"></div>
+    </div>
+  </div>
+
+  <div class="pager">
+    <button class="tab-prev" data-tab="s1">← Session 1</button>
+    <a href="week8.html">Week 8 →</a>
+  </div>
+</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div><strong>STA191 — Fundamentals of Data Visualization</strong><br><small>Faculty of Computer &amp; Mathematical Sciences · UiTM</small></div>
+    <div class="right">A work by <a href="https://github.com/CikSuriyati">Suriyati Ujang</a><br><small>suriyatiujang@uitm.edu.my</small></div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
